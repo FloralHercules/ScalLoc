@@ -12,7 +12,7 @@
 
 ![Thermal-Oblique 数据集概览](../assets/Thermal-Oblique.png)
 
-数据集、卫星参考图和三个模型权重已发布于 [Hugging Face](https://huggingface.co/datasets/FloralHercules/Thermal-Oblique)，可直接下载，不放入 GitHub 代码仓库。百度网盘镜像待补充。
+数据集、卫星参考图和三个模型权重已发布于 [Hugging Face](https://huggingface.co/datasets/FloralHercules/Thermal-Oblique)，可直接下载，不放入 GitHub 代码仓库。也可通过[百度网盘镜像](https://pan.baidu.com/s/17BxC6_dg1lfxbgsyQqMkYg?pwd=NUDT)下载，提取码：`NUDT`。
 
 资源包下载后，将其中的 `data/` 和 `weights/` 合并到项目根目录；具体路径与校验值见 [资源指南](DATA_AND_WEIGHTS.md)。磁盘空间有限时，也可解压到其他盘，通过配置指定路径。
 

@@ -8,7 +8,7 @@ The code release deliberately excludes all datasets, maps, checkpoints, and gene
 
 The resource bundle is available for download as `ScalLoc_Thermal-Oblique_Data_Weights_20261014.zip` (22.07 GB). Extract its `data/` and `weights/` directories into the repository root, without adding another parent folder. Allow approximately 23.1 GB for the extracted resources in addition to the ZIP, or extract to another disk and configure external paths.
 
-The release includes a `.sha256` checksum and verification report. Verify the download before extracting it. The Baidu Netdisk mirror will be added when available.
+The release includes a `.sha256` checksum and verification report. Verify the download before extracting it. The same resource bundle is also available from the [Baidu Netdisk mirror](https://pan.baidu.com/s/17BxC6_dg1lfxbgsyQqMkYg?pwd=NUDT) (extraction code: `NUDT`).
 
 | Resource | Release location |
 | --- | --- |

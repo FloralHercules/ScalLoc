@@ -6,6 +6,7 @@
 <p>
   <a href="https://arxiv.org/abs/2610.14866"><img src="https://img.shields.io/badge/arXiv-2610.14866-b31b1b.svg" alt="arXiv paper"></a>
   <a href="https://huggingface.co/datasets/FloralHercules/Thermal-Oblique"><img src="https://img.shields.io/badge/Hugging%20Face-Thermal--Oblique-ffd21e.svg" alt="Thermal-Oblique on Hugging Face"></a>
+  <a href="https://pan.baidu.com/s/17BxC6_dg1lfxbgsyQqMkYg?pwd=NUDT" title="Baidu Netdisk — extraction code: NUDT"><img src="https://img.shields.io/badge/Baidu%20Netdisk-NUDT-2932E1.svg" alt="Baidu Netdisk mirror (extraction code: NUDT)"></a>
   <a href="https://github.com/FloralHercules/ScalLoc/stargazers"><img src="https://img.shields.io/github/stars/FloralHercules/ScalLoc?style=social" alt="GitHub stars"></a>
 </p>
 
@@ -53,7 +54,7 @@ In the [paper](https://arxiv.org/abs/2610.14866), ScalLoc achieves a frame-weigh
 - **Dataset, satellite map, and model checkpoints:** [Hugging Face — FloralHercules/Thermal-Oblique](https://huggingface.co/datasets/FloralHercules/Thermal-Oblique).
 - **Placement instructions and checkpoint hashes:** [Data and weights guide](docs/DATA_AND_WEIGHTS.md).
 - **Optional DSM:** [Thermal-UAV resources](https://huggingface.co/datasets/FloralHercules/Thermal-UAV/tree/main), from our prior work [SCC-Loc](https://arxiv.org/abs/2604.03120).
-- **Baidu Netdisk mirror:** coming soon.
+- **Baidu Netdisk mirror:** [Download the dataset and weights](https://pan.baidu.com/s/17BxC6_dg1lfxbgsyQqMkYg?pwd=NUDT) (extraction code: `NUDT`).
 
 The Hugging Face ZIP bundle contains the dataset, the Changsha satellite reference image, and all three required checkpoints. Data and weights are hosted separately from this code repository.
 
