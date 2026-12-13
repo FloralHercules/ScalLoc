@@ -2,9 +2,19 @@
   "release": "paper-repro-20261213",
   "files": [
     {
+      "path": "README.md",
+      "bytes": 7086,
+      "sha256": "f98c2375cbbd267e025a0b67ff3d41873a0893b09eb3f873b12dc38e11688ab8"
+    },
+    {
       "path": "baselines/.gitignore",
       "bytes": 50,
       "sha256": "f7254fdb118886f2ea556c9ef40684a883dde60e65ddaa76c1c2d90b857caf15"
+    },
+    {
+      "path": "baselines/README.md",
+      "bytes": 14547,
+      "sha256": "49c093348e293dd29186a675b1bdd70c9c7414c8453656d8b9dd7bc7fc560d4c"
     },
     {
       "path": "baselines/adapters/AnyVisLoc.py",
@@ -102,11 +112,6 @@
       "sha256": "77013f2b66fe6416eceb7c611fd1966edda6fba595936a223de4be5236c8342e"
     },
     {
-      "path": "baselines/environments/local_observed.json",
-      "bytes": 747,
-      "sha256": "f21272e25024fd6d1beb1f89de70159e030a8e881aafaab4a87ca536c7bdb6dc"
-    },
-    {
       "path": "baselines/environments/ORB_SLAM3/Dockerfile.thermal",
       "bytes": 1619,
       "sha256": "ee20358b7a920bedd4ab39e98941530d5244b6c4b98f0da7339210d2d5ae4e7b"
@@ -120,6 +125,11 @@
       "path": "baselines/environments/VGGT-SLAM/requirements.txt",
       "bytes": 274,
       "sha256": "19527fb57122aee8bd3f737b183ee8f14f10f26a996a1e417b824c26668737db"
+    },
+    {
+      "path": "baselines/environments/local_observed.json",
+      "bytes": 747,
+      "sha256": "f21272e25024fd6d1beb1f89de70159e030a8e881aafaab4a87ca536c7bdb6dc"
     },
     {
       "path": "baselines/licenses/AnyVisLoc/RoMa-LICENSE",
@@ -232,11 +242,6 @@
       "sha256": "1cbcfa4108453fa1d279b3e0a4bd4bd56674b58355ab669b8b73eda195d162e6"
     },
     {
-      "path": "baselines/README.md",
-      "bytes": 14547,
-      "sha256": "49c093348e293dd29186a675b1bdd70c9c7414c8453656d8b9dd7bc7fc560d4c"
-    },
-    {
       "path": "baselines/requirements.txt",
       "bytes": 263,
       "sha256": "d6a6c48b33994e20f0d09a03a3117cb4a40cdd9059fd1f854c038bc01d57d598"
@@ -245,11 +250,6 @@
       "path": "baselines/run.py",
       "bytes": 6414,
       "sha256": "36b3ff8be99e9dd82f130491e111147055fd3f6f08f2f40d18afdbd9ae4a7a5d"
-    },
-    {
-      "path": "baselines/source_overlays/AnyVisLoc/avl_utils.py",
-      "bytes": 61111,
-      "sha256": "cd6f6444ef4950f941088b66675d000264f77143e91b6d04029689e1efadfb81"
     },
     {
       "path": "baselines/source_overlays/AnyVisLoc/Matching_Models/RoMa/demo/Roma_match.py",
@@ -265,6 +265,11 @@
       "path": "baselines/source_overlays/AnyVisLoc/Retrieval_Models/multi_model_loader.py",
       "bytes": 591,
       "sha256": "f5c194bac5d6df135aaf16e78fae0b7eabb3ec8c6b633e4e966d281cb41d3c0f"
+    },
+    {
+      "path": "baselines/source_overlays/AnyVisLoc/avl_utils.py",
+      "bytes": 61111,
+      "sha256": "cd6f6444ef4950f941088b66675d000264f77143e91b6d04029689e1efadfb81"
     },
     {
       "path": "baselines/source_overlays/DROID-SLAM/droid_slam/align.py",
@@ -362,14 +367,14 @@
       "sha256": "81f3732bd9ec287eb283da9cde9498f775ac852bfd21658362fe4425855e9838"
     },
     {
-      "path": "baselines/source_overlays/MINIMA/load_model.py",
-      "bytes": 9820,
-      "sha256": "8faa4b85f922128ac920eaff8f937ec69008be90c5d27257c3129da213128f48"
-    },
-    {
       "path": "baselines/source_overlays/MINIMA/MINIMA_match1.py",
       "bytes": 4787,
       "sha256": "80fdf9aaf21f6b12c2d3ff05d8b7760e962ddb741ce1c2f8a38a2e4c53a1b4c6"
+    },
+    {
+      "path": "baselines/source_overlays/MINIMA/load_model.py",
+      "bytes": 9820,
+      "sha256": "8faa4b85f922128ac920eaff8f937ec69008be90c5d27257c3129da213128f48"
     },
     {
       "path": "baselines/source_overlays/ORB_SLAM3/CMakeLists.txt",
@@ -782,6 +787,11 @@
       "sha256": "706d75b2be87378caf4261da69f21c4410670c8aeebcd8cd1f50f79b5122d6b4"
     },
     {
+      "path": "data/figures/README.md",
+      "bytes": 987,
+      "sha256": "2b3669da2382dd4dabca6139c31a8222227bb640ec726d2a05047bea818a49ed"
+    },
+    {
       "path": "data/figures/anchor_candidates/pie_data.csv",
       "bytes": 1103,
       "sha256": "aac3176c0364ee8b7fe293b40be73a496b373ff19325587eb65e8a035f82b332"
@@ -795,11 +805,6 @@
       "path": "data/figures/height_pitch/height_pitch_me_metrics.csv",
       "bytes": 866,
       "sha256": "3c237096186ff821a19a6e1364fd6f2421480ea5329ff99286bb091d509704fa"
-    },
-    {
-      "path": "data/figures/README.md",
-      "bytes": 987,
-      "sha256": "2b3669da2382dd4dabca6139c31a8222227bb640ec726d2a05047bea818a49ed"
     },
     {
       "path": "data/figures/robustness/plot_points.csv",
@@ -832,14 +837,14 @@
       "sha256": "0571998928957adf6f99dd512a69c806913d55f3514c1856ba559a133e7bc732"
     },
     {
-      "path": "data/robustness/manifest_12.json",
-      "bytes": 8080,
-      "sha256": "d1b85a8357a97ba83f6d26f2f0ebb12130a329c2d90874a327134b99fa1c37a4"
-    },
-    {
       "path": "data/robustness/README.md",
       "bytes": 1052,
       "sha256": "6a47400fb1af9c4657eb1903715a694735317f16cfc05de57799b55d265c0d9c"
+    },
+    {
+      "path": "data/robustness/manifest_12.json",
+      "bytes": 8080,
+      "sha256": "d1b85a8357a97ba83f6d26f2f0ebb12130a329c2d90874a327134b99fa1c37a4"
     },
     {
       "path": "data/statistics/branches/candidate_data.csv",
@@ -1102,6 +1107,11 @@
       "sha256": "d7d7e95199f5da4ea2accd6d88ccbd991d8af81f363b322ff999b9a5c7094190"
     },
     {
+      "path": "figures/README.md",
+      "bytes": 6129,
+      "sha256": "5fbb47a2999261f4bfe85dbdc22b64bad5a8ed297672036f312aa93117c3cf70"
+    },
+    {
       "path": "figures/common.py",
       "bytes": 682,
       "sha256": "56eddfe3ca57b4fc0318acd2e9bf55617d763b3d93437d17a7274e0c1a4af9ea"
@@ -1142,9 +1152,9 @@
       "sha256": "691200e4eaaad7bc614ba2f5b9f88303ab9d517b8efdb108820ed4f784b4c95f"
     },
     {
-      "path": "figures/README.md",
-      "bytes": 6129,
-      "sha256": "5fbb47a2999261f4bfe85dbdc22b64bad5a8ed297672036f312aa93117c3cf70"
+      "path": "figures/source/README.md",
+      "bytes": 4003,
+      "sha256": "2938194cae3498f2802aaae0592c4023eefefebde7bdd30f883bb73313490e6b"
     },
     {
       "path": "figures/source/enlarge_labels.py",
@@ -1217,14 +1227,14 @@
       "sha256": "198a85b679449162ee93b07658395f41be16f080b58eca60cefeb7f1741ce63d"
     },
     {
-      "path": "figures/source/README.md",
-      "bytes": 4003,
-      "sha256": "2938194cae3498f2802aaae0592c4023eefefebde7bdd30f883bb73313490e6b"
-    },
-    {
       "path": "figures/verification.json",
       "bytes": 2997,
       "sha256": "96e2610302f17d3df6a9456afb23c99d31eca6077d44933e73aef52ff25778aa"
+    },
+    {
+      "path": "planar/README.md",
+      "bytes": 3134,
+      "sha256": "4d2fee7c9af7d3e1c588c7a252d1314779f350cc1ad4769728662c4923bf38c0"
     },
     {
       "path": "planar/audit_extraction.py",
@@ -1242,11 +1252,6 @@
       "sha256": "199e74ac041d5f8f02b4890e73bd8996bac6beca61a47ede923fc193f2d82f60"
     },
     {
-      "path": "planar/README.md",
-      "bytes": 3134,
-      "sha256": "4d2fee7c9af7d3e1c588c7a252d1314779f350cc1ad4769728662c4923bf38c0"
-    },
-    {
       "path": "planar/run_flat_anchor.py",
       "bytes": 5710,
       "sha256": "6caebb691966143e14bcd2cd4f1d1d9821c3d6a837a8006978f602eb329fc5e9"
@@ -1262,11 +1267,6 @@
       "sha256": "217c2f572d043eb78e33c71204a338afc4895e3239363a7161f95629e75a7eed"
     },
     {
-      "path": "README.md",
-      "bytes": 7086,
-      "sha256": "f98c2375cbbd267e025a0b67ff3d41873a0893b09eb3f873b12dc38e11688ab8"
-    },
-    {
       "path": "reproduce.py",
       "bytes": 2592,
       "sha256": "e3ea1a45fe4778bdcec98f5d0af9c9fbb49d063fc36f3a6867ff1997ba5a277b"
@@ -1275,6 +1275,11 @@
       "path": "requirements-analysis.txt",
       "bytes": 315,
       "sha256": "4981152cf1f6c9a7c729b7ae1e0b94d3660f74658838c8abe95708b5a1e07833"
+    },
+    {
+      "path": "robustness/README.md",
+      "bytes": 3752,
+      "sha256": "ca81ac05c888f82c61e572a2fe9be9042dd171e03eae7b278c78e580b7a0b83b"
     },
     {
       "path": "robustness/aggregate_diagnostics.py",
@@ -1297,11 +1302,6 @@
       "sha256": "20649ae0cbde80ae2eca7096b9d4fc497ec42e1f47d3787704a701abf43fef2f"
     },
     {
-      "path": "robustness/README.md",
-      "bytes": 3752,
-      "sha256": "ca81ac05c888f82c61e572a2fe9be9042dd171e03eae7b278c78e580b7a0b83b"
-    },
-    {
       "path": "robustness/revision_hooks.py",
       "bytes": 7605,
       "sha256": "aa131c10fb28d26f5b283983b7005df261a4e2b29965e62233d6ae369476d22a"
@@ -1312,6 +1312,11 @@
       "sha256": "4b40e8ae0e0c9db5f89fa016ba4e3d3943a79096b1c60e6f1b5efd1528fcdebc"
     },
     {
+      "path": "runtime/README.md",
+      "bytes": 3967,
+      "sha256": "77c9faedfc9ffdbb727f242a63d4a74c85a93d4b65695d1e86af40ccef9b60c7"
+    },
+    {
       "path": "runtime/__init__.py",
       "bytes": 78,
       "sha256": "b88b2f1202350cc22b943b7d7e4f5e63760ac6962b7d03a9eeb22a803298502f"
@@ -1320,6 +1325,16 @@
       "path": "runtime/config.example.json",
       "bytes": 378,
       "sha256": "e50ff00f1f30c2c6b30234c668d02478912f7e6bedea4a5c8299785db684f921"
+    },
+    {
+      "path": "runtime/frozen/ScalLoc1.py",
+      "bytes": 342101,
+      "sha256": "480bb93acbd133c65a55a216ee3ace0d48ead1f162a3c2003fb9744147990ec9"
+    },
+    {
+      "path": "runtime/frozen/ScalLoc_revision_original.py",
+      "bytes": 346957,
+      "sha256": "5f9b5221fb0a9a8a5a3e9e527d2df59dc6249f9034a1ae4fea9b4a353dc46f37"
     },
     {
       "path": "runtime/frozen/changsha.yaml",
@@ -1357,16 +1372,6 @@
       "sha256": "a06a0279112d73c83f813619b03f6fb01b7e0063ced0ddfd000aec6c14c38fe6"
     },
     {
-      "path": "runtime/frozen/ScalLoc1.py",
-      "bytes": 342101,
-      "sha256": "480bb93acbd133c65a55a216ee3ace0d48ead1f162a3c2003fb9744147990ec9"
-    },
-    {
-      "path": "runtime/frozen/ScalLoc_revision_original.py",
-      "bytes": 346957,
-      "sha256": "5f9b5221fb0a9a8a5a3e9e527d2df59dc6249f9034a1ae4fea9b4a353dc46f37"
-    },
-    {
       "path": "runtime/frozen/utils.py",
       "bytes": 26053,
       "sha256": "93a2c8d4df7a0ed38b6ba5e68d399503fe6e4a62d3552dfd9742f82198a10f9a"
@@ -1380,6 +1385,16 @@
       "path": "runtime/frozen_manifest.json",
       "bytes": 2606,
       "sha256": "b53b46c52cf1a18a65785d53de995ebc4af374dead56455881bba44ab56df04e"
+    },
+    {
+      "path": "runtime/history/README.md",
+      "bytes": 4528,
+      "sha256": "6862a88e009b0cbe9c0159a7a4ac93cf2c361134829879deac31a839ef19c31a"
+    },
+    {
+      "path": "runtime/history/archive/ScalLoc1.py.source",
+      "bytes": 370262,
+      "sha256": "7189e9ee5c508f6628a9a68f7e37b6e7c4e93830116256e9ae51468ce0a17463"
     },
     {
       "path": "runtime/history/archive/analysis_ly_vs_bev.py.source",
@@ -1452,11 +1467,6 @@
       "sha256": "26216413e85e194ff2c34e380607b7e3aff0880837de08385d8a5ab4bf4b4191"
     },
     {
-      "path": "runtime/history/archive/ScalLoc1.py.source",
-      "bytes": 370262,
-      "sha256": "7189e9ee5c508f6628a9a68f7e37b6e7c4e93830116256e9ae51468ce0a17463"
-    },
-    {
       "path": "runtime/history/archive/switch_config.sh.source",
       "bytes": 3720,
       "sha256": "11e304e51d70c6f496fc028ca830f4989baad634cc281e60e40fb9e9f06104bd"
@@ -1470,11 +1480,6 @@
       "path": "runtime/history/manifest.json",
       "bytes": 3903,
       "sha256": "c321ab9260f30a99706832bcf171f50e4d2010327fca0d9900b47e541eb22319"
-    },
-    {
-      "path": "runtime/history/README.md",
-      "bytes": 4528,
-      "sha256": "6862a88e009b0cbe9c0159a7a4ac93cf2c361134829879deac31a839ef19c31a"
     },
     {
       "path": "runtime/history/run_history.py",
@@ -1492,11 +1497,6 @@
       "sha256": "39e2c12859caeacfe5039e2982f1a9a119823a4ff8fe6d16ef1a162fb19dce4d"
     },
     {
-      "path": "runtime/README.md",
-      "bytes": 3967,
-      "sha256": "77c9faedfc9ffdbb727f242a63d4a74c85a93d4b65695d1e86af40ccef9b60c7"
-    },
-    {
       "path": "runtime/verification.json",
       "bytes": 3389,
       "sha256": "748fa8042c769021519365ea490ae1b9413350e62278b5f4d2b6843e19ef646a"
@@ -1505,6 +1505,11 @@
       "path": "runtime/verify_cpu.py",
       "bytes": 4301,
       "sha256": "e9da8a6bf6a5dd0b90c4dbfa61c090cbfe47cc5ae77e18354af57e76d95a4d0e"
+    },
+    {
+      "path": "statistics/README.md",
+      "bytes": 7815,
+      "sha256": "ad6e66ee8d9aaf17e3559430d208b5cc16357f28870de3e96479a2d252d69503"
     },
     {
       "path": "statistics/config.example.json",
@@ -1567,11 +1572,6 @@
       "sha256": "2cdec2fef2a903dfc98c928eec2d9ccc3142a4d47f68fa9a20a2c875dbdd9c58"
     },
     {
-      "path": "statistics/README.md",
-      "bytes": 7815,
-      "sha256": "ad6e66ee8d9aaf17e3559430d208b5cc16357f28870de3e96479a2d252d69503"
-    },
-    {
       "path": "statistics/reproduce_tables.py",
       "bytes": 17188,
       "sha256": "994f054a4257e7d008630c948bebde2d82151ca5615a845d92e57a33f1a9aa06"
@@ -1608,8 +1608,8 @@
     },
     {
       "path": "verify_release.py",
-      "bytes": 2451,
-      "sha256": "7f946de3f48d3b8dae9f8d2a7e9c99c83c864c8258319d9f7c21af2aabaef009"
+      "bytes": 2573,
+      "sha256": "49718cd9099de919862634a1d4265dc2e247c0bdfcec8f13570d62966716644a"
     }
   ]
 }

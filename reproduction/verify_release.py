@@ -16,7 +16,7 @@ SECRET_PATTERNS = (r'-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----',
 
 def inventory(root):
     files = []
-    for p in sorted(root.rglob('*')):
+    for p in sorted(root.rglob('*'), key=lambda p: p.relative_to(root).as_posix()):
         rel = p.relative_to(root)
         if any(x in IGNORED for x in rel.parts) or p.suffix in {'.pyc', '.pyo'}:
             continue
@@ -34,9 +34,11 @@ def inventory(root):
 def verify(root=HERE):
     expected = json.loads((root/'release_manifest.json').read_text(encoding='utf-8'))
     actual = inventory(root)
-    if actual != expected['files']:
-        a = {x['path']: x for x in actual}
-        b = {x['path']: x for x in expected['files']}
+    a = {x['path']: x for x in actual}
+    b = {x['path']: x for x in expected['files']}
+    if len(b) != len(expected['files']):
+        raise ValueError('Duplicate path in release inventory')
+    if a != b:
         changed = sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))
         raise ValueError('Release inventory mismatch: ' + ', '.join(changed))
     scripts = 0
