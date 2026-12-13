@@ -1603,8 +1603,8 @@
     },
     {
       "path": "validation_report.json",
-      "bytes": 1723,
-      "sha256": "1777bf4fc0021248cea76bd765cf3a3de8d6015a2fb64223778d98b79f45cf02"
+      "bytes": 2261,
+      "sha256": "aeff75c2fb6934427bb16e509678b68ab257ee4a6b34a56327de37cec3f0fbd2"
     },
     {
       "path": "verify_release.py",

@@ -40,13 +40,24 @@
       "cases": 2
     },
     "repository_cpu_tests": {
-      "passed": 51,
+      "passed": 52,
       "command": "python -m pytest tests -q"
     },
     "release_policy": {
       "passed": true,
       "errors": 0,
       "command": "python tools/check_release.py"
+    },
+    "inventory_order_portability": {
+      "passed": true,
+      "regression_test": "mixed-case paths and reversed manifest order"
+    },
+    "linux_github_actions": {
+      "passed": true,
+      "validated_code_commit": "cdca618b2d536ef3f52f84ec1dd48a7203535277",
+      "cpu_tests": "https://github.com/FloralHercules/ScalLoc/actions/runs/49062728569",
+      "paper_reproduction": "https://github.com/FloralHercules/ScalLoc/actions/runs/49062728523",
+      "note": "Validated before this metadata-only receipt update."
     }
   },
   "not_claimed": [
