@@ -32,3 +32,10 @@ weights/**
 !.env.example
 Thumbs.db
 .DS_Store
+
+# Reproduction dependencies and private machine configurations
+external/
+reproduction/**/config.local.json
+reproduction/**/local-*.json
+config.local.json
+local-*.json

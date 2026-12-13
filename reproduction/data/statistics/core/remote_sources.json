@@ -1,0 +1,14 @@
+[
+  {
+    "method": "DROID-SLAM-C",
+    "path": "@revision/statistics/remote_periodic/DROID-SLAM/batch_per_frame.csv"
+  },
+  {
+    "method": "VGGT-SLAM-C",
+    "path": "@revision/statistics/remote_periodic/VGGT-SLAM/batch_per_frame.csv"
+  },
+  {
+    "method": "ORB-SLAM3-C",
+    "path": "@revision/statistics/remote_periodic/ORB-SLAM3/batch_per_frame.csv"
+  }
+]

@@ -1,0 +1,103 @@
+{
+  "records": [
+    {
+      "file": "robustness/build.py",
+      "source": "completed_robust12/code_v1/build.py",
+      "source_sha256": "4f608636699e3cb57f5e43463f1e2ea5fb9d06f40553382f98d58e55253d1d84",
+      "packaged_sha256": "20649ae0cbde80ae2eca7096b9d4fc497ec42e1f47d3787704a701abf43fef2f",
+      "kind": "portable orchestration"
+    },
+    {
+      "file": "robustness/run.py",
+      "source": "completed_robust12/code_v1/run.py",
+      "source_sha256": "a06a0279112d73c83f813619b03f6fb01b7e0063ced0ddfd000aec6c14c38fe6",
+      "packaged_sha256": "4b40e8ae0e0c9db5f89fa016ba4e3d3943a79096b1c60e6f1b5efd1528fcdebc",
+      "kind": "portable orchestration"
+    },
+    {
+      "file": "robustness/revision_hooks.py",
+      "source": "completed_robust12/code_v1/revision_hooks.py",
+      "source_sha256": "aa131c10fb28d26f5b283983b7005df261a4e2b29965e62233d6ae369476d22a",
+      "packaged_sha256": "aa131c10fb28d26f5b283983b7005df261a4e2b29965e62233d6ae369476d22a",
+      "kind": "unchanged numerical hooks"
+    },
+    {
+      "file": "robustness/aggregate_new_results.py",
+      "source": "revision_20261209/aggregate_new_results.py",
+      "source_sha256": "5a9f4ea8bb9a5ef32142831465fc282b2aab7618ba6eca14d51a670d43d63386",
+      "packaged_sha256": "4c7e9337d5d13c359a3ac905a6e1a6f62850970bad79e52f36932466147b3940",
+      "kind": "unchanged aggregation logic"
+    },
+    {
+      "file": "robustness/aggregate_diagnostics.py",
+      "source": "revision_20261209/aggregate_diagnostics.py",
+      "source_sha256": "ec101ab2aa40f1dc735c5c7e5359ce08db4066413351ced5bdc4919c77d2a56e",
+      "packaged_sha256": "1731612ea1830a9bc8d61ab5527b0b16d9e606110ace6a3bb11dab84daa459a4",
+      "kind": "unchanged aggregation logic"
+    },
+    {
+      "file": "robustness/aggregate_robust12.py",
+      "source": "revision_20261209/robust12/aggregate_robust12.py",
+      "source_sha256": "23202784d9a7a64add1133dc572909200f13de17366735596a2e59d5043167fa",
+      "packaged_sha256": "08afa00b3d1445997c7c7d3934a8802b67cce132181f61fb25fe3a80bb45fa38",
+      "kind": "portable output/import defaults"
+    },
+    {
+      "file": "planar/geometry.py",
+      "source": "revision_20261209/planar/geometry.py",
+      "source_sha256": "c6e9df35e1d1155a846c8b1ee427731a3f004f976d9111933de74f10f61a4c73",
+      "packaged_sha256": "199e74ac041d5f8f02b4890e73bd8996bac6beca61a47ede923fc193f2d82f60",
+      "kind": "portable entry point; numerical geometry preserved"
+    },
+    {
+      "file": "planar/verify_geometry.py",
+      "source": "revision_20261209/planar/verify_geometry.py",
+      "source_sha256": "032fa2a6d2f52168aac44a88746250883eea0c33765df6c1d4543d98697d6245",
+      "packaged_sha256": "217c2f572d043eb78e33c71204a338afc4895e3239363a7161f95629e75a7eed",
+      "kind": "portable entry point; numerical geometry preserved"
+    },
+    {
+      "file": "planar/run_planar.py",
+      "source": "revision_20261209/planar/run_planar.py",
+      "source_sha256": "3f823de93d76d83852efda1b150dfbbafb31c744a6081709230a3fa2d3be5af9",
+      "packaged_sha256": "305e2417b46c156d1ce28f49424ed55e50219bc689410be3f22538a872e2ba07",
+      "kind": "portable entry point; numerical geometry preserved"
+    },
+    {
+      "file": "planar/run_flat_anchor.py",
+      "source": "revision_20261209/planar/run_flat_anchor.py",
+      "source_sha256": "38c26ca0a2795d85e735d2b3052ab006b315e1c5accc675152b488ab47b74814",
+      "packaged_sha256": "6caebb691966143e14bcd2cd4f1d1d9821c3d6a837a8006978f602eb329fc5e9",
+      "kind": "portable entry point; numerical geometry preserved"
+    },
+    {
+      "file": "planar/common.py",
+      "source": "revision_20261209/planar/common.py",
+      "source_sha256": "f430db9ff212376a0fdb175f05157002eef4a014301c7374f78f535dfcd18414",
+      "packaged_sha256": "ca39963be61ae4a653928d20204f5f73b8d4ad377056ca8ccd5c9925bd2d4320",
+      "kind": "portable entry point; numerical geometry preserved"
+    },
+    {
+      "file": "planar/audit_extraction.py",
+      "source": "revision_20261209/planar/audit_extraction.py",
+      "source_sha256": "d02aca2f0fa21cb74c96806679ba77fab549ac0d095dfe024d0c3381c5ee4fb6",
+      "packaged_sha256": "a4b37733c4b1583cb2624ee11454e6ea129045e6d05fa751d7408e728cfeaab6",
+      "kind": "portable entry point; numerical geometry preserved"
+    },
+    {
+      "file": "data/robustness/manifest_12.json",
+      "source": "revision_20261209/robust12/manifest_12.json",
+      "source_sha256": "dc674b48860cd83eab9c3ff3f9dfd48aa3c23315f5667271276e2aa6ccfc9d8f",
+      "packaged_sha256": "d1b85a8357a97ba83f6d26f2f0ebb12130a329c2d90874a327134b99fa1c37a4",
+      "kind": "removed only machine dataset_root; all selection/injection fields retained"
+    }
+  ],
+  "frozen_source_manifest": "frozen_manifest.json",
+  "historical_source_manifest": "history/manifest.json",
+  "added_adapters": [
+    "runtime/prepare_runtime.py",
+    "runtime/verify_cpu.py",
+    "runtime/history/run_history.py"
+  ],
+  "algorithm_change": "none in frozen numerical functions; historical generated drivers repair only configuration-assignment rewriting"
+}

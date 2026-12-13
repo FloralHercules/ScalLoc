@@ -1,0 +1,10 @@
+reason,windows
+low_inlier_ratio;residual_scale_out_of_range,98
+low_inlier_ratio,58
+scale_observation_only,40
+bev_and_multiframe_failed,35
+residual_scale_out_of_range,7
+low_inlier_ratio;high_rmse;residual_scale_out_of_range,4
+low_inlier_ratio;high_rmse,3
+high_rmse,2
+bev_rescue_waiting_for_lost_or_consensus,1

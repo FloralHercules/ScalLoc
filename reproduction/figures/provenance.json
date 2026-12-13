@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "file": "figures/plot_trajectory_error_scatter.py",
+      "source": "revision_20261209/figure6_five_methods_20261210/plot_trajectory_error_scatter.py",
+      "source_sha256": "72a7f75bd14c13dda4845236afce062bcf90d6f58a26c84d25c49bc0165e3082",
+      "packaged_sha256": "71235cbe240016c739bbb8390e349f2db72ed82bcb517515018e79372f0c242d",
+      "kind": "ported final figure source"
+    },
+    {
+      "file": "figures/plot_six_column_trajectories.py",
+      "source": "revision_20261209/figure7_six_columns_20261210/plot_six_column_trajectories.py",
+      "source_sha256": "29aac43c886674648b852fb7055b3bf160fe4a5270e768e5df3ae9ac40680f78",
+      "packaged_sha256": "ee7ffdb6d2c5a9c73cd34809cbc2c615d7f207bb9c0f6d297d9eff8fd2f388e5",
+      "kind": "ported final figure source"
+    },
+    {
+      "file": "figures/plot_height_pitch_bars.py",
+      "source": "revision_20261209/figure8_grouped_bars_20261210/plot_height_pitch_bars.py",
+      "source_sha256": "cce4c1a3a24206717d10299cf479e62c2d8caac0fb46495b9636ec8ec41359fc",
+      "packaged_sha256": "591e22bf8c919676a449ce200dfb158b87c9a15137c041f2eb92d742aa944c23",
+      "kind": "ported final figure source"
+    },
+    {
+      "file": "figures/plot_scene_lighting.py",
+      "source": "revision_20261209/r2c7_five_methods_20261210/plot_scene_lighting.py",
+      "source_sha256": "422eb6ddcb93b83e5533e4a5f1e6fdbb44c2b0becf5da7c3e004411e9076855f",
+      "packaged_sha256": "b1d46d3fd1dacf4a8b9b208f64ba6c7751662064bb6d607e91ce061e7ce2eb8b",
+      "kind": "ported final figure source"
+    },
+    {
+      "file": "figures/plot_anchor_candidates_216.py",
+      "source": "revision_20261209/anchor_correctness_20261210/figure216/plot_anchor_candidates_216.py",
+      "source_sha256": "3e23a5edea55bae5839094efea02b2c8c84411b7959da80989dd41c3c994e464",
+      "packaged_sha256": "7220bf50087d826c8d3b7b82b30a6568acef34271e60eeebc6dd6c21270c1588",
+      "kind": "ported final figure source"
+    },
+    {
+      "file": "data/figures/scatter/trajectory_metrics.csv",
+      "source": "revision_20261209/figure6_five_methods_20261210/trajectory_metrics.csv",
+      "source_sha256": "0005f4182fd68a922df54d36a1f5f9c6a7fd3e989dec80251935d25a7ddb407c",
+      "packaged_sha256": "0005f4182fd68a922df54d36a1f5f9c6a7fd3e989dec80251935d25a7ddb407c",
+      "kind": "unchanged numerical data"
+    },
+    {
+      "file": "data/figures/scatter/overall_means.csv",
+      "source": "revision_20261209/figure6_five_methods_20261210/overall_means.csv",
+      "source_sha256": "f957806046a980dc26e1c5a19c82c9fbbb31cca65da3f9d850a8640c1e346bdc",
+      "packaged_sha256": "f957806046a980dc26e1c5a19c82c9fbbb31cca65da3f9d850a8640c1e346bdc",
+      "kind": "unchanged numerical data"
+    },
+    {
+      "file": "data/figures/trajectories/selected_tracks.csv",
+      "source": "revision_20261209/figure7_six_columns_20261210/selected_tracks.csv",
+      "source_sha256": "0571998928957adf6f99dd512a69c806913d55f3514c1856ba559a133e7bc732",
+      "packaged_sha256": "0571998928957adf6f99dd512a69c806913d55f3514c1856ba559a133e7bc732",
+      "kind": "unchanged numerical data"
+    },
+    {
+      "file": "data/figures/trajectories/selected_metrics.csv",
+      "source": "revision_20261209/figure7_six_columns_20261210/selected_metrics.csv",
+      "source_sha256": "93d70c4856a5efaec733236cd7d62608ebba58f3fb94e33f1e4ac4a3f37e786c",
+      "packaged_sha256": "93d70c4856a5efaec733236cd7d62608ebba58f3fb94e33f1e4ac4a3f37e786c",
+      "kind": "unchanged numerical data"
+    },
+    {
+      "file": "data/figures/height_pitch/height_pitch_me_metrics.csv",
+      "source": "revision_20261209/figure8_grouped_bars_20261210/height_pitch_me_metrics.csv",
+      "source_sha256": "3c237096186ff821a19a6e1364fd6f2421480ea5329ff99286bb091d509704fa",
+      "packaged_sha256": "3c237096186ff821a19a6e1364fd6f2421480ea5329ff99286bb091d509704fa",
+      "kind": "unchanged numerical data"
+    },
+    {
+      "file": "data/figures/scene_lighting/group_metrics.csv",
+      "source": "revision_20261209/r2c7_five_methods_20261210/group_metrics.csv",
+      "source_sha256": "b04c57162c9a68533f09c823a16dbb3f03f5cff7935b6688d032f8f3a954d71c",
+      "packaged_sha256": "b04c57162c9a68533f09c823a16dbb3f03f5cff7935b6688d032f8f3a954d71c",
+      "kind": "unchanged numerical data"
+    },
+    {
+      "file": "data/figures/anchor_candidates/pie_data.csv",
+      "source": "revision_20261209/anchor_correctness_20261210/branch_diagnostics/pie_data.csv",
+      "source_sha256": "aac3176c0364ee8b7fe293b40be73a496b373ff19325587eb65e8a035f82b332",
+      "packaged_sha256": "aac3176c0364ee8b7fe293b40be73a496b373ff19325587eb65e8a035f82b332",
+      "kind": "unchanged numerical data"
+    },
+    {
+      "file": "data/figures/robustness/plot_points.csv",
+      "source": "revision_20261209/r3c6_robustness_20261210/figure/r3c6_robustness_plot_points.csv",
+      "source_sha256": "934f7b85b5540d616b7cda1fc20aa27a8fbe7020531e505701a421677fbcad98",
+      "packaged_sha256": "934f7b85b5540d616b7cda1fc20aa27a8fbe7020531e505701a421677fbcad98",
+      "kind": "unchanged numerical data"
+    },
+    {
+      "file": "data/figures/anchor_candidates/validation_public.json",
+      "source": "revision_20261209/anchor_correctness_20261210/branch_diagnostics/validation.json",
+      "source_sha256": "a69aafd251dc6c30ccda94a9353f3cf6900e01001f9e705d92aa27e9b785b1b5",
+      "packaged_sha256": "e677a367d2645e53371022b961e8200942d1ac6473ea2d85ec4d5017b4efd444",
+      "kind": "extracted numerical validation; machine records excluded"
+    },
+    {
+      "file": "figures/source/plot_condition_heatmaps.py",
+      "source": "legacy_scalloc/scripts/plot_condition_heatmaps.py",
+      "source_sha256": "ba7408ce50921cd3a775691f199bf84f4a0e4d1837acdad54d626eee706f864d",
+      "packaged_sha256": "a651503f181846cc1d8d1d8c0d8d7b4ef04332a50819b222ea83b22f40088ac2",
+      "kind": "historical source; final manuscript layout not fully archived"
+    },
+    {
+      "file": "figures/source/plot_condition_heatmaps_zh.py",
+      "source": "legacy_scalloc/scripts/plot_condition_heatmaps_zh.py",
+      "source_sha256": "88455cb7c44715cac548a8910fd47260d96655a31b74a279836cf17746f74886",
+      "packaged_sha256": "11192bec79923942ed43e82890b3b9433200763f0df861dc86bb7b8b9882d3fd",
+      "kind": "historical source; final manuscript layout not fully archived"
+    },
+    {
+      "file": "figures/source/plot_cumulative_window_pointclouds_zh.py",
+      "source": "legacy_scalloc/scripts/plot_cumulative_window_pointclouds_zh.py",
+      "source_sha256": "85a52a0e4f3e174f000218f101658bfdb124f21c7394ce4a8af64955a05e299f",
+      "packaged_sha256": "e56a2500b1a8e1281acd70b12569edcf61fc4c5e106aa394b64f81529e681fce",
+      "kind": "historical source; final manuscript layout not fully archived"
+    },
+    {
+      "file": "figures/source/plot_illustrative_run_motion_modes.py",
+      "source": "legacy_scalloc/scripts/plot_illustrative_run_motion_modes.py",
+      "source_sha256": "e5a985f8cac297d949fed6ed33ee9342e22a64e837d34119b0bdf244d7f08b5e",
+      "packaged_sha256": "2013fbcfce8e044a2ed69fce8ac3670470e71d9fedc1f9717ca644fa38fb6799",
+      "kind": "historical source; final manuscript layout not fully archived"
+    },
+    {
+      "file": "figures/source/plot_illustrative_run_motion_modes_zh.py",
+      "source": "legacy_scalloc/scripts/plot_illustrative_run_motion_modes_zh.py",
+      "source_sha256": "41584aaf6a95feb0161da7399815b396c1ce50d3b16b52a701e1d89435a7896e",
+      "packaged_sha256": "3c5d5a37db724a937f719254ee3be665cefc646adaf738823e9277ca1de14c69",
+      "kind": "historical source; final manuscript layout not fully archived"
+    },
+    {
+      "file": "figures/source/plot_motion_state_3d.py",
+      "source": "legacy_scalloc/scripts/plot_motion_state_3d.py",
+      "source_sha256": "1429cc6f186bd5e0864046773753dff5c6263b7485962b0c0badf15423f266fe",
+      "packaged_sha256": "eeb09f1ecb52cc8c8740aebbcabca13f091033802030680f961da18704cb07e3",
+      "kind": "historical source; final manuscript layout not fully archived"
+    },
+    {
+      "file": "figures/source/plot_selected_trajectory_comparisons.py",
+      "source": "legacy_scalloc/scripts/plot_selected_trajectory_comparisons.py",
+      "source_sha256": "0c4592804652d92aebfdd82ac703c5ef47f51061450407105de55a9486d9b3c8",
+      "packaged_sha256": "7246b183c20bdd6b3e1852eb47b41711f2c90689714e18bcfe3133ca0374ee81",
+      "kind": "historical source; final manuscript layout not fully archived"
+    },
+    {
+      "file": "figures/source/plot_thermal_uav_v2_trajectories.py",
+      "source": "legacy_scalloc/scripts/plot_thermal_uav_v2_trajectories.py",
+      "source_sha256": "823058feb538f27330cf2e06f721082d47e45a9c7a5e6a6f3a93fd1e93327a00",
+      "packaged_sha256": "ae13162a245b89babe25a23cca36a8e3d5b1fd3e788a8242f39c57a5a65caaeb",
+      "kind": "historical source; final manuscript layout not fully archived"
+    },
+    {
+      "file": "figures/source/plot_thermal_uav_v2_trajectories_zh.py",
+      "source": "legacy_scalloc/scripts/plot_thermal_uav_v2_trajectories_zh.py",
+      "source_sha256": "63ae3e8e897f612ff63d559002acf2fe8f891077f2457f950eb54809038a4b97",
+      "packaged_sha256": "e027c7847b95b3c91296cf7370383ae3e982f341d73bda75c2e3009e64f3d0cf",
+      "kind": "historical source; final manuscript layout not fully archived"
+    },
+    {
+      "file": "figures/source/plot_track_ba_framework.py",
+      "source": "legacy_scalloc/scripts/plot_track_ba_framework.py",
+      "source_sha256": "45fb17641a8e57c03c957b49916d2cdf6d68a6645c42e363b38d6b03cd7af505",
+      "packaged_sha256": "af37fecad1b906e498468c2f803cdf570eb0e463f2f5ab16fe5e3160dc42036c",
+      "kind": "historical source; final manuscript layout not fully archived"
+    },
+    {
+      "file": "figures/source/plot_trajectory_error_scatter.py",
+      "source": "legacy_scalloc/scripts/plot_trajectory_error_scatter.py",
+      "source_sha256": "6205ac98346625d3352acf256adfb33f32f208bae3459235114c10523e4d3ec1",
+      "packaged_sha256": "c79b9b34f7e2f3249a9f045ab5241dba17dae0918ba613a566270ad40d1e2165",
+      "kind": "historical source; final manuscript layout not fully archived"
+    },
+    {
+      "file": "figures/source/plot_trajectory_error_scatter_zh.py",
+      "source": "legacy_scalloc/scripts/plot_trajectory_error_scatter_zh.py",
+      "source_sha256": "8972f62bc95c0bfc62377d5e5e357e744ed1e0db36375bca9f50beddcc912e83",
+      "packaged_sha256": "198a85b679449162ee93b07658395f41be16f080b58eca60cefeb7f1741ce63d",
+      "kind": "historical source; final manuscript layout not fully archived"
+    },
+    {
+      "file": "figures/source/make_scalloc_failure_figures.py",
+      "source": "local_paper_workspace/make_scalloc_failure_figures.py",
+      "source_sha256": "7e4912c32039d0c1db4221d5d1330f7e6bf4bfbc7705930a51b8d605b4821f0d",
+      "packaged_sha256": "6cd2845ea9e37509f68b1619c4ca72555482cbd17dca54cac4769fa1a9547891",
+      "kind": "historical source; final manuscript layout not fully archived"
+    },
+    {
+      "file": "figures/source/enlarge_labels.py",
+      "source": "local_paper_workspace/scalloc_polish_fig5/enlarge_labels.py",
+      "source_sha256": "9899e8d0b0b7ef00fc595d27565f8bf6a76fc705f30218febdeef60f15d2e1bb",
+      "packaged_sha256": "ed4e09a33718d48b25b08468e1f1a489e107c3393445a46bf269105e0339418f",
+      "kind": "historical PDF label overlay; original input PDF not bundled"
+    },
+    {
+      "file": "figures/plot_robustness_panels.py",
+      "source": "revision_20261209/r3c6_robustness_20261210/figure/make_r3c6_robustness.py",
+      "source_sha256": "f9723adb4eef32973df7404452d71f8509356e49b7eff2fcbd978e5108e266d4",
+      "packaged_sha256": "9095b1c2e491f2222ffe2bed37de40df01db916adc140557393859c0c521e326",
+      "kind": "new split layout from unchanged audited numerical points; archived combined script is provenance, not identical source"
+    }
+  ],
+  "new_scripts": [
+    {
+      "file": "figures/common.py",
+      "sha256": "56eddfe3ca57b4fc0318acd2e9bf55617d763b3d93437d17a7274e0c1a4af9ea"
+    },
+    {
+      "file": "figures/plot_robustness_panels.py",
+      "sha256": "9095b1c2e491f2222ffe2bed37de40df01db916adc140557393859c0c521e326"
+    }
+  ],
+  "notes": [
+    "Sources are human-readable origin identifiers, not machine paths.",
+    "Final five figure sources matched manuscript PDF hashes before portability changes.",
+    "No original predictions, maps, images, PDFs or machine connection records are bundled."
+  ]
+}

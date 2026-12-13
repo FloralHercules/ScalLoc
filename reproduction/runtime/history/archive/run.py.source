@@ -1,0 +1,34 @@
+#!/usr/bin/env python
+"""ScalLoc-v1 batch entry point.
+
+Thin wrapper around ScalLoc1.run_batch(). Behaviour is identical to invoking
+`python ScalLoc1.py` from the project root; this exists only to mirror the
+ScalLoc-v2 project layout (run.py at the root).
+
+IMPORTANT: must be launched from the project root. The satellite reference-map
+path in data/Regions_params/changsha.yaml is a "./data/..." relative path that
+is resolved against the current working directory, and the vggt / Matching_Models
+packages rely on the project root being on sys.path.
+"""
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+# Ensure the project root is importable (utils, Matching_Models, minima_se2 load)
+# and that we run with the project root as cwd (satellite map relative paths).
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+os.chdir(ROOT)
+
+import ScalLoc1
+
+
+def main() -> int:
+    ScalLoc1.run_batch()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

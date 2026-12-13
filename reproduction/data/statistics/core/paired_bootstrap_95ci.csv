@@ -1,0 +1,12 @@
+comparator,paired_trajectories,difference_ScalLoc_minus_comparator_m,CI95_low_m,CI95_high_m,resamples,seed,unit,estimator
+Direct-only,216,-7.278685452981066,-11.497481510676012,-3.0249147150639626,2000,20261209,whole trajectory,trajectory_equal_ME_difference
+BEV-only,216,-26.272049779860318,-35.19391539390119,-17.602012925344173,2000,20261209,whole trajectory,trajectory_equal_ME_difference
+SCC-Loc,216,-532.5507222225456,-684.073802844236,-404.7515022866368,2000,20261209,whole trajectory,trajectory_equal_ME_difference
+OrthoLoC,216,-519.9551484456283,-664.0840515573211,-388.4933438818972,2000,20261209,whole trajectory,trajectory_equal_ME_difference
+OrthoTrack,216,-219.19887277115762,-255.75604017254358,-182.49401767792415,2000,20261209,whole trajectory,trajectory_equal_ME_difference
+DROID-SLAM,216,-49.08493787325625,-58.628174567244876,-38.45406313598316,2000,20261209,whole trajectory,trajectory_equal_ME_difference
+ORB-SLAM3,216,-410.3975785457721,-447.0111936379244,-371.6215549271827,2000,20261209,whole trajectory,trajectory_equal_ME_difference
+VGGT-SLAM,216,-87.78511303461336,-106.45218806849532,-70.49736715035334,2000,20261209,whole trajectory,trajectory_equal_ME_difference
+DROID-SLAM-C,216,-49.62587378726456,-75.7861217051021,-26.271473802777052,2000,20261209,whole trajectory,trajectory_equal_ME_difference
+VGGT-SLAM-C,216,-20.94395171021508,-32.443485980234136,-9.288784713705079,2000,20261209,whole trajectory,trajectory_equal_ME_difference
+ORB-SLAM3-C,216,-431.72030770666123,-471.4288873207592,-390.981919291627,2000,20261209,whole trajectory,trajectory_equal_ME_difference

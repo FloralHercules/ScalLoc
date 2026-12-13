@@ -1,0 +1,89 @@
+#!/bin/bash
+# 快速切换实验配置的脚本
+
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+cd "$SCRIPT_DIR"
+
+# 颜色输出
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+RED='\033[0;31m'
+NC='\033[0m' # No Color
+
+# 备份原始文件
+if [ ! -f "ScalLoc1.py.backup" ]; then
+    cp ScalLoc1.py ScalLoc1.py.backup
+    echo -e "${GREEN}✅ 已创建备份: ScalLoc1.py.backup${NC}"
+fi
+
+# 检查参数
+if [ $# -eq 0 ]; then
+    echo -e "${YELLOW}用法: $0 [ly|bev|restore]${NC}"
+    echo ""
+    echo "  ly       - 切换到 LY-only 配置（纯LY直接锚定）"
+    echo "  bev      - 切换到 BEV-only 配置（纯BEV俯视锚定）"
+    echo "  restore  - 恢复原始配置"
+    echo ""
+    echo "当前配置状态："
+    grep "^ENABLE_LY_DIRECT_ANCHOR_PIPELINE = " ScalLoc1.py
+    grep "^ENABLE_BEV_ANCHOR = " ScalLoc1.py
+    grep "^ENABLE_BEV_RESCUE_MODE = " ScalLoc1.py
+    exit 1
+fi
+
+case "$1" in
+    ly|LY)
+        echo -e "${GREEN}🔧 切换到 LY-only 配置...${NC}"
+        sed -i 's/^ENABLE_LY_DIRECT_ANCHOR_PIPELINE = .*/ENABLE_LY_DIRECT_ANCHOR_PIPELINE = True/' ScalLoc1.py
+        sed -i 's/^ENABLE_MULTIFRAME_3D_UTM_ANCHOR = .*/ENABLE_MULTIFRAME_3D_UTM_ANCHOR = True/' ScalLoc1.py
+        sed -i 's/^ENABLE_BEV_ANCHOR = .*/ENABLE_BEV_ANCHOR = False/' ScalLoc1.py
+        sed -i 's/^ENABLE_DUAL_ANCHOR_FUSION = .*/ENABLE_DUAL_ANCHOR_FUSION = False/' ScalLoc1.py
+        sed -i 's/^ENABLE_BEV_RESCUE_MODE = .*/ENABLE_BEV_RESCUE_MODE = False/' ScalLoc1.py
+        sed -i 's/^ENABLE_BEV_GUIDED_LY_RETRY = .*/ENABLE_BEV_GUIDED_LY_RETRY = False/' ScalLoc1.py
+        sed -i 's/^ENABLE_ORBIT_LEGACY_BEV_PIPELINE = .*/ENABLE_ORBIT_LEGACY_BEV_PIPELINE = False/' ScalLoc1.py
+        echo -e "${GREEN}✅ 已切换到 LY-only 配置${NC}"
+        echo "  - ENABLE_LY_DIRECT_ANCHOR_PIPELINE = True"
+        echo "  - ENABLE_MULTIFRAME_3D_UTM_ANCHOR = True"
+        echo "  - ENABLE_BEV_ANCHOR = False"
+        echo "  - ENABLE_BEV_RESCUE_MODE = False"
+        ;;
+
+    bev|BEV)
+        echo -e "${GREEN}🔧 切换到 BEV-only 配置...${NC}"
+        sed -i 's/^ENABLE_LY_DIRECT_ANCHOR_PIPELINE = .*/ENABLE_LY_DIRECT_ANCHOR_PIPELINE = False/' ScalLoc1.py
+        sed -i 's/^ENABLE_MULTIFRAME_3D_UTM_ANCHOR = .*/ENABLE_MULTIFRAME_3D_UTM_ANCHOR = False/' ScalLoc1.py
+        sed -i 's/^ENABLE_BEV_ANCHOR = .*/ENABLE_BEV_ANCHOR = True/' ScalLoc1.py
+        sed -i 's/^ENABLE_DUAL_ANCHOR_FUSION = .*/ENABLE_DUAL_ANCHOR_FUSION = False/' ScalLoc1.py
+        sed -i 's/^ENABLE_BEV_RESCUE_MODE = .*/ENABLE_BEV_RESCUE_MODE = False/' ScalLoc1.py
+        sed -i 's/^ENABLE_BEV_GUIDED_LY_RETRY = .*/ENABLE_BEV_GUIDED_LY_RETRY = False/' ScalLoc1.py
+        sed -i 's/^ENABLE_ORBIT_LEGACY_BEV_PIPELINE = .*/ENABLE_ORBIT_LEGACY_BEV_PIPELINE = False/' ScalLoc1.py
+        echo -e "${GREEN}✅ 已切换到 BEV-only 配置${NC}"
+        echo "  - ENABLE_LY_DIRECT_ANCHOR_PIPELINE = False"
+        echo "  - ENABLE_MULTIFRAME_3D_UTM_ANCHOR = False"
+        echo "  - ENABLE_BEV_ANCHOR = True"
+        echo "  - ENABLE_BEV_RESCUE_MODE = False"
+        ;;
+
+    restore)
+        if [ -f "ScalLoc1.py.backup" ]; then
+            cp ScalLoc1.py.backup ScalLoc1.py
+            echo -e "${GREEN}✅ 已恢复原始配置${NC}"
+        else
+            echo -e "${RED}❌ 未找到备份文件${NC}"
+            exit 1
+        fi
+        ;;
+
+    *)
+        echo -e "${RED}❌ 未知选项: $1${NC}"
+        echo "请使用: ly, bev, 或 restore"
+        exit 1
+        ;;
+esac
+
+echo ""
+echo -e "${YELLOW}验证当前配置:${NC}"
+grep "^ENABLE_LY_DIRECT_ANCHOR_PIPELINE = " ScalLoc1.py
+grep "^ENABLE_BEV_ANCHOR = " ScalLoc1.py
+grep "^ENABLE_MULTIFRAME_3D_UTM_ANCHOR = " ScalLoc1.py
+grep "^ENABLE_BEV_RESCUE_MODE = " ScalLoc1.py

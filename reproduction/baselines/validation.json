@@ -1,0 +1,161 @@
+{
+  "scope": "Syntax and actual adapter --help only. No models loaded or GPU experiments executed.",
+  "adapter_help": [
+    {
+      "method": "SCC-Loc",
+      "exit_code": 0,
+      "help_displayed": true
+    },
+    {
+      "method": "OrthoLoC",
+      "exit_code": 0,
+      "help_displayed": true
+    },
+    {
+      "method": "OrthoTrack",
+      "exit_code": 0,
+      "help_displayed": true
+    },
+    {
+      "method": "DROID-SLAM",
+      "exit_code": 0,
+      "help_displayed": true
+    },
+    {
+      "method": "ORB-SLAM3",
+      "exit_code": 0,
+      "help_displayed": true
+    },
+    {
+      "method": "VGGT-SLAM",
+      "exit_code": 0,
+      "help_displayed": true
+    },
+    {
+      "method": "AnyVisLoc-RoMa",
+      "exit_code": 0,
+      "help_displayed": true
+    },
+    {
+      "method": "DROID-SLAM-C",
+      "exit_code": 0,
+      "help_displayed": true
+    }
+  ],
+  "cpu_tests": 7,
+  "periodic_geometry_tests": "PASS: window schedule, causal SE3 propagation, rejection fallback, centered-coordinate PnP",
+  "cache_fixture": {
+    "method": "DROID-SLAM",
+    "sequence": "Urban_Day_Orbit_H200_P40_S02",
+    "frames": 121,
+    "fields_compared": [
+      "method",
+      "sequence",
+      "frames",
+      "scale",
+      "raw_file",
+      "raw_sha256",
+      "inherited_scale_metadata",
+      "images",
+      "historical_success_frames"
+    ],
+    "exact_historical_match": true
+  },
+  "syntax": {
+    "python_files": 125,
+    "errors": []
+  },
+  "local_read_only_preflight": [
+    {
+      "method": "SCC-Loc",
+      "ready": true,
+      "failed_checks": []
+    },
+    {
+      "method": "OrthoLoC",
+      "ready": true,
+      "failed_checks": []
+    },
+    {
+      "method": "OrthoTrack",
+      "ready": true,
+      "failed_checks": []
+    },
+    {
+      "method": "VGGT-SLAM",
+      "ready": true,
+      "failed_checks": []
+    },
+    {
+      "method": "DROID-SLAM",
+      "ready": false,
+      "failed_checks": [
+        "module:lietorch",
+        "module:droid_backends"
+      ]
+    },
+    {
+      "method": "ORB-SLAM3",
+      "ready": false,
+      "failed_checks": [
+        "orb_binary_host_format"
+      ]
+    }
+  ],
+  "preflight_imported_torch": false,
+  "orb_binary_format_check": "Existing local binary is ELF; native Windows preflight rejects it.",
+  "vggt_duplicate_cache_checks": [
+    {
+      "sequence": "Rural_Day_Straight_H150_P30_S01",
+      "accounting": {
+        "raw_rows": 129,
+        "unique_frame_ids": 122,
+        "duplicate_rows": 7,
+        "duplicate_pose_conflict_frames": 0,
+        "missing_frame_ids": [],
+        "unique_frame_coverage": 1.0,
+        "duplicate_policy": "last_row_wins_as_in_historical_periodic_replay"
+      },
+      "raw_sha256": "c03978ba7827ddf2f6567bedd30cff2c73e45bbe3de455b1c488cce806901903"
+    },
+    {
+      "sequence": "Rural_Day_Straight_H150_P30_S01",
+      "accounting": {
+        "raw_rows": 129,
+        "unique_frame_ids": 122,
+        "duplicate_rows": 7,
+        "duplicate_pose_conflict_frames": 0,
+        "missing_frame_ids": [],
+        "unique_frame_coverage": 1.0,
+        "duplicate_policy": "last_row_wins_as_in_historical_periodic_replay"
+      },
+      "raw_sha256": "4b9617ec096dbb749994015f488288431c244c31cd0e6e6c1bd9f42e1b289d3e"
+    }
+  ],
+  "full_native_cache_check_only": [
+    {
+      "method": "VGGT-SLAM",
+      "sequences": 216,
+      "frames": 28112,
+      "recorded_native_failures": 0,
+      "exit_code": 0,
+      "written": false
+    },
+    {
+      "method": "ORB-SLAM3",
+      "sequences": 216,
+      "frames": 28112,
+      "recorded_native_failures": 94,
+      "exit_code": 0,
+      "written": false
+    },
+    {
+      "method": "DROID-SLAM",
+      "sequences": 216,
+      "frames": 28112,
+      "exit_code": 0,
+      "written": false,
+      "verification": "Independent read-only reviewer reported full-corpus conversion pass; DROID sample exact-cache field match also checked here."
+    }
+  ]
+}

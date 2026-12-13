@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-13",
+  "checks": {
+    "syntax": {
+      "scripts": 21,
+      "passed": true
+    },
+    "current_renderers": [
+      {
+        "entry": "scatter",
+        "exit_code": 0,
+        "output_names": [
+          "plot_audit.json",
+          "trajectory_error_scatter.pdf",
+          "trajectory_error_scatter.png"
+        ]
+      },
+      {
+        "entry": "height_pitch",
+        "exit_code": 0,
+        "output_names": [
+          "figure_audit.json",
+          "height_pitch_grouped_bars.pdf",
+          "height_pitch_grouped_bars.png"
+        ]
+      },
+      {
+        "entry": "scene_lighting",
+        "exit_code": 0,
+        "output_names": [
+          "figure_data.json",
+          "README.md",
+          "scene_lighting_five_methods.pdf",
+          "scene_lighting_five_methods.png"
+        ]
+      },
+      {
+        "entry": "anchor_candidates",
+        "exit_code": 0,
+        "output_names": [
+          "anchor_candidate_outcomes_216.pdf",
+          "anchor_candidate_outcomes_216.png",
+          "anchor_candidate_outcomes_216.svg",
+          "anchor_candidate_outcomes_216_audit.json",
+          "anchor_candidate_outcomes_216_data.csv"
+        ]
+      },
+      {
+        "entry": "robustness",
+        "exit_code": 0,
+        "output_names": [
+          "reproduction.json",
+          "robustness_anchor_outage.pdf",
+          "robustness_anchor_outage.png",
+          "robustness_anchor_outage.svg",
+          "robustness_persistent_bias.pdf",
+          "robustness_persistent_bias.png",
+          "robustness_persistent_bias.svg"
+        ]
+      },
+      {
+        "entry": "trajectories",
+        "exit_code": 0,
+        "output_names": [
+          "figure_audit.json",
+          "selected_trajectories_satellite.pdf",
+          "selected_trajectories_satellite.png"
+        ]
+      }
+    ],
+    "visual_review": {
+      "layouts": 7,
+      "scope": "generated PNG previews for all current figures; labels, legends, axes and track extents inspected",
+      "passed": true
+    },
+    "historical_cli": {
+      "scripts": 14,
+      "passed": true,
+      "scope": "--help only; no heavy input rendering",
+      "label_overlay_runtime": "PDF runtime with pypdf and reportlab; other source CLIs checked in the plotting runtime"
+    },
+    "external_map": {
+      "used_for": "six-column trajectories",
+      "bytes": 3412683442,
+      "bundled": false
+    }
+  },
+  "versions": {
+    "python": "3.12.9",
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.3",
+    "rasterio": "1.5.0",
+    "pillow": "11.3.0"
+  },
+  "no_model_inference": true,
+  "rendered_outputs_bundled": false,
+  "unverified": [
+    "Historical data-dependent source renderings",
+    "Exact final manual layout for overview, qualitative operation and point clouds",
+    "Byte-identical final manuscript split robustness layout",
+    "Rendering on systems without the original manuscript font"
+  ]
+}

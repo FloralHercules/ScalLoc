@@ -1,0 +1,16 @@
+name: Paper reproduction (CPU)
+on: [push, pull_request]
+jobs:
+  numerical-tables-and-plots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy matplotlib Pillow opencv-python PyYAML
+      - run: python reproduction/verify_release.py
+      - run: python reproduction/runtime/verify_cpu.py
+      - run: python reproduction/baselines/tests/test_cpu.py
+      - run: python reproduction/statistics/test_compact_integrity.py
+      - run: python reproduction/reproduce.py all

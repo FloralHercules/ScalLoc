@@ -1,0 +1,907 @@
+{
+  "source": "runtime/frozen/ScalLoc1.py",
+  "source_sha256": "480bb93acbd133c65a55a216ee3ace0d48ead1f162a3c2003fb9744147990ec9",
+  "interpretation": "Source assignment expressions, not evaluated values. Conditional defaults depend on the stated protocol and environment. No source code was executed to build this inventory.",
+  "assignments": [
+    {
+      "name": "ROOT",
+      "line": 33,
+      "expression": "Path(__file__).resolve().parent"
+    },
+    {
+      "name": "GLOBAL_RANDOM_SEED",
+      "line": 34,
+      "expression": "42"
+    },
+    {
+      "name": "DATASET_NAME",
+      "line": 49,
+      "expression": "'草地-直线-长'"
+    },
+    {
+      "name": "DATASET_ROOT",
+      "line": 56,
+      "expression": "Path(os.environ.get('THERMAL_UAV_DATASET_ROOT', str(ROOT / 'data' / 'Thermal-UAV-v2' / 'test' / 'changsha')))"
+    },
+    {
+      "name": "REGION_NAME",
+      "line": 62,
+      "expression": "'changsha'"
+    },
+    {
+      "name": "REF_TYPE",
+      "line": 63,
+      "expression": "'HIGH'"
+    },
+    {
+      "name": "BATCH_DATASET_NAMES",
+      "line": 65,
+      "expression": "[name.strip() for name in os.environ.get('BATCH_DATASET_NAMES', '').split(',') if name.strip()]"
+    },
+    {
+      "name": "BATCH_MAX_DATASETS",
+      "line": 70,
+      "expression": "int(os.environ.get('BATCH_MAX_DATASETS', '0'))"
+    },
+    {
+      "name": "ENABLE_FRAME_PITCH_HEIGHT_PERTURBATION",
+      "line": 72,
+      "expression": "os.environ.get('ENABLE_FRAME_PITCH_HEIGHT_PERTURBATION', '0').strip().lower() in {'1', 'true', 'yes', 'on'}"
+    },
+    {
+      "name": "USE_VGGT_PITCH_HEIGHT",
+      "line": 76,
+      "expression": "os.environ.get('USE_VGGT_PITCH_HEIGHT', '0').strip().lower() in {'1', 'true', 'yes', 'on'}"
+    },
+    {
+      "name": "PITCH_NOISE_MAX_ABS_DEG",
+      "line": 80,
+      "expression": "float(os.environ.get('PITCH_NOISE_MAX_ABS_DEG', '0'))"
+    },
+    {
+      "name": "HEIGHT_NOISE_MAX_ABS_FRACTION",
+      "line": 83,
+      "expression": "float(os.environ.get('HEIGHT_NOISE_MAX_ABS_FRACTION', '0'))"
+    },
+    {
+      "name": "RUN_DEBUG_FAILURE_DATASETS_ONLY",
+      "line": 91,
+      "expression": "False"
+    },
+    {
+      "name": "DEBUG_FAILURE_DATASETS_JSON",
+      "line": 92,
+      "expression": "ROOT / 'Result' / '216-3_debug_failures_20260725_130022' / 'debug_failure_datasets.json'"
+    },
+    {
+      "name": "BATCH_EXPERIMENT_COMPACT_MODE",
+      "line": 101,
+      "expression": "True"
+    },
+    {
+      "name": "SAVE_ALL_VISUALIZATIONS",
+      "line": 106,
+      "expression": "False"
+    },
+    {
+      "name": "ENABLE_LY_DIRECT_ANCHOR_PIPELINE",
+      "line": 110,
+      "expression": "True"
+    },
+    {
+      "name": "LY_STRICT_VGGT_SURFACE_PROFILE",
+      "line": 114,
+      "expression": "False"
+    },
+    {
+      "name": "VGGT_WINDOW_SIZE",
+      "line": 116,
+      "expression": "12 if ENABLE_LY_DIRECT_ANCHOR_PIPELINE else 15"
+    },
+    {
+      "name": "ENABLE_DENSE_WINDOW_OVERLAP",
+      "line": 120,
+      "expression": "False"
+    },
+    {
+      "name": "VGGT_WINDOW_OVERLAP",
+      "line": 121,
+      "expression": "1 if ENABLE_LY_DIRECT_ANCHOR_PIPELINE else 5 if ENABLE_DENSE_WINDOW_OVERLAP else 1"
+    },
+    {
+      "name": "VGGT_WINDOW_STRIDE",
+      "line": 125,
+      "expression": "VGGT_WINDOW_SIZE - VGGT_WINDOW_OVERLAP"
+    },
+    {
+      "name": "VGGT_WINDOW_STITCH_MODE",
+      "line": 128,
+      "expression": "1 if ENABLE_LY_DIRECT_ANCHOR_PIPELINE or ENABLE_DENSE_WINDOW_OVERLAP else 1"
+    },
+    {
+      "name": "VGGT_MAX_WINDOWS",
+      "line": 131,
+      "expression": "int(os.environ.get('VGGT_MAX_WINDOWS', '0'))"
+    },
+    {
+      "name": "VGGT_TARGET_SIZE",
+      "line": 132,
+      "expression": "518"
+    },
+    {
+      "name": "VGGT_CONF_PERCENTILE",
+      "line": 133,
+      "expression": "2.0 if ENABLE_LY_DIRECT_ANCHOR_PIPELINE and LY_STRICT_VGGT_SURFACE_PROFILE else 25.0"
+    },
+    {
+      "name": "VGGT_MAX_POINTS",
+      "line": 137,
+      "expression": "0"
+    },
+    {
+      "name": "VGGT_USE_DEPTH_UNPROJECT",
+      "line": 138,
+      "expression": "bool(ENABLE_LY_DIRECT_ANCHOR_PIPELINE and LY_STRICT_VGGT_SURFACE_PROFILE)"
+    },
+    {
+      "name": "VGGT_FIXED_SOURCE_INTRINSICS_ENABLED",
+      "line": 146,
+      "expression": "False"
+    },
+    {
+      "name": "VGGT_FIXED_K_TRACK_BA_ENABLED",
+      "line": 150,
+      "expression": "not bool(ENABLE_LY_DIRECT_ANCHOR_PIPELINE and LY_STRICT_VGGT_SURFACE_PROFILE)"
+    },
+    {
+      "name": "VGGT_TRACK_BA_QUERY_COLUMNS",
+      "line": 153,
+      "expression": "18"
+    },
+    {
+      "name": "VGGT_TRACK_BA_QUERY_ROWS",
+      "line": 154,
+      "expression": "14"
+    },
+    {
+      "name": "VGGT_FIXED_SOURCE_INTRINSICS",
+      "line": 155,
+      "expression": "{'fx': 2001.0577474459521, 'fy': 2001.0577474459521, 'cx': 640.0, 'cy': 512.0, 'width': 1280.0, 'height': 1024.0, 'focal_len_mm': 12.0, 'sensor_diagonal_mm': 9.83, 'horizontal_fov_deg': 35.4}"
+    },
+    {
+      "name": "BEV_USE_FULL_POINT_CLOUD",
+      "line": 170,
+      "expression": "True"
+    },
+    {
+      "name": "BEV_MAX_RADIUS_M",
+      "line": 171,
+      "expression": "360.0"
+    },
+    {
+      "name": "BEV_MAX_SIDE_PX",
+      "line": 172,
+      "expression": "1800"
+    },
+    {
+      "name": "SATELLITE_FOOTPRINT_EXPAND_M",
+      "line": 174,
+      "expression": "20"
+    },
+    {
+      "name": "SATELLITE_MAX_PITCH_GROUND_RANGE_M",
+      "line": 175,
+      "expression": "1200.0"
+    },
+    {
+      "name": "SATELLITE_BEV_OVERLAY_ALPHA",
+      "line": 176,
+      "expression": "0.45"
+    },
+    {
+      "name": "ANCHOR_MATCH_METHOD",
+      "line": 178,
+      "expression": "'minima'"
+    },
+    {
+      "name": "ENABLE_BEV_ANCHOR",
+      "line": 181,
+      "expression": "False"
+    },
+    {
+      "name": "ENABLE_MULTIFRAME_3D_UTM_ANCHOR",
+      "line": 182,
+      "expression": "True"
+    },
+    {
+      "name": "ENABLE_DUAL_ANCHOR_FUSION",
+      "line": 183,
+      "expression": "True"
+    },
+    {
+      "name": "ENABLE_BEV_RESCUE_MODE",
+      "line": 187,
+      "expression": "True"
+    },
+    {
+      "name": "BEV_RESCUE_LOST_AFTER_REJECTIONS",
+      "line": 188,
+      "expression": "2"
+    },
+    {
+      "name": "BEV_RESCUE_EXTRA_MARGIN_STEP_M",
+      "line": 191,
+      "expression": "0.0"
+    },
+    {
+      "name": "BEV_RESCUE_MAX_EXTRA_MARGIN_M",
+      "line": 192,
+      "expression": "0.0"
+    },
+    {
+      "name": "BEV_RESCUE_AGREEMENT_POSITION_M",
+      "line": 193,
+      "expression": "20.0"
+    },
+    {
+      "name": "BEV_RESCUE_AGREEMENT_YAW_DEG",
+      "line": 194,
+      "expression": "6.0"
+    },
+    {
+      "name": "BEV_RESCUE_AGREEMENT_SCALE_LOG",
+      "line": 195,
+      "expression": "0.15"
+    },
+    {
+      "name": "ENABLE_BEV_RESCUE_TEMPORAL_CONFIRMATION",
+      "line": 199,
+      "expression": "False"
+    },
+    {
+      "name": "BEV_RESCUE_CONFIRM_MIN_OVERLAP_FRAMES",
+      "line": 200,
+      "expression": "3"
+    },
+    {
+      "name": "BEV_RESCUE_CONFIRM_POSITION_M",
+      "line": 201,
+      "expression": "20.0"
+    },
+    {
+      "name": "BEV_RESCUE_CONFIRM_YAW_DEG",
+      "line": 202,
+      "expression": "6.0"
+    },
+    {
+      "name": "BEV_RESCUE_CONFIRM_SCALE_LOG",
+      "line": 203,
+      "expression": "0.15"
+    },
+    {
+      "name": "BEV_RESCUE_PENDING_MAX_AGE_WINDOWS",
+      "line": 204,
+      "expression": "1"
+    },
+    {
+      "name": "BEV_RESCUE_CONFIRMED_APPLY_BLEND",
+      "line": 205,
+      "expression": "0.65"
+    },
+    {
+      "name": "ENABLE_BEV_GUIDED_LY_RETRY",
+      "line": 209,
+      "expression": "True"
+    },
+    {
+      "name": "BEV_GUIDED_LY_USE_TEMPLATE_COARSE",
+      "line": 210,
+      "expression": "False"
+    },
+    {
+      "name": "BEV_GUIDED_LY_EXTRA_MARGIN_M",
+      "line": 211,
+      "expression": "0.0"
+    },
+    {
+      "name": "BEV_GUIDED_LY_MIN_INLIERS",
+      "line": 212,
+      "expression": "30"
+    },
+    {
+      "name": "BEV_GUIDED_LY_MIN_INLIER_RATIO",
+      "line": 213,
+      "expression": "0.08"
+    },
+    {
+      "name": "BEV_GUIDED_LY_MAX_RMSE_M",
+      "line": 214,
+      "expression": "6.5"
+    },
+    {
+      "name": "BEV_GUIDED_LY_MAX_SCALE_LOG",
+      "line": 215,
+      "expression": "0.35"
+    },
+    {
+      "name": "ENABLE_ORBIT_LEGACY_BEV_PIPELINE",
+      "line": 220,
+      "expression": "True"
+    },
+    {
+      "name": "ORBIT_LEGACY_BEV_MIN_VALID_PAIRS",
+      "line": 221,
+      "expression": "5"
+    },
+    {
+      "name": "ORBIT_LEGACY_BEV_MIN_SUPPORT_RATIO",
+      "line": 222,
+      "expression": "0.7"
+    },
+    {
+      "name": "ORBIT_LEGACY_BEV_MIN_PERPENDICULAR_ANGLE_DEG",
+      "line": 223,
+      "expression": "65.0"
+    },
+    {
+      "name": "ORBIT_LEGACY_BEV_MIN_NET_YAW_CHANGE_DEG",
+      "line": 224,
+      "expression": "12.0"
+    },
+    {
+      "name": "ORBIT_LEGACY_BEV_MIN_TOTAL_YAW_CHANGE_DEG",
+      "line": 225,
+      "expression": "18.0"
+    },
+    {
+      "name": "MULTIFRAME_KEYFRAME_COUNT",
+      "line": 229,
+      "expression": "3"
+    },
+    {
+      "name": "MULTIFRAME_SATELLITE_TILE_SIZE_PX",
+      "line": 232,
+      "expression": "1024"
+    },
+    {
+      "name": "MULTIFRAME_ROTATION_CONTEXT_RATIO",
+      "line": 233,
+      "expression": "0.25"
+    },
+    {
+      "name": "MULTIFRAME_POINT_LOOKUP_RADIUS_PX",
+      "line": 234,
+      "expression": "5.0"
+    },
+    {
+      "name": "MULTIFRAME_USE_RAYCAST",
+      "line": 235,
+      "expression": "False"
+    },
+    {
+      "name": "MULTIFRAME_RAYCAST_EXCLUDE_QUERY_FRAME_POINTS",
+      "line": 236,
+      "expression": "False"
+    },
+    {
+      "name": "MULTIFRAME_RAYCAST_DEPTH_EPSILON",
+      "line": 237,
+      "expression": "0.0"
+    },
+    {
+      "name": "MULTIFRAME_RAYCAST_DEPTH_WEIGHT",
+      "line": 238,
+      "expression": "0.0"
+    },
+    {
+      "name": "MULTIFRAME_GRID_SIZE",
+      "line": 239,
+      "expression": "12 if ENABLE_LY_DIRECT_ANCHOR_PIPELINE else 6"
+    },
+    {
+      "name": "MULTIFRAME_MAX_MATCHES_PER_GRID_PAIR",
+      "line": 240,
+      "expression": "8 if ENABLE_LY_DIRECT_ANCHOR_PIPELINE else 4"
+    },
+    {
+      "name": "MULTIFRAME_MAX_CORRESPONDENCES_PER_FRAME",
+      "line": 241,
+      "expression": "1000 if ENABLE_LY_DIRECT_ANCHOR_PIPELINE else 450"
+    },
+    {
+      "name": "MULTIFRAME_MIN_CORRESPONDENCES",
+      "line": 242,
+      "expression": "20 if ENABLE_LY_DIRECT_ANCHOR_PIPELINE else 36"
+    },
+    {
+      "name": "MULTIFRAME_MIN_INLIERS",
+      "line": 243,
+      "expression": "80 if ENABLE_LY_DIRECT_ANCHOR_PIPELINE else 24"
+    },
+    {
+      "name": "MULTIFRAME_MIN_INLIER_RATIO",
+      "line": 244,
+      "expression": "0.01 if ENABLE_LY_DIRECT_ANCHOR_PIPELINE else 0.08"
+    },
+    {
+      "name": "MULTIFRAME_RANSAC_THRESHOLD_M",
+      "line": 245,
+      "expression": "12.0 if ENABLE_LY_DIRECT_ANCHOR_PIPELINE else 10.0"
+    },
+    {
+      "name": "MULTIFRAME_MAX_RMSE_M",
+      "line": 246,
+      "expression": "15.0 if ENABLE_LY_DIRECT_ANCHOR_PIPELINE else 8.0"
+    },
+    {
+      "name": "MULTIFRAME_REQUIRE_ALL_SELECTED_INLIER_FRAMES",
+      "line": 249,
+      "expression": "False"
+    },
+    {
+      "name": "MULTIFRAME_RANSAC_ITERATIONS",
+      "line": 250,
+      "expression": "5000"
+    },
+    {
+      "name": "MULTIFRAME_RANSAC_SAMPLE_SIZE",
+      "line": 251,
+      "expression": "4"
+    },
+    {
+      "name": "MULTIFRAME_RANSAC_MIN_UAV_GRIDS",
+      "line": 252,
+      "expression": "4"
+    },
+    {
+      "name": "MULTIFRAME_RANSAC_MIN_SAT_GRIDS",
+      "line": 253,
+      "expression": "4"
+    },
+    {
+      "name": "MULTIFRAME_RANSAC_MIN_HULL_AREA_FRAC",
+      "line": 254,
+      "expression": "0.01"
+    },
+    {
+      "name": "MULTIFRAME_RANSAC_COLLINEAR_EPS",
+      "line": 255,
+      "expression": "0.03"
+    },
+    {
+      "name": "MULTIFRAME_RANSAC_MIN_LATERAL_SPAN_FRAC",
+      "line": 256,
+      "expression": "0.08"
+    },
+    {
+      "name": "MULTIFRAME_RANSAC_MAX_SAMPLE_RETRIES",
+      "line": 257,
+      "expression": "100"
+    },
+    {
+      "name": "MULTIFRAME_ROBUST_ITERS",
+      "line": 258,
+      "expression": "5"
+    },
+    {
+      "name": "MULTIFRAME_HUBER_DELTA_M",
+      "line": 259,
+      "expression": "6.0"
+    },
+    {
+      "name": "MULTIFRAME_YAW_OFFSETS_DEG",
+      "line": 263,
+      "expression": "(0.0,)"
+    },
+    {
+      "name": "MULTIFRAME_MAX_ACCEPTED_YAW_OFFSET_DEG",
+      "line": 264,
+      "expression": "15.0"
+    },
+    {
+      "name": "MULTIFRAME_GATE_STRONG_DISTANCE_M",
+      "line": 265,
+      "expression": "10.0"
+    },
+    {
+      "name": "MULTIFRAME_GATE_WEAK_DISTANCE_M",
+      "line": 266,
+      "expression": "30.0"
+    },
+    {
+      "name": "MULTIFRAME_GATE_WEAK_MIN_INLIERS",
+      "line": 267,
+      "expression": "150"
+    },
+    {
+      "name": "MULTIFRAME_GATE_WEAK_MAX_RMSE_M",
+      "line": 268,
+      "expression": "10.0"
+    },
+    {
+      "name": "MULTIFRAME_GATE_WEAK_MIN_SAT_GRIDS",
+      "line": 269,
+      "expression": "6"
+    },
+    {
+      "name": "MULTIFRAME_GATE_OVERRIDE_MAX_DISTANCE_M",
+      "line": 270,
+      "expression": "180"
+    },
+    {
+      "name": "MULTIFRAME_GATE_OVERRIDE_MIN_SAT_GRIDS",
+      "line": 271,
+      "expression": "80"
+    },
+    {
+      "name": "LY_DIRECT_YAW_CORRECTION_LIMIT_DEG",
+      "line": 275,
+      "expression": "8.0"
+    },
+    {
+      "name": "DUAL_ANCHOR_AGREEMENT_POSITION_M",
+      "line": 280,
+      "expression": "35.0"
+    },
+    {
+      "name": "DUAL_ANCHOR_AGREEMENT_YAW_DEG",
+      "line": 281,
+      "expression": "8.0"
+    },
+    {
+      "name": "DUAL_ANCHOR_AGREEMENT_SCALE_LOG",
+      "line": 282,
+      "expression": "0.25"
+    },
+    {
+      "name": "DUAL_ANCHOR_CONFLICT_MULTIFRAME_SCORE_RATIO",
+      "line": 283,
+      "expression": "0.85"
+    },
+    {
+      "name": "ANCHOR_APPLY_SATELLITE_YAW",
+      "line": 284,
+      "expression": "True"
+    },
+    {
+      "name": "ANCHOR_APPLY_SATELLITE_SCALE",
+      "line": 288,
+      "expression": "bool(ENABLE_LY_DIRECT_ANCHOR_PIPELINE)"
+    },
+    {
+      "name": "SEQUENTIAL_ANCHOR_SCALE_FILTER_ENABLED",
+      "line": 289,
+      "expression": "not bool(ENABLE_LY_DIRECT_ANCHOR_PIPELINE)"
+    },
+    {
+      "name": "SEQUENTIAL_ANCHOR_SCALE_MIN_RAW",
+      "line": 290,
+      "expression": "0.65"
+    },
+    {
+      "name": "SEQUENTIAL_ANCHOR_SCALE_MAX_RAW",
+      "line": 291,
+      "expression": "1.35"
+    },
+    {
+      "name": "SEQUENTIAL_ANCHOR_SCALE_MIN_MULTIPLIER",
+      "line": 292,
+      "expression": "0.6"
+    },
+    {
+      "name": "SEQUENTIAL_ANCHOR_SCALE_MAX_MULTIPLIER",
+      "line": 293,
+      "expression": "1.6"
+    },
+    {
+      "name": "SEQUENTIAL_ANCHOR_SCALE_INITIAL_STD_LOG",
+      "line": 294,
+      "expression": "0.35"
+    },
+    {
+      "name": "SEQUENTIAL_ANCHOR_SCALE_PROCESS_STD_LOG",
+      "line": 295,
+      "expression": "0.015"
+    },
+    {
+      "name": "SEQUENTIAL_ANCHOR_SCALE_MIN_MEASUREMENT_STD_LOG",
+      "line": 296,
+      "expression": "0.065"
+    },
+    {
+      "name": "SEQUENTIAL_ANCHOR_SCALE_MAX_MEASUREMENT_STD_LOG",
+      "line": 297,
+      "expression": "0.25"
+    },
+    {
+      "name": "SEQUENTIAL_ANCHOR_SCALE_WARMUP_REQUIRED",
+      "line": 300,
+      "expression": "3"
+    },
+    {
+      "name": "SEQUENTIAL_ANCHOR_SCALE_WARMUP_MIN_RATIO",
+      "line": 301,
+      "expression": "0.2"
+    },
+    {
+      "name": "SEQUENTIAL_ANCHOR_SCALE_WARMUP_MIN_INLIERS",
+      "line": 302,
+      "expression": "500"
+    },
+    {
+      "name": "SEQUENTIAL_ANCHOR_SCALE_WARMUP_MAX_RMSE_M",
+      "line": 303,
+      "expression": "5.4"
+    },
+    {
+      "name": "SEQUENTIAL_ANCHOR_SCALE_WARMUP_MIN_DEVIATION",
+      "line": 304,
+      "expression": "0.06"
+    },
+    {
+      "name": "SEQUENTIAL_ANCHOR_SCALE_WARMUP_MAX_LOG_SPREAD",
+      "line": 305,
+      "expression": "0.12"
+    },
+    {
+      "name": "SEQUENCE_METRIC_SCALE_MULTIPLIER",
+      "line": 311,
+      "expression": "float(os.environ.get('SEQUENCE_METRIC_SCALE_MULTIPLIER', '1.0'))"
+    },
+    {
+      "name": "SEQUENCE_METRIC_SCALE_MAP_PATH",
+      "line": 319,
+      "expression": "os.environ.get('SEQUENCE_METRIC_SCALE_MAP_PATH', '').strip()"
+    },
+    {
+      "name": "SEQUENCE_METRIC_SCALE_MAP",
+      "line": 320,
+      "expression": "{}"
+    },
+    {
+      "name": "ANCHOR_ROBUST_COMPONENT_FUSION",
+      "line": 338,
+      "expression": "False"
+    },
+    {
+      "name": "ANCHOR_COMPONENT_CONSENSUS_MIN_HISTORY",
+      "line": 339,
+      "expression": "2"
+    },
+    {
+      "name": "ANCHOR_SCALE_CONSENSUS_REL_TOLERANCE",
+      "line": 340,
+      "expression": "0.05"
+    },
+    {
+      "name": "ANCHOR_YAW_CONSENSUS_DEG",
+      "line": 341,
+      "expression": "3.0"
+    },
+    {
+      "name": "ANCHOR_MAX_APPLIED_YAW_DEG",
+      "line": 342,
+      "expression": "5.0"
+    },
+    {
+      "name": "USE_GT_PITCH_FOR_ANCHOR_BACKPROJECTION",
+      "line": 346,
+      "expression": "False"
+    },
+    {
+      "name": "USE_GT_HEIGHT_FOR_ANCHOR_BACKPROJECTION",
+      "line": 347,
+      "expression": "False"
+    },
+    {
+      "name": "MINIMA_METHOD",
+      "line": 348,
+      "expression": "'MINIMA_Roma'"
+    },
+    {
+      "name": "MINIMA_MIN_CONF",
+      "line": 349,
+      "expression": "0.0"
+    },
+    {
+      "name": "MINIMA_MIN_MATCHES",
+      "line": 350,
+      "expression": "12"
+    },
+    {
+      "name": "MINIMA_INLIER_RATIO_GATE_ENABLED",
+      "line": 351,
+      "expression": "True"
+    },
+    {
+      "name": "MINIMA_MIN_INLIER_RATIO",
+      "line": 352,
+      "expression": "0.16"
+    },
+    {
+      "name": "MINIMA_RANSAC_THRESHOLD_M",
+      "line": 353,
+      "expression": "8.0"
+    },
+    {
+      "name": "MINIMA_MAX_RMSE_M",
+      "line": 354,
+      "expression": "5.5"
+    },
+    {
+      "name": "MINIMA_RESIDUAL_SCALE_MIN",
+      "line": 358,
+      "expression": "0.85"
+    },
+    {
+      "name": "MINIMA_RESIDUAL_SCALE_MAX",
+      "line": 359,
+      "expression": "1.42"
+    },
+    {
+      "name": "MINIMA_SCALE_OBSERVATION_MIN",
+      "line": 360,
+      "expression": "0.65"
+    },
+    {
+      "name": "MINIMA_SCALE_OBSERVATION_MAX",
+      "line": 361,
+      "expression": "1.55"
+    },
+    {
+      "name": "TEMPLATE_SEARCH_MARGIN_M",
+      "line": 363,
+      "expression": "160.0"
+    },
+    {
+      "name": "TEMPLATE_YAW_MIN_DEG",
+      "line": 364,
+      "expression": "-18.0"
+    },
+    {
+      "name": "TEMPLATE_YAW_MAX_DEG",
+      "line": 365,
+      "expression": "18.0"
+    },
+    {
+      "name": "TEMPLATE_YAW_STEP_DEG",
+      "line": 366,
+      "expression": "3.0"
+    },
+    {
+      "name": "TEMPLATE_TOPK_PER_YAW",
+      "line": 367,
+      "expression": "5"
+    },
+    {
+      "name": "TEMPLATE_NMS_RADIUS_M",
+      "line": 368,
+      "expression": "45.0"
+    },
+    {
+      "name": "TEMPLATE_MIN_NCC_SCORE",
+      "line": 369,
+      "expression": "-1.0"
+    },
+    {
+      "name": "OVERLAP_MAX_RMSE_M",
+      "line": 370,
+      "expression": "20.0"
+    },
+    {
+      "name": "ANCHOR_CONTINUITY_GATE_ENABLED",
+      "line": 371,
+      "expression": "True"
+    },
+    {
+      "name": "TEMPLATE_ANCHOR_CONTINUITY_GATE_ENABLED",
+      "line": 372,
+      "expression": "True"
+    },
+    {
+      "name": "MINIMA_ANCHOR_CONTINUITY_GATE_ENABLED",
+      "line": 373,
+      "expression": "True"
+    },
+    {
+      "name": "ANCHOR_LARGE_POSITION_INNOVATION_M",
+      "line": 376,
+      "expression": "60.0"
+    },
+    {
+      "name": "ANCHOR_LARGE_POSITION_INNOVATION_BLEND",
+      "line": 377,
+      "expression": "0.5"
+    },
+    {
+      "name": "ANCHOR_MAX_YAW_INNOVATION_DEG",
+      "line": 378,
+      "expression": "8.0"
+    },
+    {
+      "name": "ANCHOR_YAW_INNOVATION_HARD_REJECT_ENABLED",
+      "line": 381,
+      "expression": "False"
+    },
+    {
+      "name": "ANCHOR_LARGE_YAW_INNOVATION_BLEND",
+      "line": 382,
+      "expression": "0.5"
+    },
+    {
+      "name": "ANCHOR_EXTRAPOLATION_GATE_ENABLED",
+      "line": 385,
+      "expression": "False"
+    },
+    {
+      "name": "ANCHOR_EXTRAPOLATION_HISTORY",
+      "line": 386,
+      "expression": "3"
+    },
+    {
+      "name": "ANCHOR_EXTRAPOLATION_MIN_HISTORY",
+      "line": 387,
+      "expression": "2"
+    },
+    {
+      "name": "ANCHOR_EXTRAPOLATION_MAX_POSITION_ERROR_M",
+      "line": 388,
+      "expression": "45.0"
+    },
+    {
+      "name": "ANCHOR_EXTRAPOLATION_MAX_YAW_ERROR_DEG",
+      "line": 389,
+      "expression": "10.0"
+    },
+    {
+      "name": "ANCHOR_ACCEPTED_WEIGHT",
+      "line": 391,
+      "expression": "5.0"
+    },
+    {
+      "name": "PROPAGATED_WINDOW_WEIGHT",
+      "line": 392,
+      "expression": "1.0"
+    },
+    {
+      "name": "USE_FINAL_GLOBAL_POSE_GRAPH",
+      "line": 394,
+      "expression": "False"
+    },
+    {
+      "name": "POSE_GRAPH_USE_ANCHOR_FREE_ODOMETRY",
+      "line": 398,
+      "expression": "True"
+    },
+    {
+      "name": "POSE_GRAPH_ODOM_SIGMA_M",
+      "line": 399,
+      "expression": "1.5"
+    },
+    {
+      "name": "POSE_GRAPH_ANCHOR_SIGMA_M",
+      "line": 400,
+      "expression": "6.0"
+    },
+    {
+      "name": "POSE_GRAPH_OPTIMIZE_GLOBAL_SCALE",
+      "line": 401,
+      "expression": "True"
+    },
+    {
+      "name": "POSE_GRAPH_GLOBAL_SCALE_PRIOR_SIGMA",
+      "line": 402,
+      "expression": "0.25"
+    },
+    {
+      "name": "POSE_GRAPH_GLOBAL_SCALE_WARN_MIN",
+      "line": 403,
+      "expression": "0.55"
+    },
+    {
+      "name": "POSE_GRAPH_GLOBAL_SCALE_WARN_MAX",
+      "line": 404,
+      "expression": "1.8"
+    }
+  ]
+}

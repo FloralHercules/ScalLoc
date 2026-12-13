@@ -1,0 +1,50 @@
+"""
+实验A：LY-only 配置
+强制所有轨迹都用 LY direct pipeline 锚定，完全禁用 BEV
+"""
+
+# ============================================================================
+# 核心开关：强制 LY-only
+# ============================================================================
+ENABLE_LY_DIRECT_ANCHOR_PIPELINE = True      # ✅ 启用 LY direct pipeline
+ENABLE_MULTIFRAME_3D_UTM_ANCHOR = True        # ✅ LY 使用的 multiframe 3D anchor
+
+ENABLE_BEV_ANCHOR = False                     # ❌ 禁用 BEV anchor
+ENABLE_DUAL_ANCHOR_FUSION = False             # ❌ 禁用双锚点融合
+ENABLE_BEV_RESCUE_MODE = False                # ❌ 禁用 BEV rescue（关键！）
+ENABLE_BEV_GUIDED_LY_RETRY = False            # ❌ 禁用 BEV 引导的 LY 重试
+ENABLE_ORBIT_LEGACY_BEV_PIPELINE = False      # ❌ 禁用 Orbit 的 legacy BEV
+
+# ============================================================================
+# LY pipeline 相关参数（保持当前最优配置）
+# ============================================================================
+LY_STRICT_VGGT_SURFACE_PROFILE = False
+VGGT_WINDOW_SIZE = 12
+VGGT_WINDOW_OVERLAP = 1
+VGGT_WINDOW_STITCH_MODE = 1
+VGGT_CONF_PERCENTILE = 25.0
+VGGT_USE_DEPTH_UNPROJECT = False
+VGGT_FIXED_K_TRACK_BA_ENABLED = True
+
+# Multiframe 匹配参数（LY 专用值）
+MULTIFRAME_GRID_SIZE = 12
+MULTIFRAME_MAX_MATCHES_PER_GRID_PAIR = 8
+MULTIFRAME_MAX_CORRESPONDENCES_PER_FRAME = 1000
+MULTIFRAME_MIN_CORRESPONDENCES = 20
+MULTIFRAME_MIN_INLIERS = 80
+MULTIFRAME_MIN_INLIER_RATIO = 0.01
+MULTIFRAME_RANSAC_THRESHOLD_M = 12.0
+MULTIFRAME_MAX_RMSE_M = 15.0
+
+# 尺度处理
+ANCHOR_APPLY_SATELLITE_SCALE = True
+SEQUENTIAL_ANCHOR_SCALE_FILTER_ENABLED = False
+
+# ============================================================================
+# 说明
+# ============================================================================
+# 此配置确保：
+# 1. 所有窗口都通过 LY direct pipeline 获得锚点
+# 2. 即使 LY 失败，也不会触发 BEV rescue
+# 3. Orbit 序列也不会切换到 legacy BEV
+# 4. 纯粹测试 LY 分支的性能上限和失败模式

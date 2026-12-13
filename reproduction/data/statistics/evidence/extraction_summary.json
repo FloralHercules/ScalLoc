@@ -1,0 +1,16 @@
+{
+  "dataset": "@scalloc/data/Thermal-UAV-v2/test/changsha",
+  "srt_source": "@video/低分辨率DSM-dataset",
+  "sequences": 216,
+  "sampled_rows": 28112,
+  "missing_srt": [],
+  "csv_rows": 28112,
+  "mismatched_rows": 0,
+  "missing_csv_indices": 0,
+  "nonzero_first_FrameCnt": 0,
+  "mean_abs_target_delta_ms": 0.0,
+  "max_abs_target_delta_ms": 0.0,
+  "p95_abs_target_delta_ms": 0.0,
+  "interpretation": "Delta is SRT-sample timestamp versus nominal 1Hz grid; not sensor sync error, GNSS error or image exposure timing calibration.",
+  "yaw_definition": "CSV yaw is SRT gb_yaw (gimbal/camera heading), not independent aircraft body yaw."
+}

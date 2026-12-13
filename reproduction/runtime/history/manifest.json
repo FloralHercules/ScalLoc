@@ -1,0 +1,108 @@
+{
+  "origin": "historical_legacy_end_snapshot",
+  "note": "A different main implementation from the frozen 12x18/native baseline. Files are inert source snapshots; restore only to an explicit work copy.",
+  "files": [
+    {
+      "name": "analysis_ly_vs_bev.py",
+      "archive_file": "analysis_ly_vs_bev.py.source",
+      "sha256": "7397b91c8f6020aaa14118646a09d357406d4b5f2ddd8e3a4059c02fa2c4d190",
+      "bytes": 9419
+    },
+    {
+      "name": "analyze_config_differences.py",
+      "archive_file": "analyze_config_differences.py.source",
+      "sha256": "21992afa8117083aeb6f6f8d40129bafdbc84b360da8845129e187e9bb1e97f4",
+      "bytes": 4791
+    },
+    {
+      "name": "config_bev_only.py",
+      "archive_file": "config_bev_only.py.source",
+      "sha256": "a21d4a3506d6d735accc12445e68af126b0bf7e8a891f9f307ecc01770ea0bbb",
+      "bytes": 2583
+    },
+    {
+      "name": "config_ly_only.py",
+      "archive_file": "config_ly_only.py.source",
+      "sha256": "c80e4d0db30450b5e6a8b41a3eab81a541e8d1fdaa6bbbb4758e10804c349bc8",
+      "bytes": 2105
+    },
+    {
+      "name": "hyperparameter_planning.py",
+      "archive_file": "hyperparameter_planning.py.source",
+      "sha256": "62e90e6868b61902269579760f9dbe2fefbe5666ec6cb39658f6fc8b5270d8da",
+      "bytes": 5047
+    },
+    {
+      "name": "minima_se2.py",
+      "archive_file": "minima_se2.py.source",
+      "sha256": "b929d79b9d54207075e30d763a12c0454787a031426c599ddeccff5834f50478",
+      "bytes": 257594
+    },
+    {
+      "name": "monitor_and_run_bev.sh",
+      "archive_file": "monitor_and_run_bev.sh.source",
+      "sha256": "d320f2e34bf60631d7d5508a8896bc2dbec550feb930ecdeb7ec88e242a6d60c",
+      "bytes": 852
+    },
+    {
+      "name": "requirements.txt",
+      "archive_file": "requirements.txt.source",
+      "sha256": "aaba5f5f38eef07bb6e7cd1ed47cc84811e99b2515fa776eee2a35e8860df85c",
+      "bytes": 464
+    },
+    {
+      "name": "run.py",
+      "archive_file": "run.py.source",
+      "sha256": "8a4f41dad2d250a4fbf6599ca362c166faf27c2f13cd98c7c2873af0630d77c4",
+      "bytes": 1015
+    },
+    {
+      "name": "run_ablation_experiments.py",
+      "archive_file": "run_ablation_experiments.py.source",
+      "sha256": "28c360af98d914fe859d033ae504441b6b8eed2caf2a8c20a59889780926706f",
+      "bytes": 5972
+    },
+    {
+      "name": "run_full_hyperparameter_no_timeout.py",
+      "archive_file": "run_full_hyperparameter_no_timeout.py.source",
+      "sha256": "66f188453671e01c96f6583257252c1c7b14ebdbcb92a31b8eefaa6ac52e441d",
+      "bytes": 11822
+    },
+    {
+      "name": "run_full_hyperparameter_sweep.py",
+      "archive_file": "run_full_hyperparameter_sweep.py.source",
+      "sha256": "b0fbf1d59fadff8911a7fb721239ab74f27db7bdcf85ea6a2680be3f243a2264",
+      "bytes": 14439
+    },
+    {
+      "name": "run_hyperparameter_sweep.py",
+      "archive_file": "run_hyperparameter_sweep.py.source",
+      "sha256": "c6e1d17e7b1ff96a27ad61c9f576f182c8d6294fba00a5b81de01e94997bd42f",
+      "bytes": 12665
+    },
+    {
+      "name": "run_robustness_experiments.sh",
+      "archive_file": "run_robustness_experiments.sh.source",
+      "sha256": "26216413e85e194ff2c34e380607b7e3aff0880837de08385d8a5ab4bf4b4191",
+      "bytes": 4294
+    },
+    {
+      "name": "ScalLoc1.py",
+      "archive_file": "ScalLoc1.py.source",
+      "sha256": "7189e9ee5c508f6628a9a68f7e37b6e7c4e93830116256e9ae51468ce0a17463",
+      "bytes": 370262
+    },
+    {
+      "name": "switch_config.sh",
+      "archive_file": "switch_config.sh.source",
+      "sha256": "11e304e51d70c6f496fc028ca830f4989baad634cc281e60e40fb9e9f06104bd",
+      "bytes": 3720
+    },
+    {
+      "name": "utils.py",
+      "archive_file": "utils.py.source",
+      "sha256": "93a2c8d4df7a0ed38b6ba5e68d399503fe6e4a62d3552dfd9742f82198a10f9a",
+      "bytes": 26053
+    }
+  ]
+}

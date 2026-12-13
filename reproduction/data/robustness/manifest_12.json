@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "seed": 20261209,
+  "selection": "1 per scene/lighting/motion from frozen parent24; exhaustive 2^12 metadata-only height/pitch balancing; seeded SHA256 ties",
+  "evaluation_protocol": "author_confirmed_fixed_before_full_evaluation",
+  "parameter_tuning_subset": "none_author_confirmed",
+  "selection_pool": "frozen_manifest_24_metadata_subset",
+  "benchmark_sequence_count": 216,
+  "geographical_independence": "not_claimed",
+  "subset_purpose": "new_robustness_evaluation_only_not_parameter_tuning",
+  "site_metadata_available": false,
+  "sequences": [
+    {
+      "sequence": "Rural_Day_Curve_H200_P35_S02",
+      "scene": "Rural",
+      "lighting": "Day",
+      "motion": "Curve",
+      "nominal_height": 200,
+      "nominal_pitch": 35,
+      "site": "unknown",
+      "frame_count": 122,
+      "window_count": 11,
+      "telemetry_sha256": "4fc766c0a5a8a56f9aaaacd6563cbb53e1650d76e15e3fd285a7742580039a5b",
+      "position_bearing_deg": 0,
+      "yaw_sign": -1
+    },
+    {
+      "sequence": "Rural_Day_Orbit_H250_P30_S02",
+      "scene": "Rural",
+      "lighting": "Day",
+      "motion": "Orbit",
+      "nominal_height": 250,
+      "nominal_pitch": 30,
+      "site": "unknown",
+      "frame_count": 226,
+      "window_count": 21,
+      "telemetry_sha256": "5bc3c26c89620da34715505e324cb31d40fb8602ddc755a4c790350fdfd1a22c",
+      "position_bearing_deg": 180,
+      "yaw_sign": -1
+    },
+    {
+      "sequence": "Rural_Day_Straight_H150_P40_S01",
+      "scene": "Rural",
+      "lighting": "Day",
+      "motion": "Straight",
+      "nominal_height": 150,
+      "nominal_pitch": 40,
+      "site": "unknown",
+      "frame_count": 121,
+      "window_count": 11,
+      "telemetry_sha256": "0617cdf906d33eb3cb9cec01fb3aa3cbfb89ded07d3f5344236f9dbc1186fbc0",
+      "position_bearing_deg": 180,
+      "yaw_sign": -1
+    },
+    {
+      "sequence": "Rural_Night_Curve_H250_P40_S02",
+      "scene": "Rural",
+      "lighting": "Night",
+      "motion": "Curve",
+      "nominal_height": 250,
+      "nominal_pitch": 40,
+      "site": "unknown",
+      "frame_count": 122,
+      "window_count": 11,
+      "telemetry_sha256": "d08d68c14431428138d4f59700e62648dc98a82ed9a7392ec4cf742424e19326",
+      "position_bearing_deg": 90,
+      "yaw_sign": 1
+    },
+    {
+      "sequence": "Rural_Night_Orbit_H200_P35_S02",
+      "scene": "Rural",
+      "lighting": "Night",
+      "motion": "Orbit",
+      "nominal_height": 200,
+      "nominal_pitch": 35,
+      "site": "unknown",
+      "frame_count": 141,
+      "window_count": 13,
+      "telemetry_sha256": "2a7b0526e6091f3ad01c4190c4c5ec62273d4c62baf69930e63da16fd8739710",
+      "position_bearing_deg": 270,
+      "yaw_sign": 1
+    },
+    {
+      "sequence": "Rural_Night_Straight_H200_P35_S02",
+      "scene": "Rural",
+      "lighting": "Night",
+      "motion": "Straight",
+      "nominal_height": 200,
+      "nominal_pitch": 35,
+      "site": "unknown",
+      "frame_count": 123,
+      "window_count": 12,
+      "telemetry_sha256": "7d86d50527a497fa414bccd027a69048236ce8bbfad2c78f855e015946741f09",
+      "position_bearing_deg": 180,
+      "yaw_sign": -1
+    },
+    {
+      "sequence": "Urban_Day_Curve_H250_P40_S01",
+      "scene": "Urban",
+      "lighting": "Day",
+      "motion": "Curve",
+      "nominal_height": 250,
+      "nominal_pitch": 40,
+      "site": "unknown",
+      "frame_count": 124,
+      "window_count": 12,
+      "telemetry_sha256": "054f7a405199fa576fe8b4ebd219dc7ef8741c3df1619fed4652fd0f12feca3e",
+      "position_bearing_deg": 90,
+      "yaw_sign": 1
+    },
+    {
+      "sequence": "Urban_Day_Orbit_H150_P30_S01",
+      "scene": "Urban",
+      "lighting": "Day",
+      "motion": "Orbit",
+      "nominal_height": 150,
+      "nominal_pitch": 30,
+      "site": "unknown",
+      "frame_count": 151,
+      "window_count": 14,
+      "telemetry_sha256": "0624dbb7524adf0c94d523e6a176ae70d0d004972a7e571b11d3640c7ebd37b6",
+      "position_bearing_deg": 90,
+      "yaw_sign": 1
+    },
+    {
+      "sequence": "Urban_Day_Straight_H150_P35_S02",
+      "scene": "Urban",
+      "lighting": "Day",
+      "motion": "Straight",
+      "nominal_height": 150,
+      "nominal_pitch": 35,
+      "site": "unknown",
+      "frame_count": 124,
+      "window_count": 12,
+      "telemetry_sha256": "02dac1b1eef01b342af2b8a9e3cb6f9109d5949e3d36d8fbd1432243aa0c3149",
+      "position_bearing_deg": 0,
+      "yaw_sign": 1
+    },
+    {
+      "sequence": "Urban_Night_Curve_H250_P40_S01",
+      "scene": "Urban",
+      "lighting": "Night",
+      "motion": "Curve",
+      "nominal_height": 250,
+      "nominal_pitch": 40,
+      "site": "unknown",
+      "frame_count": 122,
+      "window_count": 11,
+      "telemetry_sha256": "bd14f0ae9275d77f6327753f8eb79931dcf18637982be1b31a15ccce781ec35d",
+      "position_bearing_deg": 270,
+      "yaw_sign": -1
+    },
+    {
+      "sequence": "Urban_Night_Orbit_H200_P30_S01",
+      "scene": "Urban",
+      "lighting": "Night",
+      "motion": "Orbit",
+      "nominal_height": 200,
+      "nominal_pitch": 30,
+      "site": "unknown",
+      "frame_count": 161,
+      "window_count": 15,
+      "telemetry_sha256": "25fc03f92ab7f1314c0aa68df55fa20152d975d1ccaebcfcb019864a5e0228a1",
+      "position_bearing_deg": 270,
+      "yaw_sign": -1
+    },
+    {
+      "sequence": "Urban_Night_Straight_H150_P30_S02",
+      "scene": "Urban",
+      "lighting": "Night",
+      "motion": "Straight",
+      "nominal_height": 150,
+      "nominal_pitch": 30,
+      "site": "unknown",
+      "frame_count": 126,
+      "window_count": 12,
+      "telemetry_sha256": "b6995ffcd8e8c97d0d8f32f90fe116c883217bad0950bab65d4d17d81bb5833c",
+      "position_bearing_deg": 0,
+      "yaw_sign": 1
+    }
+  ],
+  "conditions": [
+    {
+      "id": "R0"
+    },
+    {
+      "id": "E3_position_25m",
+      "initial_position_m": 25
+    },
+    {
+      "id": "E3_position_50m",
+      "initial_position_m": 50
+    },
+    {
+      "id": "E3_position_100m",
+      "initial_position_m": 100
+    },
+    {
+      "id": "E3_yaw_5deg",
+      "initial_yaw_magnitude_deg": 5
+    },
+    {
+      "id": "E3_yaw_10deg",
+      "initial_yaw_magnitude_deg": 10
+    },
+    {
+      "id": "E3_yaw_20deg",
+      "initial_yaw_magnitude_deg": 20
+    },
+    {
+      "id": "E3_height_minus10pct",
+      "initial_height_fraction": -0.1
+    },
+    {
+      "id": "E3_height_plus10pct",
+      "initial_height_fraction": 0.1
+    },
+    {
+      "id": "E4_pitch_minus5deg",
+      "pitch_bias_deg": -5
+    },
+    {
+      "id": "E4_pitch_plus5deg",
+      "pitch_bias_deg": 5
+    },
+    {
+      "id": "E4_height_minus10pct",
+      "height_bias_fraction": -0.1
+    },
+    {
+      "id": "E4_height_plus10pct",
+      "height_bias_fraction": 0.1
+    },
+    {
+      "id": "E4_joint_minus",
+      "pitch_bias_deg": -5,
+      "height_bias_fraction": -0.1
+    },
+    {
+      "id": "E4_joint_plus",
+      "pitch_bias_deg": 5,
+      "height_bias_fraction": 0.1
+    },
+    {
+      "id": "E5_outage_1windows",
+      "outage_start_window": 2,
+      "outage_windows": 1
+    },
+    {
+      "id": "E5_outage_2windows",
+      "outage_start_window": 2,
+      "outage_windows": 2
+    },
+    {
+      "id": "E5_outage_4windows",
+      "outage_start_window": 2,
+      "outage_windows": 4
+    }
+  ],
+  "task_count": 216,
+  "approved_robustness_sample_size": 12,
+  "parent_manifest_name": "manifest_24.json",
+  "parent_manifest_sha256": "87ea5f84dd09a1e94acad2020661f8f0de3a3094ac4bd28c9a066b08133a1ff0",
+  "parent_sequence_count": 24,
+  "selection_rule": "Minimize total absolute height/pitch count deviation from 4 each, then squared deviation, then maximum deviation; SHA256 seeded tie-break",
+  "position_bearing_convention": "degrees counterclockwise from east: 0 east, 90 north, 180 west, 270 south",
+  "perturbation_assignment": "Independent seed20261209 SHA256 ranking; position cycle[0,90,180,270], yaw sign cycle[-1,+1]"
+}

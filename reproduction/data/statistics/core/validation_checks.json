@@ -1,0 +1,63 @@
+[
+  {
+    "method": "SCC-Loc",
+    "input_rows": 28112,
+    "max_reference_coordinate_yaw_difference": 1.3969838619232178e-09
+  },
+  {
+    "method": "OrthoLoC",
+    "input_rows": 28112,
+    "max_reference_coordinate_yaw_difference": 1.3969838619232178e-09
+  },
+  {
+    "method": "OrthoTrack",
+    "input_rows": 28112,
+    "max_reference_coordinate_yaw_difference": 1.3969838619232178e-09
+  },
+  {
+    "method": "DROID-SLAM",
+    "input_rows": 28112,
+    "max_reference_coordinate_yaw_difference": 1.3969838619232178e-09
+  },
+  {
+    "method": "ORB-SLAM3",
+    "input_rows": 28112,
+    "max_reference_coordinate_yaw_difference": 4.656612873077393e-10
+  },
+  {
+    "method": "VGGT-SLAM",
+    "input_rows": 28112,
+    "max_reference_coordinate_yaw_difference": 1.3969838619232178e-09
+  },
+  {
+    "method": "DROID-SLAM-C",
+    "input_rows": 28112,
+    "max_reference_coordinate_yaw_difference": 4.656612873077393e-10
+  },
+  {
+    "method": "VGGT-SLAM-C",
+    "input_rows": 28112,
+    "max_reference_coordinate_yaw_difference": 4.656612873077393e-10
+  },
+  {
+    "method": "ORB-SLAM3-C",
+    "input_rows": 28112,
+    "max_reference_coordinate_yaw_difference": 4.656612873077393e-10
+  },
+  {
+    "check": "expected frames",
+    "value": 28112
+  },
+  {
+    "check": "expected trajectories",
+    "value": 216
+  },
+  {
+    "check": "ScalLoc recomputed ME",
+    "value": 26.96914171634171
+  },
+  {
+    "check": "reference GT and frame keys matched",
+    "value": true
+  }
+]

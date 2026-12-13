@@ -1,0 +1,566 @@
+{
+  "definition": "Frame-weighted mean of archived horizontal errors; no trajectories excluded.",
+  "source_scope": "Original ws12_kf3 benchmark, not the Figure 9 diagnostic reruns.",
+  "caveat": "low_inlier_ratio denotes map-anchor correspondence support, not ground-plane RANSAC support; reasons may co-occur.",
+  "sources": [
+    {
+      "path": "@revision/statistics/per_trajectory_metrics.csv",
+      "sha256": "46e947fb0985d5512ff9b4eb47736f538f60f27a4e6b7370ad28db18381b8545"
+    },
+    {
+      "path": "@revision/statistics/anchor_events.csv",
+      "sha256": "a1f27f8db1e8ee5e0163f103ec439700e15a6a1c2bc5b749ddab8c3dfac6e0a3"
+    },
+    {
+      "path": "@revision/statistics/motion_metrics.csv",
+      "sha256": "746ce76a120848f69d697ed6a562617413494d745f6e5ada5212b01ecc9333c8"
+    }
+  ],
+  "pitch_summary": [
+    {
+      "pitch": 30,
+      "trajectories": 24,
+      "frames": 4034,
+      "ME_m": 72.9264730046629,
+      "windows": 376,
+      "rejected_windows": 112,
+      "rejection_pct": 29.78723404255319,
+      "low_anchor_inlier_ratio_events": 100
+    },
+    {
+      "pitch": 35,
+      "trajectories": 24,
+      "frames": 3419,
+      "ME_m": 31.96776143874875,
+      "windows": 319,
+      "rejected_windows": 51,
+      "rejection_pct": 15.987460815047022,
+      "low_anchor_inlier_ratio_events": 40
+    },
+    {
+      "pitch": 40,
+      "trajectories": 24,
+      "frames": 2910,
+      "ME_m": 33.75515127278732,
+      "windows": 271,
+      "rejected_windows": 44,
+      "rejection_pct": 16.236162361623617,
+      "low_anchor_inlier_ratio_events": 23
+    }
+  ],
+  "cells": [
+    {
+      "height": 150,
+      "pitch": 30,
+      "trajectories": 8,
+      "frames": 1045,
+      "ME_m": 88.56649090502576,
+      "error_contributions": [
+        {
+          "sequence": "Rural_Night_Orbit_H150_P30_S01",
+          "frames": 136,
+          "ME_m": 290.1857776113273,
+          "cumulative_error_share_pct": 42.64118874357553
+        },
+        {
+          "sequence": "Urban_Day_Orbit_H150_P30_S02",
+          "frames": 112,
+          "ME_m": 317.0967405874242,
+          "cumulative_error_share_pct": 38.37285144654504
+        },
+        {
+          "sequence": "Urban_Day_Orbit_H150_P30_S01",
+          "frames": 151,
+          "ME_m": 42.68589741068068,
+          "cumulative_error_share_pct": 6.964270564909053
+        },
+        {
+          "sequence": "Urban_Night_Orbit_H150_P30_S02",
+          "frames": 111,
+          "ME_m": 39.62619745084116,
+          "cumulative_error_share_pct": 4.752472907301465
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H150_P30_S01",
+          "frames": 133,
+          "ME_m": 21.99630460210733,
+          "cumulative_error_share_pct": 3.160935527674814
+        },
+        {
+          "sequence": "Rural_Night_Orbit_H150_P30_S02",
+          "frames": 147,
+          "ME_m": 10.521687028161983,
+          "cumulative_error_share_pct": 1.671155974271025
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H150_P30_S02",
+          "frames": 134,
+          "ME_m": 10.690509006691654,
+          "cumulative_error_share_pct": 1.5478093072975363
+        },
+        {
+          "sequence": "Urban_Night_Orbit_H150_P30_S01",
+          "frames": 121,
+          "ME_m": 6.802307079727104,
+          "cumulative_error_share_pct": 0.8893155284255317
+        }
+      ]
+    },
+    {
+      "height": 200,
+      "pitch": 30,
+      "trajectories": 8,
+      "frames": 1371,
+      "ME_m": 27.103566536776437,
+      "error_contributions": [
+        {
+          "sequence": "Urban_Day_Orbit_H200_P30_S02",
+          "frames": 151,
+          "ME_m": 62.28052370738443,
+          "cumulative_error_share_pct": 25.30843585951239
+        },
+        {
+          "sequence": "Rural_Night_Orbit_H200_P30_S01",
+          "frames": 212,
+          "ME_m": 40.80856784088361,
+          "cumulative_error_share_pct": 23.282162531894027
+        },
+        {
+          "sequence": "Urban_Night_Orbit_H200_P30_S01",
+          "frames": 161,
+          "ME_m": 32.05864979720989,
+          "cumulative_error_share_pct": 13.890158629113646
+        },
+        {
+          "sequence": "Rural_Night_Orbit_H200_P30_S02",
+          "frames": 191,
+          "ME_m": 19.187832281230655,
+          "cumulative_error_share_pct": 9.862690006217
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H200_P30_S02",
+          "frames": 181,
+          "ME_m": 19.86528931792017,
+          "cumulative_error_share_pct": 9.676305500906707
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H200_P30_S01",
+          "frames": 157,
+          "ME_m": 17.643679238461846,
+          "cumulative_error_share_pct": 7.454609668261305
+        },
+        {
+          "sequence": "Urban_Night_Orbit_H200_P30_S02",
+          "frames": 156,
+          "ME_m": 13.255306764283505,
+          "cumulative_error_share_pct": 5.56481182804707
+        },
+        {
+          "sequence": "Urban_Day_Orbit_H200_P30_S01",
+          "frames": 162,
+          "ME_m": 11.378967991123359,
+          "cumulative_error_share_pct": 4.960825976047854
+        }
+      ]
+    },
+    {
+      "height": 250,
+      "pitch": 30,
+      "trajectories": 8,
+      "frames": 1618,
+      "ME_m": 101.65291680045593,
+      "error_contributions": [
+        {
+          "sequence": "Rural_Night_Orbit_H250_P30_S02",
+          "frames": 211,
+          "ME_m": 533.9600279700156,
+          "cumulative_error_share_pct": 68.50035788192851
+        },
+        {
+          "sequence": "Rural_Night_Orbit_H250_P30_S01",
+          "frames": 231,
+          "ME_m": 74.33257988757568,
+          "cumulative_error_share_pct": 10.439815515646304
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H250_P30_S02",
+          "frames": 226,
+          "ME_m": 47.14018740784135,
+          "cumulative_error_share_pct": 6.477409918289329
+        },
+        {
+          "sequence": "Urban_Night_Orbit_H250_P30_S01",
+          "frames": 176,
+          "ME_m": 54.4879738716069,
+          "cumulative_error_share_pct": 5.830623046045536
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H250_P30_S01",
+          "frames": 181,
+          "ME_m": 26.298350659768843,
+          "cumulative_error_share_pct": 2.8940679573580956
+        },
+        {
+          "sequence": "Urban_Day_Orbit_H250_P30_S02",
+          "frames": 221,
+          "ME_m": 19.01605330416818,
+          "cumulative_error_share_pct": 2.5551376292938737
+        },
+        {
+          "sequence": "Urban_Night_Orbit_H250_P30_S02",
+          "frames": 176,
+          "ME_m": 21.307732703398695,
+          "cumulative_error_share_pct": 2.28008766947661
+        },
+        {
+          "sequence": "Urban_Day_Orbit_H250_P30_S01",
+          "frames": 196,
+          "ME_m": 8.580365134805874,
+          "cumulative_error_share_pct": 1.0225003819617486
+        }
+      ]
+    },
+    {
+      "height": 150,
+      "pitch": 35,
+      "trajectories": 8,
+      "frames": 899,
+      "ME_m": 46.91479697766865,
+      "error_contributions": [
+        {
+          "sequence": "Urban_Day_Orbit_H150_P35_S02",
+          "frames": 86,
+          "ME_m": 336.1379921871574,
+          "cumulative_error_share_pct": 68.54038188723995
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H150_P35_S02",
+          "frames": 111,
+          "ME_m": 33.23536829160271,
+          "cumulative_error_share_pct": 8.746895570008633
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H150_P35_S01",
+          "frames": 141,
+          "ME_m": 21.00970551787838,
+          "cumulative_error_share_pct": 7.02375808183313
+        },
+        {
+          "sequence": "Rural_Night_Orbit_H150_P35_S02",
+          "frames": 121,
+          "ME_m": 16.02962564970925,
+          "cumulative_error_share_pct": 4.598743822212184
+        },
+        {
+          "sequence": "Urban_Night_Orbit_H150_P35_S01",
+          "frames": 91,
+          "ME_m": 20.351321325574588,
+          "cumulative_error_share_pct": 4.391010450398398
+        },
+        {
+          "sequence": "Urban_Night_Orbit_H150_P35_S02",
+          "frames": 111,
+          "ME_m": 10.20502765756135,
+          "cumulative_error_share_pct": 2.685762661829509
+        },
+        {
+          "sequence": "Rural_Night_Orbit_H150_P35_S01",
+          "frames": 127,
+          "ME_m": 8.206952100613744,
+          "cumulative_error_share_pct": 2.4712466104711814
+        },
+        {
+          "sequence": "Urban_Day_Orbit_H150_P35_S01",
+          "frames": 111,
+          "ME_m": 5.859863652526743,
+          "cumulative_error_share_pct": 1.5422009160070322
+        }
+      ]
+    },
+    {
+      "height": 200,
+      "pitch": 35,
+      "trajectories": 8,
+      "frames": 1166,
+      "ME_m": 36.61448897392626,
+      "error_contributions": [
+        {
+          "sequence": "Urban_Night_Orbit_H200_P35_S01",
+          "frames": 152,
+          "ME_m": 109.0636703362104,
+          "cumulative_error_share_pct": 38.83042727685166
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H200_P35_S02",
+          "frames": 133,
+          "ME_m": 53.56672271007753,
+          "cumulative_error_share_pct": 16.687650284560974
+        },
+        {
+          "sequence": "Rural_Night_Orbit_H200_P35_S01",
+          "frames": 191,
+          "ME_m": 36.47403864751574,
+          "cumulative_error_share_pct": 16.317953592130856
+        },
+        {
+          "sequence": "Urban_Night_Orbit_H200_P35_S02",
+          "frames": 126,
+          "ME_m": 27.236226633772965,
+          "cumulative_error_share_pct": 8.038332322099777
+        },
+        {
+          "sequence": "Rural_Night_Orbit_H200_P35_S02",
+          "frames": 141,
+          "ME_m": 19.24735552644469,
+          "cumulative_error_share_pct": 6.3568015494725145
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H200_P35_S01",
+          "frames": 136,
+          "ME_m": 18.344565952258158,
+          "cumulative_error_share_pct": 5.843792965375925
+        },
+        {
+          "sequence": "Urban_Day_Orbit_H200_P35_S01",
+          "frames": 136,
+          "ME_m": 13.205702144492143,
+          "cumulative_error_share_pct": 4.206771067556025
+        },
+        {
+          "sequence": "Urban_Day_Orbit_H200_P35_S02",
+          "frames": 151,
+          "ME_m": 10.51273247772241,
+          "cumulative_error_share_pct": 3.71827094195228
+        }
+      ]
+    },
+    {
+      "height": 250,
+      "pitch": 35,
+      "trajectories": 8,
+      "frames": 1354,
+      "ME_m": 18.042008665110654,
+      "error_contributions": [
+        {
+          "sequence": "Rural_Night_Orbit_H250_P35_S01",
+          "frames": 197,
+          "ME_m": 25.78798978168174,
+          "cumulative_error_share_pct": 20.796017020052524
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H250_P35_S01",
+          "frames": 171,
+          "ME_m": 28.244222675908556,
+          "cumulative_error_share_pct": 19.770706354344426
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H250_P35_S02",
+          "frames": 181,
+          "ME_m": 21.768683549783873,
+          "cumulative_error_share_pct": 16.128990627676266
+        },
+        {
+          "sequence": "Rural_Night_Orbit_H250_P35_S02",
+          "frames": 181,
+          "ME_m": 17.023775979114344,
+          "cumulative_error_share_pct": 12.61336371521289
+        },
+        {
+          "sequence": "Urban_Day_Orbit_H250_P35_S01",
+          "frames": 156,
+          "ME_m": 17.435987430985293,
+          "cumulative_error_share_pct": 11.134419871118192
+        },
+        {
+          "sequence": "Urban_Night_Orbit_H250_P35_S01",
+          "frames": 171,
+          "ME_m": 9.407523099231033,
+          "cumulative_error_share_pct": 6.585183060295567
+        },
+        {
+          "sequence": "Urban_Day_Orbit_H250_P35_S02",
+          "frames": 136,
+          "ME_m": 11.698858146249295,
+          "cumulative_error_share_pct": 6.512966314084775
+        },
+        {
+          "sequence": "Urban_Night_Orbit_H250_P35_S02",
+          "frames": 161,
+          "ME_m": 9.799399355064992,
+          "cumulative_error_share_pct": 6.458353037215355
+        }
+      ]
+    },
+    {
+      "height": 150,
+      "pitch": 40,
+      "trajectories": 8,
+      "frames": 762,
+      "ME_m": 17.153754509892476,
+      "error_contributions": [
+        {
+          "sequence": "Urban_Day_Orbit_H150_P40_S02",
+          "frames": 86,
+          "ME_m": 46.69008325914959,
+          "cumulative_error_share_pct": 30.719131833674297
+        },
+        {
+          "sequence": "Rural_Night_Orbit_H150_P40_S01",
+          "frames": 111,
+          "ME_m": 14.867752007120295,
+          "cumulative_error_share_pct": 12.625661031968326
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H150_P40_S01",
+          "frames": 85,
+          "ME_m": 19.354459193779533,
+          "cumulative_error_share_pct": 12.585944274257994
+        },
+        {
+          "sequence": "Rural_Night_Orbit_H150_P40_S02",
+          "frames": 96,
+          "ME_m": 16.165374345797087,
+          "cumulative_error_share_pct": 11.87251801680853
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H150_P40_S02",
+          "frames": 101,
+          "ME_m": 12.699196931896772,
+          "cumulative_error_share_pct": 9.81258586248636
+        },
+        {
+          "sequence": "Urban_Night_Orbit_H150_P40_S02",
+          "frames": 91,
+          "ME_m": 13.317652291534277,
+          "cumulative_error_share_pct": 9.27160459896071
+        },
+        {
+          "sequence": "Urban_Night_Orbit_H150_P40_S01",
+          "frames": 111,
+          "ME_m": 9.642211558169269,
+          "cumulative_error_share_pct": 8.18814402296126
+        },
+        {
+          "sequence": "Urban_Day_Orbit_H150_P40_S01",
+          "frames": 81,
+          "ME_m": 7.946637076359099,
+          "cumulative_error_share_pct": 4.924410358882528
+        }
+      ]
+    },
+    {
+      "height": 200,
+      "pitch": 40,
+      "trajectories": 8,
+      "frames": 964,
+      "ME_m": 34.11350235929392,
+      "error_contributions": [
+        {
+          "sequence": "Urban_Night_Orbit_H200_P40_S01",
+          "frames": 113,
+          "ME_m": 149.07577585334036,
+          "cumulative_error_share_pct": 51.22502488910836
+        },
+        {
+          "sequence": "Rural_Night_Orbit_H200_P40_S01",
+          "frames": 141,
+          "ME_m": 29.858018772572358,
+          "cumulative_error_share_pct": 12.801968543774258
+        },
+        {
+          "sequence": "Urban_Day_Orbit_H200_P40_S01",
+          "frames": 115,
+          "ME_m": 25.928206866602025,
+          "cumulative_error_share_pct": 9.067070231931623
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H200_P40_S02",
+          "frames": 121,
+          "ME_m": 20.922432339679915,
+          "cumulative_error_share_pct": 7.698288785461299
+        },
+        {
+          "sequence": "Rural_Night_Orbit_H200_P40_S02",
+          "frames": 131,
+          "ME_m": 17.357125818040654,
+          "cumulative_error_share_pct": 6.914260908827808
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H200_P40_S01",
+          "frames": 111,
+          "ME_m": 14.796075954367202,
+          "cumulative_error_share_pct": 4.994202953773483
+        },
+        {
+          "sequence": "Urban_Day_Orbit_H200_P40_S02",
+          "frames": 121,
+          "ME_m": 12.275639934533041,
+          "cumulative_error_share_pct": 4.516751193557562
+        },
+        {
+          "sequence": "Urban_Night_Orbit_H200_P40_S02",
+          "frames": 111,
+          "ME_m": 8.24337394650524,
+          "cumulative_error_share_pct": 2.782432493565593
+        }
+      ]
+    },
+    {
+      "height": 250,
+      "pitch": 40,
+      "trajectories": 8,
+      "frames": 1184,
+      "ME_m": 44.14773056833927,
+      "error_contributions": [
+        {
+          "sequence": "Urban_Night_Orbit_H250_P40_S02",
+          "frames": 121,
+          "ME_m": 189.9221408961307,
+          "cumulative_error_share_pct": 43.96437278902564
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H250_P40_S02",
+          "frames": 155,
+          "ME_m": 59.118585379382125,
+          "cumulative_error_share_pct": 17.530554201428426
+        },
+        {
+          "sequence": "Rural_Day_Orbit_H250_P40_S01",
+          "frames": 158,
+          "ME_m": 39.07994115159833,
+          "cumulative_error_share_pct": 11.812746991409204
+        },
+        {
+          "sequence": "Rural_Night_Orbit_H250_P40_S01",
+          "frames": 156,
+          "ME_m": 28.89241504265502,
+          "cumulative_error_share_pct": 8.622800882137302
+        },
+        {
+          "sequence": "Urban_Day_Orbit_H250_P40_S01",
+          "frames": 151,
+          "ME_m": 19.524212166567025,
+          "cumulative_error_share_pct": 5.640146437754586
+        },
+        {
+          "sequence": "Rural_Night_Orbit_H250_P40_S02",
+          "frames": 141,
+          "ME_m": 19.85909815359809,
+          "cumulative_error_share_pct": 5.356961796395141
+        },
+        {
+          "sequence": "Urban_Night_Orbit_H250_P40_S01",
+          "frames": 141,
+          "ME_m": 14.939483391433916,
+          "cumulative_error_share_pct": 4.029903128873515
+        },
+        {
+          "sequence": "Urban_Day_Orbit_H250_P40_S02",
+          "frames": 161,
+          "ME_m": 9.877948615340383,
+          "cumulative_error_share_pct": 3.042513772976193
+        }
+      ]
+    }
+  ]
+}

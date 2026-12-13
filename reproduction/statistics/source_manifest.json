@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "scripts": [
+    {
+      "task": "recompute_statistics",
+      "source": "@revision/statistics/recompute_statistics.py",
+      "source_sha256": "234e7f5fa1ed78444a11dd0acc66cdc66b9256fee1ad2ee74fd2195ac0658d88",
+      "path": "raw/recompute_statistics.py",
+      "packaged_sha256": "ef1a4cb6c82a0f007c32384bbea38b4958b528445735bfb4b6155cd625215d68",
+      "changes": "Paths/configuration and output isolation; manuscript-table parser replaced with frozen full-precision CSV for five-method tasks; arithmetic preserved. AST serialization changes formatting."
+    },
+    {
+      "task": "verify_five_methods",
+      "source": "@revision/r2c7_five_methods_20261210/verify_five_methods.py",
+      "source_sha256": "11cf524a3e42875373704837d29248beaffdeed435d2d18e10ec05af867d18e5",
+      "path": "raw/verify_five_methods.py",
+      "packaged_sha256": "a190b7802e2861839a781ba2e0adae9091fe73967f6cad28015a16ac860d07c8",
+      "changes": "Paths/configuration and output isolation; manuscript-table parser replaced with frozen full-precision CSV for five-method tasks; arithmetic preserved. AST serialization changes formatting."
+    },
+    {
+      "task": "export_trajectory_metrics",
+      "source": "@revision/figure6_five_methods_20261210/export_trajectory_metrics.py",
+      "source_sha256": "327902b7a97e199d0dae5965bd41fc543e967c2ac613358e77ec0bb360b6b49a",
+      "path": "raw/export_trajectory_metrics.py",
+      "packaged_sha256": "57d180663898f217d21cb379b0e21532d004a5468f12cc3d4e7baa3fef646d0e",
+      "changes": "Paths/configuration and output isolation; manuscript-table parser replaced with frozen full-precision CSV for five-method tasks; arithmetic preserved. AST serialization changes formatting."
+    },
+    {
+      "task": "vggt_table2",
+      "source": "@revision/vggt_audit_20261210/table2_recompute.py",
+      "source_sha256": "4d326d5eeabb307891d02ef3c7556ad71c98c291c6056c8dca9cb154e3a7776a",
+      "path": "raw/vggt_table2.py",
+      "packaged_sha256": "d1c0ce571ef02ff5820ab390690ff7efeac37298da700ea760fdba8d0b54d9f3",
+      "changes": "Paths/configuration and output isolation; manuscript-table parser replaced with frozen full-precision CSV for five-method tasks; arithmetic preserved. AST serialization changes formatting."
+    },
+    {
+      "task": "vggt_table3",
+      "source": "@revision/vggt_audit_20261210/table3_recompute.py",
+      "source_sha256": "77f507f2673e7223b9d2bf5b7dff96d79fc8e2a3c2952833bee2543295a1a245",
+      "path": "raw/vggt_table3.py",
+      "packaged_sha256": "62cd6e0d05d58fe73bac78a06381b9a9c4b07ee02cd5a85cfe398d1111f72978",
+      "changes": "Paths/configuration and output isolation; manuscript-table parser replaced with frozen full-precision CSV for five-method tasks; arithmetic preserved. AST serialization changes formatting."
+    },
+    {
+      "task": "failure_rescue",
+      "source": "@revision/failure_rescue_20261210/analyze_failure_rescue.py",
+      "source_sha256": "37f7b04757c70f7aa6489368d32d427ca2be53ed2e9797733dfc8fe63e1df3f8",
+      "path": "raw/failure_rescue.py",
+      "packaged_sha256": "8ebbe83f02df812315dfca08f3de8d5e8987f00303f5d90cbfc17eefa551a4ec",
+      "changes": "Paths/configuration and output isolation; manuscript-table parser replaced with frozen full-precision CSV for five-method tasks; arithmetic preserved. AST serialization changes formatting."
+    },
+    {
+      "task": "branch_diagnostics",
+      "source": "@revision/anchor_correctness_20261210/branch_diagnostics/aggregate_branch_diagnostics.py",
+      "source_sha256": "0258920e96a0b2d6e88af034e81d70732e994ef0ed914c0b758185e38fa8b239",
+      "path": "raw/branch_diagnostics.py",
+      "packaged_sha256": "290c5af325be0a1706cabb473724cf4a577370b896e2b9413e5c4901c55e05cc",
+      "changes": "Paths/configuration and output isolation; manuscript-table parser replaced with frozen full-precision CSV for five-method tasks; arithmetic preserved. AST serialization changes formatting."
+    },
+    {
+      "task": "yaw_stability",
+      "source": "@revision/r2c6_diagnostics_20261210/yaw_stability_diagnostics.py",
+      "source_sha256": "738d0e7f07f27a97f2e6f588a947d420d2bb68673d8f0e11aa49945365efd670",
+      "path": "raw/yaw_stability.py",
+      "packaged_sha256": "2cdec2fef2a903dfc98c928eec2d9ccc3142a4d47f68fa9a20a2c875dbdd9c58",
+      "changes": "Paths/configuration and output isolation; manuscript-table parser replaced with frozen full-precision CSV for five-method tasks; arithmetic preserved. AST serialization changes formatting."
+    },
+    {
+      "task": "orbit_diagnostics",
+      "source": "@revision/r2c6_diagnostics_20261210/orbit_diagnostics.py",
+      "source_sha256": "18e2b76feab87bfe32ef868165ebdb8c2f03558f75397709676e89591fcc09dc",
+      "path": "raw/orbit_diagnostics.py",
+      "packaged_sha256": "52c5e07ae9ccf806a4bb8fdfd140a3585108f43c27e5067945d1bbafea819ec8",
+      "changes": "Paths/configuration and output isolation; manuscript-table parser replaced with frozen full-precision CSV for five-method tasks; arithmetic preserved. AST serialization changes formatting."
+    },
+    {
+      "task": "window_parameters",
+      "source": "@scalloc/scripts/summarize_ws_kf_experiments.py",
+      "source_sha256": "b19370eaa5af28febe2769f512efbb48900649ec88ef7900e7d642cec78c77ea",
+      "path": "raw/window_parameters.py",
+      "packaged_sha256": "9f6c7020adbda8bcb1d9daeac33f041ebf4ef711ab38791949101ca98a7972b5",
+      "changes": "Paths/configuration and output isolation; manuscript-table parser replaced with frozen full-precision CSV for five-method tasks; arithmetic preserved. AST serialization changes formatting. Added sequence/frame identity, coordinate/error and finite-output checks; numerical aggregation unchanged."
+    }
+  ]
+}

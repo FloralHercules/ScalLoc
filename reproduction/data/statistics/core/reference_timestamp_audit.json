@@ -1,0 +1,40 @@
+{
+  "sequences": 216,
+  "frames": 28112,
+  "header_variants": [
+    {
+      "columns": [
+        "num",
+        "filename",
+        "date",
+        "lat",
+        "lon",
+        "abs_height",
+        "rel_height",
+        "pitch",
+        "roll",
+        "yaw",
+        "TargetLatitude",
+        "TargetLongitude"
+      ],
+      "sequences": 216
+    }
+  ],
+  "frame_interval_s": {
+    "min": -0.0049999999999954525,
+    "median": 1.0,
+    "p95": 1.0039999999999996,
+    "max": 1.9869999999999948
+  },
+  "all_sequence_timestamps_strictly_increasing": false,
+  "nonincreasing_timestamp_pairs": [
+    {
+      "sequence": "Rural_Night_Straight_H250_P35_S02",
+      "previous_frame": "Rural_Night_Straight_H250_P35_S02_T_f0093",
+      "frame": "Rural_Night_Straight_H250_P35_S02_T_f0094",
+      "previous_date": "2026-07-14T23:43:50.910",
+      "date": "2026-07-14T23:43:50.905",
+      "delta_s": -0.0049999999999954525
+    }
+  ]
+}

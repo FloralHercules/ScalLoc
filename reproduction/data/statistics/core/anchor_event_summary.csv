@@ -1,0 +1,9 @@
+group,windows,accepted,rejected,rescue_triggered,rescue_relocalized,guided_retry_executed,guided_retry_accepted,accepted_center_final_error_gt20,accepted_center_final_error_gt100,acceptance_pct
+All,2618,2370,248,64,16,16,13,599,13,90.52711993888464
+Straight,818,789,29,46,13,13,11,122,2,96.45476772616136
+Curve,834,822,12,18,3,3,2,194,0,98.56115107913669
+Orbit,966,759,207,0,0,0,0,283,11,78.57142857142857
+Urban-Day,644,554,90,30,6,6,6,83,1,86.0248447204969
+Urban-Night,628,541,87,23,7,7,4,88,0,86.14649681528662
+Rural-Day,665,639,26,8,2,2,2,220,4,96.09022556390977
+Rural-Night,681,636,45,3,1,1,1,208,8,93.3920704845815

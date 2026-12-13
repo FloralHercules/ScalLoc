@@ -1,0 +1,992 @@
+{
+  "source_description": "Author local ScalLoc snapshot; machine paths intentionally omitted.",
+  "files": [
+    {
+      "source": "Other_methods/benchmark_common/cli.py",
+      "destination": "benchmark_common/cli.py",
+      "source_sha256": "61f2750fabf9d0b0d788bd1b09eef4abd8b7be86279b21ce92863032cf654bfd",
+      "released_sha256": "61f2750fabf9d0b0d788bd1b09eef4abd8b7be86279b21ce92863032cf654bfd",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/benchmark_common/dataset.py",
+      "destination": "benchmark_common/dataset.py",
+      "source_sha256": "7c15308962def2a380ad0dc1c3a48000c207ae687db33f62996c8fa2d5c46987",
+      "released_sha256": "45ac99e3d415a719defac326d54b64be5cf19376c1b5f3a8c019d8108218cf9e",
+      "adapted": true
+    },
+    {
+      "source": "Other_methods/benchmark_common/framewise.py",
+      "destination": "benchmark_common/framewise.py",
+      "source_sha256": "7d54b6fb342142e69b1201d6c5e1f3969798f45ee25739b89f521b8b76f83024",
+      "released_sha256": "7d54b6fb342142e69b1201d6c5e1f3969798f45ee25739b89f521b8b76f83024",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/benchmark_common/metrics.py",
+      "destination": "benchmark_common/metrics.py",
+      "source_sha256": "2c97a9d2bd0fb980d4315f63b70dbc7a15d72e7fb75c6054ec195476fb5bfb1d",
+      "released_sha256": "2c97a9d2bd0fb980d4315f63b70dbc7a15d72e7fb75c6054ec195476fb5bfb1d",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/benchmark_common/__init__.py",
+      "destination": "benchmark_common/__init__.py",
+      "source_sha256": "6163208418785c5835e0264cc16f1d62e023f95f09c8b3678284108c556f70f7",
+      "released_sha256": "6163208418785c5835e0264cc16f1d62e023f95f09c8b3678284108c556f70f7",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/summarize_comparison.py",
+      "destination": "summarize_comparison.py",
+      "source_sha256": "e151edf1932038624e532275b3ca450f64c0ca516ab4c038f57b95c52d0feb6e",
+      "released_sha256": "e151edf1932038624e532275b3ca450f64c0ca516ab4c038f57b95c52d0feb6e",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/AnyVisLoc/run_thermal_uav.py",
+      "destination": "adapters/AnyVisLoc.py",
+      "source_sha256": "9dd8cd630b0b60025acb1b9c6d5b48cff374c8ec4b2838852daf5a417a22f40e",
+      "released_sha256": "5fc7690f18cca7ad8259673c321a6f9cad7a80e05b2a3ad59d4dd03f613a99d1",
+      "adapted": true
+    },
+    {
+      "source": "Other_methods/OrthoLoC/run_thermal_uav.py",
+      "destination": "adapters/OrthoLoC.py",
+      "source_sha256": "76d1f679977e79ca8235287b129849b737e3744489786ed5d0af33d77139fa43",
+      "released_sha256": "c5e9690ee6269237de49534bcc66de5dbe7a61f8a03ee40c4905734781754b6b",
+      "adapted": true
+    },
+    {
+      "source": "Other_methods/Orthotrack/run_thermal_uav.py",
+      "destination": "adapters/Orthotrack.py",
+      "source_sha256": "bd0f3a061b198c340b71d2044b671fccdc670e08a6d0d484565ac5e5b62afaea",
+      "released_sha256": "bfa1767062b9c574c2081b5947a03e533647b6c2d57aa98f21681157e4dd0a06",
+      "adapted": true
+    },
+    {
+      "source": "Other_methods/VGGT-SLAM/run_thermal_uav.py",
+      "destination": "adapters/VGGT-SLAM.py",
+      "source_sha256": "4b9336159a7a43699e0ecb93745437e9698d28355143be04f030b1c6d22329fc",
+      "released_sha256": "ca3439354c32bdb0c2b51fe593e4fbe974a01199ac18494f4773ae9c7cb237ea",
+      "adapted": true
+    },
+    {
+      "source": "Other_methods/SCC-Loc/run_thermal_uav.py",
+      "destination": "adapters/SCC-Loc.py",
+      "source_sha256": "353b8502ef21beb4e2494c559299d8f18f23c2389e4f045c6fa7264fd410897f",
+      "released_sha256": "690a85a290013371cddf4b029f8a7b48a3cc489d29706a9c53adab5ec5bf4979",
+      "adapted": true
+    },
+    {
+      "source": "Other_methods/ORB_SLAM3/run_thermal_uav.py",
+      "destination": "adapters/ORB_SLAM3.py",
+      "source_sha256": "85c22585bfb5e9e9d05fcf9f77c3baa7c5e6d2a14be8bcac0fd9430700ec1a4e",
+      "released_sha256": "ac56cc399a02503c1464583862f4013b9c5ea33355e81d2e799bf23962a9fd61",
+      "adapted": true
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/run_thermal_uav.py",
+      "destination": "adapters/DROID-SLAM.py",
+      "source_sha256": "85a8756a54bd386f2bfd8d2194dc8f2c2b92f177e81e0996e5237cf7fde6fa79",
+      "released_sha256": "793e8bdd473e1b2b951f5aebe703036ffbf5c35f61f8e8a544fb8cb39349f843",
+      "adapted": true
+    },
+    {
+      "source": "Other_methods/AnyVisLoc/avl_utils.py",
+      "destination": "source_overlays/AnyVisLoc/avl_utils.py",
+      "source_sha256": "cd6f6444ef4950f941088b66675d000264f77143e91b6d04029689e1efadfb81",
+      "released_sha256": "cd6f6444ef4950f941088b66675d000264f77143e91b6d04029689e1efadfb81",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/AnyVisLoc/Retrieval_Models/feature_extract.py",
+      "destination": "source_overlays/AnyVisLoc/Retrieval_Models/feature_extract.py",
+      "source_sha256": "75122fd405a2fa0bbfd0f862bdc616e94650ddff0c6e9e9eb98b6c3a2ae14cc1",
+      "released_sha256": "75122fd405a2fa0bbfd0f862bdc616e94650ddff0c6e9e9eb98b6c3a2ae14cc1",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/AnyVisLoc/Retrieval_Models/multi_model_loader.py",
+      "destination": "source_overlays/AnyVisLoc/Retrieval_Models/multi_model_loader.py",
+      "source_sha256": "f5c194bac5d6df135aaf16e78fae0b7eabb3ec8c6b633e4e966d281cb41d3c0f",
+      "released_sha256": "f5c194bac5d6df135aaf16e78fae0b7eabb3ec8c6b633e4e966d281cb41d3c0f",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/AnyVisLoc/Matching_Models/RoMa/demo/Roma_match.py",
+      "destination": "source_overlays/AnyVisLoc/Matching_Models/RoMa/demo/Roma_match.py",
+      "source_sha256": "709d04cd46f41118f8a54847580828fa1aa86d5d8cdc9376f86beaa9ff66f8cf",
+      "released_sha256": "709d04cd46f41118f8a54847580828fa1aa86d5d8cdc9376f86beaa9ff66f8cf",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/AnyVisLoc/requirements.txt",
+      "destination": "environments/AnyVisLoc/requirements.txt",
+      "source_sha256": "2e02ddfa0ba98a9e5663715b693538e8a8c0eb2e814157de52937ad092d2333e",
+      "released_sha256": "2e02ddfa0ba98a9e5663715b693538e8a8c0eb2e814157de52937ad092d2333e",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/OrthoLoC/LICENSE",
+      "destination": "licenses/OrthoLoC/LICENSE",
+      "source_sha256": "9e502ba75fd0fd30cea5497b438a4bc12f07f02bc932a7a6041fd6a18b8f46a0",
+      "released_sha256": "9e502ba75fd0fd30cea5497b438a4bc12f07f02bc932a7a6041fd6a18b8f46a0",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/OrthoLoC/THERMAL_UAV_SEQUENTIAL.md",
+      "destination": "protocols/OrthoLoC.original.md",
+      "source_sha256": "2ddd8206291712a077ce28607e217008f75a94403d7e505c6a0d9bbf2bdd48f2",
+      "released_sha256": "2ddd8206291712a077ce28607e217008f75a94403d7e505c6a0d9bbf2bdd48f2",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/__init__.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/__init__.py",
+      "source_sha256": "f5552140142703d9822be9a929f7e9df9a24eb71e1df5052eb8da8ac785c92b1",
+      "released_sha256": "f5552140142703d9822be9a929f7e9df9a24eb71e1df5052eb8da8ac785c92b1",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/baseline_modes.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/baseline_modes.py",
+      "source_sha256": "d958f1ecff5dde68f67f491c815c8b8c0f1c88d3b6ba5ef3be63e7b7bfca85b1",
+      "released_sha256": "d958f1ecff5dde68f67f491c815c8b8c0f1c88d3b6ba5ef3be63e7b7bfca85b1",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/baselines/__init__.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/baselines/__init__.py",
+      "source_sha256": "46cad69fe7257131d48643334fd16b9fca9234be8ab58a25ee3ee69b549dcde9",
+      "released_sha256": "46cad69fe7257131d48643334fd16b9fca9234be8ab58a25ee3ee69b549dcde9",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/baselines/dso_wrapper.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/baselines/dso_wrapper.py",
+      "source_sha256": "44eabf20c55a741d8349a353f20b51be6ff30739a3c420f562528388bf1ca47e",
+      "released_sha256": "44eabf20c55a741d8349a353f20b51be6ff30739a3c420f562528388bf1ca47e",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/baselines/orbslam3_wrapper.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/baselines/orbslam3_wrapper.py",
+      "source_sha256": "bcf73df28fbf2add7ed6add366b9ec2c0308ede80b985d2165877c3d355090a4",
+      "released_sha256": "bcf73df28fbf2add7ed6add366b9ec2c0308ede80b985d2165877c3d355090a4",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/baselines/sfm_wrapper.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/baselines/sfm_wrapper.py",
+      "source_sha256": "83263da792ea6d1064bb2691912bc57bf697aba0a1deffb3bb79aeb308223cbf",
+      "released_sha256": "83263da792ea6d1064bb2691912bc57bf697aba0a1deffb3bb79aeb308223cbf",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/baselines/vo_wrapper.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/baselines/vo_wrapper.py",
+      "source_sha256": "06a028c55aafa11f0e2212e5a9305ea3c44d44e8aed2f3aab24a8e85cb98f225",
+      "released_sha256": "06a028c55aafa11f0e2212e5a9305ea3c44d44e8aed2f3aab24a8e85cb98f225",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/calibration.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/calibration.py",
+      "source_sha256": "8da5de952d4b396af2c53ecd8416ae25debef00a450218ba2bdbc85b096ee2d9",
+      "released_sha256": "8da5de952d4b396af2c53ecd8416ae25debef00a450218ba2bdbc85b096ee2d9",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/crop_strategy.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/crop_strategy.py",
+      "source_sha256": "fbff3e2dd7b6f3276534fd2a080e668a2ee1a297ea37a6ec14a24fec96f1b3b3",
+      "released_sha256": "fbff3e2dd7b6f3276534fd2a080e668a2ee1a297ea37a6ec14a24fec96f1b3b3",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/depth_estimators/__init__.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/depth_estimators/__init__.py",
+      "source_sha256": "3757607627f2cd64d411f101c67b4adefed55dc0fb0b7726f7f16804518da4e7",
+      "released_sha256": "3757607627f2cd64d411f101c67b4adefed55dc0fb0b7726f7f16804518da4e7",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/depth_estimators/base_depth_estimator.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/depth_estimators/base_depth_estimator.py",
+      "source_sha256": "e0f73210f04e8500ae3ae858a2b2969d48a2bda9239064e36b131b6f7013b752",
+      "released_sha256": "e0f73210f04e8500ae3ae858a2b2969d48a2bda9239064e36b131b6f7013b752",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/depth_estimators/da2_estimator.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/depth_estimators/da2_estimator.py",
+      "source_sha256": "86706a8f7d1f71989765351e276f9c2e26a7415c61005ee55be86fe55860631b",
+      "released_sha256": "86706a8f7d1f71989765351e276f9c2e26a7415c61005ee55be86fe55860631b",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/depth_estimators/da3_estimator.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/depth_estimators/da3_estimator.py",
+      "source_sha256": "6fef08f9d03fa1a0805388ab6dc474156f8b7b4f77aaee30bcdd73cfdd2c158c",
+      "released_sha256": "6fef08f9d03fa1a0805388ab6dc474156f8b7b4f77aaee30bcdd73cfdd2c158c",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/depth_estimators/depth_pro_estimator.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/depth_estimators/depth_pro_estimator.py",
+      "source_sha256": "d0efb2ace99b3711f170cbcd00c5e10a32bd52a7cb216fa647cf533c37c0ae52",
+      "released_sha256": "d0efb2ace99b3711f170cbcd00c5e10a32bd52a7cb216fa647cf533c37c0ae52",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/depth_estimators/marigold_estimator.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/depth_estimators/marigold_estimator.py",
+      "source_sha256": "229d7360df001e8d794a0dcd098b910d04a3e47ab1f37aef4b02efd1cfddccdd",
+      "released_sha256": "229d7360df001e8d794a0dcd098b910d04a3e47ab1f37aef4b02efd1cfddccdd",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/depth_estimators/metric3d_estimator.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/depth_estimators/metric3d_estimator.py",
+      "source_sha256": "b09e8329a7593eaeb0366cdd373a7c6f3f6838dd5056f09841a6e42260701f03",
+      "released_sha256": "b09e8329a7593eaeb0366cdd373a7c6f3f6838dd5056f09841a6e42260701f03",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/depth_estimators/moge2_estimator.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/depth_estimators/moge2_estimator.py",
+      "source_sha256": "c0b4bbcb377f2b4f776afffebdf72b9b1c617197f603b6bb6ae145ef13d43657",
+      "released_sha256": "c0b4bbcb377f2b4f776afffebdf72b9b1c617197f603b6bb6ae145ef13d43657",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/depth_estimators/unidepth_estimator.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/depth_estimators/unidepth_estimator.py",
+      "source_sha256": "4d1c69209b66925bded1deb2a60b103c7c680c059f3e3b48f9a3151ccd44d56f",
+      "released_sha256": "4d1c69209b66925bded1deb2a60b103c7c680c059f3e3b48f9a3151ccd44d56f",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/evaluation.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/evaluation.py",
+      "source_sha256": "0f1af3165c90141b9dcc61de5c2e20ee4eac676503986d06ca056fc442d73e9d",
+      "released_sha256": "0f1af3165c90141b9dcc61de5c2e20ee4eac676503986d06ca056fc442d73e9d",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/exceptions.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/exceptions.py",
+      "source_sha256": "9ab6fe6574d2a146593162fbe3114f509adc56a67b9346a391fe3bc2e8c4e278",
+      "released_sha256": "9ab6fe6574d2a146593162fbe3114f509adc56a67b9346a391fe3bc2e8c4e278",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/feature_tracker.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/feature_tracker.py",
+      "source_sha256": "6dbabdf0d3e3842ddea85d4ac485c1586f10344249721701c688ad96791ca41c",
+      "released_sha256": "6dbabdf0d3e3842ddea85d4ac485c1586f10344249721701c688ad96791ca41c",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/foundation_tracker.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/foundation_tracker.py",
+      "source_sha256": "e5b029d40998e23ec364a8d75aa3d74392d5b8d2db4abc50fd5f7b1ac3313aa8",
+      "released_sha256": "e5b029d40998e23ec364a8d75aa3d74392d5b8d2db4abc50fd5f7b1ac3313aa8",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/geo_localizer.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/geo_localizer.py",
+      "source_sha256": "3dc2d29531b43d9980adb8d1a482439d0c599f18bd4006850fe4ff62156a6ea0",
+      "released_sha256": "3dc2d29531b43d9980adb8d1a482439d0c599f18bd4006850fe4ff62156a6ea0",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/localization.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/localization.py",
+      "source_sha256": "32c9b491a8277f7284d9d79c80f1269335c5518cf524e64ac4727cfdf29cb0ba",
+      "released_sha256": "32c9b491a8277f7284d9d79c80f1269335c5518cf524e64ac4727cfdf29cb0ba",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/matchers/__init__.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/matchers/__init__.py",
+      "source_sha256": "a7fee92d0316dfb288c5077e7781135981d299b805cd9bf0a1d0d44bd4e669ad",
+      "released_sha256": "a7fee92d0316dfb288c5077e7781135981d299b805cd9bf0a1d0d44bd4e669ad",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/matchers/base_matcher.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/matchers/base_matcher.py",
+      "source_sha256": "e413580299948b83f697d19554d32666c5abd603048270d3cd6f67627a64fa23",
+      "released_sha256": "e413580299948b83f697d19554d32666c5abd603048270d3cd6f67627a64fa23",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/matchers/dune_matcher.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/matchers/dune_matcher.py",
+      "source_sha256": "53a90a42b7132c62a4debc871c5c31cbbce58800795bd6cf359fe7fb40b5a480",
+      "released_sha256": "53a90a42b7132c62a4debc871c5c31cbbce58800795bd6cf359fe7fb40b5a480",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/matchers/edm_matcher.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/matchers/edm_matcher.py",
+      "source_sha256": "08c444711b1e493155249edb8aa0eedc509c72903826be20690b4ff215f053a5",
+      "released_sha256": "08c444711b1e493155249edb8aa0eedc509c72903826be20690b4ff215f053a5",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/matchers/imcui_matcher.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/matchers/imcui_matcher.py",
+      "source_sha256": "6838af8dbf356f9c60ca6181a6aa3e128d95a045f39c66b9c5f02f2bf15fffa0",
+      "released_sha256": "6838af8dbf356f9c60ca6181a6aa3e128d95a045f39c66b9c5f02f2bf15fffa0",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/matchers/l2m_matcher.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/matchers/l2m_matcher.py",
+      "source_sha256": "321916cbc5445d6689143ee7e26f5d427f76464aa32569df38ad2826c03871e3",
+      "released_sha256": "321916cbc5445d6689143ee7e26f5d427f76464aa32569df38ad2826c03871e3",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/matchers/minima_matcher.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/matchers/minima_matcher.py",
+      "source_sha256": "381ca8df6ec0be00dda47bbc3822b38289904e315ac2013b4b0cb9fb8533a130",
+      "released_sha256": "381ca8df6ec0be00dda47bbc3822b38289904e315ac2013b4b0cb9fb8533a130",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/matchers/roma_matcher.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/matchers/roma_matcher.py",
+      "source_sha256": "7ac74513b250e4d71f746f772b9868208cb67bbab5dd40f460dbad591a036567",
+      "released_sha256": "7ac74513b250e4d71f746f772b9868208cb67bbab5dd40f460dbad591a036567",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/matchers/ufm_matcher.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/matchers/ufm_matcher.py",
+      "source_sha256": "f74aa37d3684a11dc97ee2d34e9909ba53b4fd8102d88fbdb46f1278d9999217",
+      "released_sha256": "f74aa37d3684a11dc97ee2d34e9909ba53b4fd8102d88fbdb46f1278d9999217",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/optical_flow/__init__.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/optical_flow/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "released_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/optical_flow/gpu_lk.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/optical_flow/gpu_lk.py",
+      "source_sha256": "102ba5252ed71b4d919912d16eea7397410ddd997e3f235a9f8dab12276be264",
+      "released_sha256": "102ba5252ed71b4d919912d16eea7397410ddd997e3f235a9f8dab12276be264",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/optical_flow/ptlflow_flow.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/optical_flow/ptlflow_flow.py",
+      "source_sha256": "5c94a52584831717dd904ac8c612d3e6a27a51278ca69ef109eadb2e44f7412a",
+      "released_sha256": "5c94a52584831717dd904ac8c612d3e6a27a51278ca69ef109eadb2e44f7412a",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/optical_flow/waft_flow.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/optical_flow/waft_flow.py",
+      "source_sha256": "c052060374b39ccbe7b71b12d7619c18b534738713850ce246594e1649ce281c",
+      "released_sha256": "c052060374b39ccbe7b71b12d7619c18b534738713850ce246594e1649ce281c",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/pipeline.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/pipeline.py",
+      "source_sha256": "d740f10be6847dfc3c409d77082ea65726ad35107e8d562c164ca8668193400b",
+      "released_sha256": "d740f10be6847dfc3c409d77082ea65726ad35107e8d562c164ca8668193400b",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/sensor_prior.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/sensor_prior.py",
+      "source_sha256": "375733f5236ea542efb74fa19673d648adf26f8b454f15b810d1e8132c771541",
+      "released_sha256": "375733f5236ea542efb74fa19673d648adf26f8b454f15b810d1e8132c771541",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/tile_search.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/tile_search.py",
+      "source_sha256": "81d721b028286c8317906beb678622dd5d1966a107bbbe96faac6c18cc2193ca",
+      "released_sha256": "81d721b028286c8317906beb678622dd5d1966a107bbbe96faac6c18cc2193ca",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/types.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/types.py",
+      "source_sha256": "b416c5b2424d216e43006b91a7856a9c9d1c7979a68b8f07144b61d18bfb47e2",
+      "released_sha256": "b416c5b2424d216e43006b91a7856a9c9d1c7979a68b8f07144b61d18bfb47e2",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/orthotrack/visualization.py",
+      "destination": "source_overlays/Orthotrack/orthotrack/visualization.py",
+      "source_sha256": "4d10612ff2ba710b937352bef27b5ef01451783985ba5c28173b74c2ae177a90",
+      "released_sha256": "4d10612ff2ba710b937352bef27b5ef01451783985ba5c28173b74c2ae177a90",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/utils/__init__.py",
+      "destination": "source_overlays/Orthotrack/utils/__init__.py",
+      "source_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "released_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/utils/alignment.py",
+      "destination": "source_overlays/Orthotrack/utils/alignment.py",
+      "source_sha256": "6386b14a0b093d2898d795e298e2fef6962d06cff0b17d7e093a4f27e65c206f",
+      "released_sha256": "6386b14a0b093d2898d795e298e2fef6962d06cff0b17d7e093a4f27e65c206f",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/utils/augmentation.py",
+      "destination": "source_overlays/Orthotrack/utils/augmentation.py",
+      "source_sha256": "f53e7b02287cddf983d34e0366faa1b755ea3a0c8d0129f5db4727da309ea0ce",
+      "released_sha256": "f53e7b02287cddf983d34e0366faa1b755ea3a0c8d0129f5db4727da309ea0ce",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/utils/data_utils.py",
+      "destination": "source_overlays/Orthotrack/utils/data_utils.py",
+      "source_sha256": "9cd18cc5cf0ddb9991eaed0ae75fac3f9bdbb05edac1c4de9fe2326a3a5c619c",
+      "released_sha256": "9cd18cc5cf0ddb9991eaed0ae75fac3f9bdbb05edac1c4de9fe2326a3a5c619c",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/utils/depth.py",
+      "destination": "source_overlays/Orthotrack/utils/depth.py",
+      "source_sha256": "20d7f353849bdaca6375f5827c409b62734d5384e3fd775c6068adfcf77793ee",
+      "released_sha256": "20d7f353849bdaca6375f5827c409b62734d5384e3fd775c6068adfcf77793ee",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/utils/geo.py",
+      "destination": "source_overlays/Orthotrack/utils/geo.py",
+      "source_sha256": "132e59981a317f4853e9fbfbfd8a2e88c57666feb1c4671c7a75bfa54a38e235",
+      "released_sha256": "132e59981a317f4853e9fbfbfd8a2e88c57666feb1c4671c7a75bfa54a38e235",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/utils/geodata_berlin.py",
+      "destination": "source_overlays/Orthotrack/utils/geodata_berlin.py",
+      "source_sha256": "a265bf37e02cf0115dd8b4d5ab5a667754fbee400fb45dd271a69b744b628454",
+      "released_sha256": "a265bf37e02cf0115dd8b4d5ab5a667754fbee400fb45dd271a69b744b628454",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/utils/image.py",
+      "destination": "source_overlays/Orthotrack/utils/image.py",
+      "source_sha256": "61baf066c697fc78c71586a249d67b8b8a449682c0cb2d8dc6ea43ddf807f849",
+      "released_sha256": "61baf066c697fc78c71586a249d67b8b8a449682c0cb2d8dc6ea43ddf807f849",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/utils/lod.py",
+      "destination": "source_overlays/Orthotrack/utils/lod.py",
+      "source_sha256": "18b81970a8558030e3954aa86848a6a6bfe4f38c8fef32612e4beee3b433385f",
+      "released_sha256": "18b81970a8558030e3954aa86848a6a6bfe4f38c8fef32612e4beee3b433385f",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/utils/matching.py",
+      "destination": "source_overlays/Orthotrack/utils/matching.py",
+      "source_sha256": "ad5733dba01797e1c8ebb5eeb208a8a90e70a7a0c23a37196cbb781cec8c9f4a",
+      "released_sha256": "ad5733dba01797e1c8ebb5eeb208a8a90e70a7a0c23a37196cbb781cec8c9f4a",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/utils/pose.py",
+      "destination": "source_overlays/Orthotrack/utils/pose.py",
+      "source_sha256": "6ec8b4dc234432f44cd24d0753580142fcc5d3295c39c80bc337b08a2a5f0b9b",
+      "released_sha256": "6ec8b4dc234432f44cd24d0753580142fcc5d3295c39c80bc337b08a2a5f0b9b",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/utils/sr.py",
+      "destination": "source_overlays/Orthotrack/utils/sr.py",
+      "source_sha256": "41b542356d1d8236c64bbf2e1ba26637bfbfe4ee45679f1a7d65e6f3956340d1",
+      "released_sha256": "41b542356d1d8236c64bbf2e1ba26637bfbfe4ee45679f1a7d65e6f3956340d1",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/utils/system.py",
+      "destination": "source_overlays/Orthotrack/utils/system.py",
+      "source_sha256": "d07891be127baf5ab24751ebf635963efcc78221deac527372bb5ec8308c769a",
+      "released_sha256": "d07891be127baf5ab24751ebf635963efcc78221deac527372bb5ec8308c769a",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/utils/tensor_ops.py",
+      "destination": "source_overlays/Orthotrack/utils/tensor_ops.py",
+      "source_sha256": "aaaaafdf10e825d872fb7c8c2ada5042cefbd87c247736c4ba1e53aa3fa8880e",
+      "released_sha256": "aaaaafdf10e825d872fb7c8c2ada5042cefbd87c247736c4ba1e53aa3fa8880e",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/LICENSE",
+      "destination": "licenses/Orthotrack/LICENSE",
+      "source_sha256": "861c5d0c73ff6114ff69ba01d2a8ff7527f76f7c4f7461388b384351a5e48ada",
+      "released_sha256": "861c5d0c73ff6114ff69ba01d2a8ff7527f76f7c4f7461388b384351a5e48ada",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/Orthotrack/requirements.txt",
+      "destination": "environments/Orthotrack/requirements.txt",
+      "source_sha256": "7ed115acef6de53e54d33a3e0bab08e49b2830b41e2f66a09c73f07fb7d3a4b0",
+      "released_sha256": "7ed115acef6de53e54d33a3e0bab08e49b2830b41e2f66a09c73f07fb7d3a4b0",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/VGGT-SLAM/main.py",
+      "destination": "source_overlays/VGGT-SLAM/main.py",
+      "source_sha256": "c8045efdeb57b09ce97b18c4a173a51a9b6e201ea131aaaa49b23ca1c5d4d62e",
+      "released_sha256": "c8045efdeb57b09ce97b18c4a173a51a9b6e201ea131aaaa49b23ca1c5d4d62e",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/VGGT-SLAM/vggt_slam/__init__.py",
+      "destination": "source_overlays/VGGT-SLAM/vggt_slam/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "released_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/VGGT-SLAM/vggt_slam/cameras.py",
+      "destination": "source_overlays/VGGT-SLAM/vggt_slam/cameras.py",
+      "source_sha256": "2b741a4f78c52b8b6e154c78b66d81f0a13a230b3ea9eba7f0faf0d6fd2d75c5",
+      "released_sha256": "2b741a4f78c52b8b6e154c78b66d81f0a13a230b3ea9eba7f0faf0d6fd2d75c5",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/VGGT-SLAM/vggt_slam/frame_overlap.py",
+      "destination": "source_overlays/VGGT-SLAM/vggt_slam/frame_overlap.py",
+      "source_sha256": "bbb78f549a34b58eaf27556e6dda703468cc0518de4b936f7f886882d151afb8",
+      "released_sha256": "bbb78f549a34b58eaf27556e6dda703468cc0518de4b936f7f886882d151afb8",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/VGGT-SLAM/vggt_slam/graph.py",
+      "destination": "source_overlays/VGGT-SLAM/vggt_slam/graph.py",
+      "source_sha256": "6779a61d059d178f1ea65929072819bd27aac99181c3b37e26a71b0600b12119",
+      "released_sha256": "6779a61d059d178f1ea65929072819bd27aac99181c3b37e26a71b0600b12119",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/VGGT-SLAM/vggt_slam/loop_closure.py",
+      "destination": "source_overlays/VGGT-SLAM/vggt_slam/loop_closure.py",
+      "source_sha256": "9df75c36cd349ffe2199d5819f0fbb27acf6ae755b34a6e24ec174caca7af839",
+      "released_sha256": "9df75c36cd349ffe2199d5819f0fbb27acf6ae755b34a6e24ec174caca7af839",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/VGGT-SLAM/vggt_slam/map.py",
+      "destination": "source_overlays/VGGT-SLAM/vggt_slam/map.py",
+      "source_sha256": "bcf7ad404b155cdc28d010f7626635e41dd7ca77e617f5fbd344e981ce3b096e",
+      "released_sha256": "bcf7ad404b155cdc28d010f7626635e41dd7ca77e617f5fbd344e981ce3b096e",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/VGGT-SLAM/vggt_slam/metric_scale.py",
+      "destination": "source_overlays/VGGT-SLAM/vggt_slam/metric_scale.py",
+      "source_sha256": "9105fdf85b007f80b4c9f12163414f558b98c3422ba9ffcc7bc6906a20a7a1f4",
+      "released_sha256": "9105fdf85b007f80b4c9f12163414f558b98c3422ba9ffcc7bc6906a20a7a1f4",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/VGGT-SLAM/vggt_slam/scale_solver.py",
+      "destination": "source_overlays/VGGT-SLAM/vggt_slam/scale_solver.py",
+      "source_sha256": "cadb681d60dba2681315243e5f51c6d60abf23e56d8eb25750117d647e12f1ae",
+      "released_sha256": "cadb681d60dba2681315243e5f51c6d60abf23e56d8eb25750117d647e12f1ae",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/VGGT-SLAM/vggt_slam/slam_utils.py",
+      "destination": "source_overlays/VGGT-SLAM/vggt_slam/slam_utils.py",
+      "source_sha256": "ee3e1857ac4bff7d31052889c2c5de3b070d098e865444b5ef314d392db06368",
+      "released_sha256": "ee3e1857ac4bff7d31052889c2c5de3b070d098e865444b5ef314d392db06368",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/VGGT-SLAM/vggt_slam/solver.py",
+      "destination": "source_overlays/VGGT-SLAM/vggt_slam/solver.py",
+      "source_sha256": "92ff1009fcb110d81fe313ab5733c626fe864389502bb30464728ed8c0492687",
+      "released_sha256": "92ff1009fcb110d81fe313ab5733c626fe864389502bb30464728ed8c0492687",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/VGGT-SLAM/vggt_slam/submap.py",
+      "destination": "source_overlays/VGGT-SLAM/vggt_slam/submap.py",
+      "source_sha256": "77ac841575a75a0edf9867844e1e5576cae2f93b0aff5f30e8643818182ca6c5",
+      "released_sha256": "77ac841575a75a0edf9867844e1e5576cae2f93b0aff5f30e8643818182ca6c5",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/VGGT-SLAM/vggt_slam/viewer.py",
+      "destination": "source_overlays/VGGT-SLAM/vggt_slam/viewer.py",
+      "source_sha256": "b89733e8cf872100c65422827923793bf6d5b702931f8e4c07bfa4ca0a80c13c",
+      "released_sha256": "b89733e8cf872100c65422827923793bf6d5b702931f8e4c07bfa4ca0a80c13c",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/VGGT-SLAM/LICENSE",
+      "destination": "licenses/VGGT-SLAM/LICENSE",
+      "source_sha256": "dc493d7ac51f587fd71184315999c792ead523bf46da0f0cbf3e26a577b1a580",
+      "released_sha256": "dc493d7ac51f587fd71184315999c792ead523bf46da0f0cbf3e26a577b1a580",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/VGGT-SLAM/requirements.txt",
+      "destination": "environments/VGGT-SLAM/requirements.txt",
+      "source_sha256": "19527fb57122aee8bd3f737b183ee8f14f10f26a996a1e417b824c26668737db",
+      "released_sha256": "19527fb57122aee8bd3f737b183ee8f14f10f26a996a1e417b824c26668737db",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/SCC-Loc/utils.py",
+      "destination": "source_overlays/SCC-Loc/utils.py",
+      "source_sha256": "9401318fffc26f24b6ec872c0c988468daaafe5179752e60bfbc180b3e095111",
+      "released_sha256": "9401318fffc26f24b6ec872c0c988468daaafe5179752e60bfbc180b3e095111",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/SCC-Loc/Retrieval_Models/DINOv2_Shared.py",
+      "destination": "source_overlays/SCC-Loc/Retrieval_Models/DINOv2_Shared.py",
+      "source_sha256": "4b7c1703edbe94a80d580cad4c2edb46a91b9edaae9cce59744896518f42d786",
+      "released_sha256": "4b7c1703edbe94a80d580cad4c2edb46a91b9edaae9cce59744896518f42d786",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/SCC-Loc/Retrieval_Models/feature_extract.py",
+      "destination": "source_overlays/SCC-Loc/Retrieval_Models/feature_extract.py",
+      "source_sha256": "04ce3be0a1d8f0354903e71ef4a90c3ae97984f8dbd6879702fdf29178c853b5",
+      "released_sha256": "04ce3be0a1d8f0354903e71ef4a90c3ae97984f8dbd6879702fdf29178c853b5",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/SCC-Loc/Retrieval_Models/multi_model_loader.py",
+      "destination": "source_overlays/SCC-Loc/Retrieval_Models/multi_model_loader.py",
+      "source_sha256": "45c435669b38368ab8ecd04ab5f3f64616e2d5a0c7a9073713ebbb9bcd02bc28",
+      "released_sha256": "45c435669b38368ab8ecd04ab5f3f64616e2d5a0c7a9073713ebbb9bcd02bc28",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/SCC-Loc/THERMAL_UAV_SEQUENTIAL.md",
+      "destination": "protocols/SCC-Loc.original.md",
+      "source_sha256": "a722bb0d1f61368e20cb6964c04bf571d6a51c650b349fa658e3d997e17dd25e",
+      "released_sha256": "a722bb0d1f61368e20cb6964c04bf571d6a51c650b349fa658e3d997e17dd25e",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/ORB_SLAM3/LICENSE",
+      "destination": "licenses/ORB_SLAM3/LICENSE",
+      "source_sha256": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
+      "released_sha256": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/ORB_SLAM3/Dockerfile.thermal",
+      "destination": "environments/ORB_SLAM3/Dockerfile.thermal",
+      "source_sha256": "ee20358b7a920bedd4ab39e98941530d5244b6c4b98f0da7339210d2d5ae4e7b",
+      "released_sha256": "ee20358b7a920bedd4ab39e98941530d5244b6c4b98f0da7339210d2d5ae4e7b",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/align.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/align.py",
+      "source_sha256": "622e14cc26c89d072b7210b40e2fa1587ea0756787f3fdd116bbae3a9ece5c6a",
+      "released_sha256": "622e14cc26c89d072b7210b40e2fa1587ea0756787f3fdd116bbae3a9ece5c6a",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/cuda_timer.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/cuda_timer.py",
+      "source_sha256": "60158a1c4602269d1725ab995b15ffa337df8d5eff18770846ced0d56f30436f",
+      "released_sha256": "60158a1c4602269d1725ab995b15ffa337df8d5eff18770846ced0d56f30436f",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/depth_video.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/depth_video.py",
+      "source_sha256": "b8c2ee090b99061afd124e14e34b945c7ee44a1fdc30fb8341c7c7181a78ee77",
+      "released_sha256": "b8c2ee090b99061afd124e14e34b945c7ee44a1fdc30fb8341c7c7181a78ee77",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/droid.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/droid.py",
+      "source_sha256": "3c307145c978a9df9237baf8c8e6af124b92342ea1ae623be9cbc49f2c70f67f",
+      "released_sha256": "3c307145c978a9df9237baf8c8e6af124b92342ea1ae623be9cbc49f2c70f67f",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/droid_async.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/droid_async.py",
+      "source_sha256": "57735d44379722bf2ed4378ed0b6b589c67320ff1006e2ba32ad45f000a5f75a",
+      "released_sha256": "57735d44379722bf2ed4378ed0b6b589c67320ff1006e2ba32ad45f000a5f75a",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/droid_backend.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/droid_backend.py",
+      "source_sha256": "73393ad228aea93528984539eb90cb8d78e256fb27e546228e2b0c021c09d470",
+      "released_sha256": "73393ad228aea93528984539eb90cb8d78e256fb27e546228e2b0c021c09d470",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/droid_frontend.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/droid_frontend.py",
+      "source_sha256": "72d6396b67649c16b8eb6e5e5039bf58f916d60643fa4fa64dd316db2e20b8d1",
+      "released_sha256": "72d6396b67649c16b8eb6e5e5039bf58f916d60643fa4fa64dd316db2e20b8d1",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/droid_net.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/droid_net.py",
+      "source_sha256": "dc84eef8e62733afbb1742750b44bdc85ec80768f59b96a1ce9a1c0bf93dcc12",
+      "released_sha256": "dc84eef8e62733afbb1742750b44bdc85ec80768f59b96a1ce9a1c0bf93dcc12",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/factor_graph.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/factor_graph.py",
+      "source_sha256": "22403512df0b778b4265549919df9d4650dc5acf438754399a9dea2211952aba",
+      "released_sha256": "22403512df0b778b4265549919df9d4650dc5acf438754399a9dea2211952aba",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/logger.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/logger.py",
+      "source_sha256": "9c0e70d30152a313a773ae56f34688c60de85f9e67a1c7dd5cc25a679a8e5335",
+      "released_sha256": "9c0e70d30152a313a773ae56f34688c60de85f9e67a1c7dd5cc25a679a8e5335",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/motion_filter.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/motion_filter.py",
+      "source_sha256": "d2eba40eee6da187247dd1ec5b8609ae7bb75fc9a1fe0ed2e699f59f83d09b4b",
+      "released_sha256": "d2eba40eee6da187247dd1ec5b8609ae7bb75fc9a1fe0ed2e699f59f83d09b4b",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/trajectory_filler.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/trajectory_filler.py",
+      "source_sha256": "b270f3d27a655edb81c4e60134e26a50d70a05a01e66792de7f39d169c2e5d5d",
+      "released_sha256": "b270f3d27a655edb81c4e60134e26a50d70a05a01e66792de7f39d169c2e5d5d",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/visualization.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/visualization.py",
+      "source_sha256": "81f3732bd9ec287eb283da9cde9498f775ac852bfd21658362fe4425855e9838",
+      "released_sha256": "81f3732bd9ec287eb283da9cde9498f775ac852bfd21658362fe4425855e9838",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/geom/__init__.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/geom/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "released_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/geom/ba.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/geom/ba.py",
+      "source_sha256": "e07960356239758d4816be335dd98074816a76d9d5e81b9a9623e901e7dddd13",
+      "released_sha256": "e07960356239758d4816be335dd98074816a76d9d5e81b9a9623e901e7dddd13",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/geom/chol.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/geom/chol.py",
+      "source_sha256": "6f4f458843a0ff6dd5ff5f9eb8dc084f8dc25475667493043a2879d95843e061",
+      "released_sha256": "6f4f458843a0ff6dd5ff5f9eb8dc084f8dc25475667493043a2879d95843e061",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/geom/graph_utils.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/geom/graph_utils.py",
+      "source_sha256": "a1c79542aaa59d6fe799345807d4023002a5e0e10bf6750249c58f3f0d3a375d",
+      "released_sha256": "a1c79542aaa59d6fe799345807d4023002a5e0e10bf6750249c58f3f0d3a375d",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/geom/losses.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/geom/losses.py",
+      "source_sha256": "071a413838090af3a862299bbecba4832d539c26b46381391bea96d7202f9a1e",
+      "released_sha256": "071a413838090af3a862299bbecba4832d539c26b46381391bea96d7202f9a1e",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/droid_slam/geom/projective_ops.py",
+      "destination": "source_overlays/DROID-SLAM/droid_slam/geom/projective_ops.py",
+      "source_sha256": "1fb5fe17787bd0f8421d9d35e8cd6643a7f69d28526db0dcc6948c576ce0e183",
+      "released_sha256": "1fb5fe17787bd0f8421d9d35e8cd6643a7f69d28526db0dcc6948c576ce0e183",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/LICENSE",
+      "destination": "licenses/DROID-SLAM/LICENSE",
+      "source_sha256": "bf7bf417f7ecc32b5cc0b479cd39e627dde499ff4d47ed8796aee44556cbd5b6",
+      "released_sha256": "bf7bf417f7ecc32b5cc0b479cd39e627dde499ff4d47ed8796aee44556cbd5b6",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/requirements.txt",
+      "destination": "environments/DROID-SLAM/requirements.txt",
+      "source_sha256": "77013f2b66fe6416eceb7c611fd1966edda6fba595936a223de4be5236c8342e",
+      "released_sha256": "77013f2b66fe6416eceb7c611fd1966edda6fba595936a223de4be5236c8342e",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/environment.yaml",
+      "destination": "environments/DROID-SLAM/environment.yaml",
+      "source_sha256": "53acb9c1362adcab6d4294e3d9357b9e06d70f2109819964a9385cd6b3b259fb",
+      "released_sha256": "53acb9c1362adcab6d4294e3d9357b9e06d70f2109819964a9385cd6b3b259fb",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/environment_novis.yaml",
+      "destination": "environments/DROID-SLAM/environment_novis.yaml",
+      "source_sha256": "213c9ffc3baebecb5d00e1382dbebe14ee810783ae1ad2e08a6e874266651934",
+      "released_sha256": "213c9ffc3baebecb5d00e1382dbebe14ee810783ae1ad2e08a6e874266651934",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/DROID-SLAM/Dockerfile.thermal",
+      "destination": "environments/DROID-SLAM/Dockerfile.thermal",
+      "source_sha256": "691b7dcbf5e92643fdec59277343054bf69d37a9c6fb427e1576a6695c4a5617",
+      "released_sha256": "691b7dcbf5e92643fdec59277343054bf69d37a9c6fb427e1576a6695c4a5617",
+      "adapted": false
+    },
+    {
+      "source": "Matching_Models/MINIMA/MINIMA_match1.py",
+      "destination": "source_overlays/MINIMA/MINIMA_match1.py",
+      "source_sha256": "80fdf9aaf21f6b12c2d3ff05d8b7760e962ddb741ce1c2f8a38a2e4c53a1b4c6",
+      "released_sha256": "80fdf9aaf21f6b12c2d3ff05d8b7760e962ddb741ce1c2f8a38a2e4c53a1b4c6",
+      "adapted": false
+    },
+    {
+      "source": "Matching_Models/MINIMA/load_model.py",
+      "destination": "source_overlays/MINIMA/load_model.py",
+      "source_sha256": "8faa4b85f922128ac920eaff8f937ec69008be90c5d27257c3129da213128f48",
+      "released_sha256": "8faa4b85f922128ac920eaff8f937ec69008be90c5d27257c3129da213128f48",
+      "adapted": false
+    },
+    {
+      "source": "Matching_Models/MINIMA/LICENSE",
+      "destination": "licenses/MINIMA/LICENSE",
+      "source_sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "released_sha256": "1eb85fc97224598dad1852b5d6483bbcf0aa8608790dcc657a5a2a761ae9c8c6",
+      "adapted": false
+    },
+    {
+      "source": "remote-periodic/run_periodic.py",
+      "destination": "periodic/run_periodic.py",
+      "source_sha256": "e9d0c4713cdbcf54b3b73149f025c55cc0e7f71b80714c43ff81290bd28f7ded",
+      "released_sha256": "862d86781d3d5992d0726e566b113e78f5afee77af64d24b321ea15577dd3289",
+      "adapted": true
+    },
+    {
+      "source": "remote-periodic/test_periodic.py",
+      "destination": "periodic/test_periodic.py",
+      "source_sha256": "08841b989255711b27ab5a88bcf8c7e655ba2e85b03605eebf542b368ed5a0de",
+      "released_sha256": "08841b989255711b27ab5a88bcf8c7e655ba2e85b03605eebf542b368ed5a0de",
+      "adapted": false
+    },
+    {
+      "source": "remote-periodic/benchmark_common/cli.py",
+      "destination": "periodic/benchmark_common/cli.py",
+      "source_sha256": "61f2750fabf9d0b0d788bd1b09eef4abd8b7be86279b21ce92863032cf654bfd",
+      "released_sha256": "61f2750fabf9d0b0d788bd1b09eef4abd8b7be86279b21ce92863032cf654bfd",
+      "adapted": false
+    },
+    {
+      "source": "remote-periodic/benchmark_common/dataset.py",
+      "destination": "periodic/benchmark_common/dataset.py",
+      "source_sha256": "7c15308962def2a380ad0dc1c3a48000c207ae687db33f62996c8fa2d5c46987",
+      "released_sha256": "45ac99e3d415a719defac326d54b64be5cf19376c1b5f3a8c019d8108218cf9e",
+      "adapted": true
+    },
+    {
+      "source": "remote-periodic/benchmark_common/framewise.py",
+      "destination": "periodic/benchmark_common/framewise.py",
+      "source_sha256": "7d54b6fb342142e69b1201d6c5e1f3969798f45ee25739b89f521b8b76f83024",
+      "released_sha256": "7d54b6fb342142e69b1201d6c5e1f3969798f45ee25739b89f521b8b76f83024",
+      "adapted": false
+    },
+    {
+      "source": "remote-periodic/benchmark_common/metrics.py",
+      "destination": "periodic/benchmark_common/metrics.py",
+      "source_sha256": "2c97a9d2bd0fb980d4315f63b70dbc7a15d72e7fb75c6054ec195476fb5bfb1d",
+      "released_sha256": "2c97a9d2bd0fb980d4315f63b70dbc7a15d72e7fb75c6054ec195476fb5bfb1d",
+      "adapted": false
+    },
+    {
+      "source": "remote-periodic/benchmark_common/__init__.py",
+      "destination": "periodic/benchmark_common/__init__.py",
+      "source_sha256": "6163208418785c5835e0264cc16f1d62e023f95f09c8b3678284108c556f70f7",
+      "released_sha256": "6163208418785c5835e0264cc16f1d62e023f95f09c8b3678284108c556f70f7",
+      "adapted": false
+    },
+    {
+      "source": "remote-periodic/timing_recheck_20261126_112332/launch.py",
+      "destination": "periodic/timing_recheck_20261126_112332/launch.py",
+      "source_sha256": "a1f87fb30ef388262847541ad3f72c879dd7e4b98441afe9f448961613f74cfb",
+      "released_sha256": "a1f87fb30ef388262847541ad3f72c879dd7e4b98441afe9f448961613f74cfb",
+      "adapted": false
+    },
+    {
+      "source": "remote-periodic/timing_recheck_20261126_112332/summarize_recheck.py",
+      "destination": "periodic/timing_recheck_20261126_112332/summarize_recheck.py",
+      "source_sha256": "5e0774dcb939861b9f87fcb084d6a47f9559b9496ec0fee4fcedb8dce38ddace",
+      "released_sha256": "5e0774dcb939861b9f87fcb084d6a47f9559b9496ec0fee4fcedb8dce38ddace",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/AnyVisLoc/Matching_Models/RoMa/LICENSE",
+      "destination": "licenses/AnyVisLoc/RoMa-LICENSE",
+      "source_sha256": "6f02ad61c3fd4509343d619b55501354bcebfd67ad5460c853d02c7ab46ff4bd",
+      "released_sha256": "6f02ad61c3fd4509343d619b55501354bcebfd67ad5460c853d02c7ab46ff4bd",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/ORB_SLAM3/Examples/Monocular/mono_euroc.cc",
+      "destination": "source_overlays/ORB_SLAM3/Examples/Monocular/mono_euroc.cc",
+      "source_sha256": "f4f993c2597e0a60f69dc4e65b08d410ac11b0c60864640c2481a4c1804ae381",
+      "released_sha256": "f4f993c2597e0a60f69dc4e65b08d410ac11b0c60864640c2481a4c1804ae381",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/ORB_SLAM3/src/System.cc",
+      "destination": "source_overlays/ORB_SLAM3/src/System.cc",
+      "source_sha256": "faabee2bf5c29ed78ade2fca62fb5d32a544e13ca6f53f28788b17f3a3ebb09e",
+      "released_sha256": "faabee2bf5c29ed78ade2fca62fb5d32a544e13ca6f53f28788b17f3a3ebb09e",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/ORB_SLAM3/include/System.h",
+      "destination": "source_overlays/ORB_SLAM3/include/System.h",
+      "source_sha256": "5bd32ec9b6fa6a77a4097014b6794b8a45f168551b6139943a21a909a118e20f",
+      "released_sha256": "5bd32ec9b6fa6a77a4097014b6794b8a45f168551b6139943a21a909a118e20f",
+      "adapted": false
+    },
+    {
+      "source": "Other_methods/ORB_SLAM3/CMakeLists.txt",
+      "destination": "source_overlays/ORB_SLAM3/CMakeLists.txt",
+      "source_sha256": "4ec721c72dc3304d8e0090202d7ccf0201ecd34630ffc8fe45b597d59c7e09e3",
+      "released_sha256": "4ec721c72dc3304d8e0090202d7ccf0201ecd34630ffc8fe45b597d59c7e09e3",
+      "adapted": false
+    }
+  ]
+}

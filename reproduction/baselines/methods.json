@@ -1,0 +1,537 @@
+{
+  "ScalLoc": {
+    "paper_main_table": true,
+    "entrypoint": null,
+    "protocol": "ScalLoc window pipeline; dedicated main/ablation entrypoint in the surrounding reproduction package.",
+    "delegated": true,
+    "gaps": [
+      "Use ../runtime/README.md for the finalized ScalLoc runtime; it has a different preparation/configuration interface."
+    ],
+    "source_required_files": {},
+    "delegated_documentation": "../runtime/README.md",
+    "delegated_entrypoint": "../runtime/prepare_runtime.py"
+  },
+  "Direct-only": {
+    "paper_main_table": true,
+    "entrypoint": null,
+    "protocol": "Recovered legacy_end historical branch; choose the seven runner flags or the complete standalone constants explicitly. This snapshot differs from the finalized native pipeline.",
+    "delegated": true,
+    "gaps": [
+      "Prepare an isolated work copy, then use ../runtime/history/run_history.py branch --mode ly_only with an explicit --parameters choice. No automatic equivalence to the current native implementation is asserted."
+    ],
+    "source_required_files": {},
+    "delegated_documentation": "../runtime/history/README.md",
+    "delegated_entrypoint": "../runtime/history/run_history.py",
+    "historical_mode": "ly_only",
+    "parameter_sources": [
+      "runner-switches",
+      "standalone-config"
+    ]
+  },
+  "BEV-only": {
+    "paper_main_table": true,
+    "entrypoint": null,
+    "protocol": "Recovered legacy_end historical branch; choose the seven runner flags or the complete standalone constants explicitly. This snapshot differs from the finalized native pipeline.",
+    "delegated": true,
+    "gaps": [
+      "Prepare an isolated work copy, then use ../runtime/history/run_history.py branch --mode bev_only with an explicit --parameters choice. No automatic equivalence to the current native implementation is asserted."
+    ],
+    "source_required_files": {},
+    "delegated_documentation": "../runtime/history/README.md",
+    "delegated_entrypoint": "../runtime/history/run_history.py",
+    "historical_mode": "bev_only",
+    "parameter_sources": [
+      "runner-switches",
+      "standalone-config"
+    ]
+  },
+  "SCC-Loc": {
+    "paper_main_table": true,
+    "entrypoint": "adapters/SCC-Loc.py",
+    "protocol": "Sequential SCC-Loc adaptation: frame-0 full pose anchor; later height/pitch priors; DINOv2 local retrieval, DSM SQPnP. Not full-map independent retrieval.",
+    "sources": [
+      "SCC-Loc"
+    ],
+    "resources": [
+      "dataset_root",
+      "reference_map",
+      "dsm_map",
+      "minima_weights",
+      "dinov2_weights"
+    ],
+    "modules": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "cv2",
+      "rasterio",
+      "pyproj",
+      "tqdm",
+      "torch",
+      "torchvision",
+      "PIL",
+      "skimage",
+      "einops",
+      "kornia",
+      "yacs",
+      "loguru"
+    ],
+    "arguments": [],
+    "gaps": [],
+    "source_required_files": {
+      "SCC-Loc": [
+        "Matching_Models/MINIMA/MINIMA_match1.py",
+        "Matching_Models/MINIMA/load_model.py",
+        "Matching_Models/MINIMA/third_party/RoMa_minima/romatch/__init__.py",
+        "Matching_Models/RoMa/demo/Roma_match1.py",
+        "Matching_Models/RoMa/roma/__init__.py",
+        "Matching_Models/RoMaV2/demo/RoMaV2_match.py"
+      ]
+    }
+  },
+  "OrthoLoC": {
+    "paper_main_table": true,
+    "entrypoint": "adapters/OrthoLoC.py",
+    "protocol": "Sequential project adaptation, not the upstream paired-image oracle protocol: first full pose, later height/pitch priors, DSM SQPnP.",
+    "sources": [
+      "OrthoLoC",
+      "MINIMA"
+    ],
+    "resources": [
+      "dataset_root",
+      "reference_map",
+      "dsm_map",
+      "minima_weights",
+      "dinov2_weights"
+    ],
+    "modules": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "cv2",
+      "rasterio",
+      "pyproj",
+      "tqdm",
+      "torch",
+      "torchvision",
+      "einops",
+      "kornia",
+      "yacs",
+      "loguru"
+    ],
+    "arguments": [
+      "--protocol",
+      "sequential"
+    ],
+    "gaps": [],
+    "source_required_files": {
+      "MINIMA": [
+        "MINIMA_match1.py",
+        "load_model.py",
+        "third_party/RoMa_minima/romatch/__init__.py",
+        "src/config/default.py",
+        "src/utils/data_io_roma.py"
+      ]
+    }
+  },
+  "OrthoTrack": {
+    "paper_main_table": true,
+    "entrypoint": "adapters/Orthotrack.py",
+    "protocol": "Native keyframe localization/LK tracking with project MINIMA matcher and visible-crop gate fix; initial pose prior, no per-frame sensor prior.",
+    "sources": [
+      "Orthotrack",
+      "MINIMA"
+    ],
+    "resources": [
+      "dataset_root",
+      "reference_map",
+      "dsm_map",
+      "minima_weights",
+      "dinov2_weights"
+    ],
+    "modules": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "cv2",
+      "rasterio",
+      "pyproj",
+      "tqdm",
+      "torch",
+      "torchvision",
+      "einops",
+      "kornia",
+      "yacs",
+      "loguru"
+    ],
+    "arguments": [],
+    "gaps": [],
+    "source_required_files": {
+      "Orthotrack": [
+        "orthotrack/pipeline.py",
+        "orthotrack/matchers/minima_matcher.py",
+        "utils/geo.py"
+      ],
+      "MINIMA": [
+        "MINIMA_match1.py",
+        "load_model.py",
+        "third_party/RoMa_minima/romatch/__init__.py",
+        "src/config/default.py",
+        "src/utils/data_io_roma.py"
+      ]
+    }
+  },
+  "DROID-SLAM": {
+    "paper_main_table": true,
+    "entrypoint": "adapters/DROID-SLAM.py",
+    "protocol": "Local monocular adapter; first-pose anchoring and height/ground-plane scaling. Native optimization and map-ground fitting may use the whole sequence; not a causal online-only baseline.",
+    "sources": [
+      "DROID-SLAM"
+    ],
+    "resources": [
+      "dataset_root",
+      "droid_weights"
+    ],
+    "modules": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "cv2",
+      "rasterio",
+      "pyproj",
+      "tqdm",
+      "torch",
+      "torchvision",
+      "lietorch",
+      "droid_backends"
+    ],
+    "arguments": [],
+    "gaps": [],
+    "source_required_files": {
+      "DROID-SLAM": [
+        "droid_slam/droid.py",
+        "droid_slam/geom/projective_ops.py"
+      ]
+    }
+  },
+  "ORB-SLAM3": {
+    "paper_main_table": true,
+    "entrypoint": "adapters/ORB_SLAM3.py",
+    "protocol": "Local monocular adapter; first-pose anchoring and height/ground-plane scaling, with all-frame evaluation and failure hold. Native map/optimization may be offline.",
+    "sources": [
+      "ORB_SLAM3"
+    ],
+    "resources": [
+      "dataset_root",
+      "orb_binary",
+      "orb_vocabulary"
+    ],
+    "modules": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "cv2",
+      "rasterio",
+      "pyproj",
+      "tqdm"
+    ],
+    "arguments": [],
+    "gaps": [],
+    "source_required_files": {}
+  },
+  "VGGT-SLAM": {
+    "paper_main_table": true,
+    "entrypoint": "adapters/VGGT-SLAM.py",
+    "protocol": "Local no-loop NumPy-chain adapter. First-window ground-height scale plus enabled map-based Sim2 anchoring; this is not map-free VGGT-SLAM.",
+    "sources": [
+      "VGGT-SLAM",
+      "VGGT",
+      "MINIMA"
+    ],
+    "resources": [
+      "dataset_root",
+      "reference_map",
+      "dsm_map",
+      "vggt_weights",
+      "minima_weights",
+      "dinov2_weights"
+    ],
+    "modules": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "cv2",
+      "rasterio",
+      "pyproj",
+      "tqdm",
+      "torch",
+      "torchvision",
+      "safetensors",
+      "einops",
+      "kornia",
+      "yacs",
+      "loguru"
+    ],
+    "arguments": [
+      "--graph-backend",
+      "numpy",
+      "--max-loops",
+      "0",
+      "--first-window-sim2-anchor"
+    ],
+    "gaps": [],
+    "source_required_files": {
+      "VGGT-SLAM": [
+        "main.py",
+        "vggt_slam/solver.py",
+        "vggt_slam/metric_scale.py"
+      ],
+      "VGGT": [
+        "vggt/models/vggt.py"
+      ],
+      "MINIMA": [
+        "MINIMA_match1.py",
+        "load_model.py",
+        "third_party/RoMa_minima/romatch/__init__.py",
+        "src/config/default.py",
+        "src/utils/data_io_roma.py"
+      ]
+    }
+  },
+  "DROID-SLAM-C": {
+    "paper_main_table": true,
+    "entrypoint": "periodic/run_periodic.py",
+    "periodic": true,
+    "native_method": "DROID-SLAM",
+    "protocol": "Frozen native trajectory replay with causal full-SE3 map resets at 12-frame/11-stride window ends. Uses only frame-0 pose/height for georeferencing, DSM and MINIMA. Does not feed factors into native SLAM; caches may include offline optimization. Runtime excludes native SLAM.",
+    "sources": [
+      "MINIMA"
+    ],
+    "resources": [
+      "dataset_root",
+      "reference_map",
+      "dsm_map",
+      "minima_weights",
+      "dinov2_weights",
+      "native_cache"
+    ],
+    "modules": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "cv2",
+      "rasterio",
+      "pyproj",
+      "tqdm",
+      "torch",
+      "torchvision",
+      "einops",
+      "kornia",
+      "yacs",
+      "loguru"
+    ],
+    "gaps": [],
+    "cache_reproducibility": "Requires externally supplied native caches with raw SHA256 and inherited ground-plane metadata. Cache-generation provenance must be retained.",
+    "source_required_files": {
+      "MINIMA": [
+        "MINIMA_match1.py",
+        "load_model.py",
+        "third_party/RoMa_minima/romatch/__init__.py",
+        "src/config/default.py",
+        "src/utils/data_io_roma.py"
+      ]
+    }
+  },
+  "VGGT-SLAM-C": {
+    "paper_main_table": true,
+    "entrypoint": "periodic/run_periodic.py",
+    "periodic": true,
+    "native_method": "VGGT-SLAM",
+    "protocol": "Frozen native trajectory replay with causal full-SE3 map resets at 12-frame/11-stride window ends. Uses only frame-0 pose/height for georeferencing, DSM and MINIMA. Does not feed factors into native SLAM; caches may include offline optimization. Runtime excludes native SLAM.",
+    "sources": [
+      "MINIMA"
+    ],
+    "resources": [
+      "dataset_root",
+      "reference_map",
+      "dsm_map",
+      "minima_weights",
+      "dinov2_weights",
+      "native_cache"
+    ],
+    "modules": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "cv2",
+      "rasterio",
+      "pyproj",
+      "tqdm",
+      "torch",
+      "torchvision",
+      "einops",
+      "kornia",
+      "yacs",
+      "loguru"
+    ],
+    "gaps": [],
+    "cache_reproducibility": "Requires externally supplied native caches with raw SHA256 and inherited ground-plane metadata. Cache-generation provenance must be retained.",
+    "source_required_files": {
+      "MINIMA": [
+        "MINIMA_match1.py",
+        "load_model.py",
+        "third_party/RoMa_minima/romatch/__init__.py",
+        "src/config/default.py",
+        "src/utils/data_io_roma.py"
+      ]
+    }
+  },
+  "ORB-SLAM3-C": {
+    "paper_main_table": true,
+    "entrypoint": "periodic/run_periodic.py",
+    "periodic": true,
+    "native_method": "ORB-SLAM3",
+    "protocol": "Frozen native trajectory replay with causal full-SE3 map resets at 12-frame/11-stride window ends. Uses only frame-0 pose/height for georeferencing, DSM and MINIMA. Does not feed factors into native SLAM; caches may include offline optimization. Runtime excludes native SLAM.",
+    "sources": [
+      "MINIMA"
+    ],
+    "resources": [
+      "dataset_root",
+      "reference_map",
+      "dsm_map",
+      "minima_weights",
+      "dinov2_weights",
+      "native_cache"
+    ],
+    "modules": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "cv2",
+      "rasterio",
+      "pyproj",
+      "tqdm",
+      "torch",
+      "torchvision",
+      "einops",
+      "kornia",
+      "yacs",
+      "loguru"
+    ],
+    "gaps": [],
+    "cache_reproducibility": "Requires externally supplied native caches with raw SHA256 and inherited ground-plane metadata. Cache-generation provenance must be retained.",
+    "source_required_files": {
+      "MINIMA": [
+        "MINIMA_match1.py",
+        "load_model.py",
+        "third_party/RoMa_minima/romatch/__init__.py",
+        "src/config/default.py",
+        "src/utils/data_io_roma.py"
+      ]
+    }
+  },
+  "Planar-H": {
+    "paper_main_table": false,
+    "entrypoint": null,
+    "delegated": true,
+    "protocol": "New controlled 2D baseline; see the surrounding planar reproduction directory.",
+    "gaps": [
+      "Use ../planar/run_planar.py and ../planar/README.md for the controlled Planar-H baseline."
+    ],
+    "source_required_files": {},
+    "delegated_documentation": "../planar/README.md",
+    "delegated_entrypoint": "../planar/run_planar.py"
+  },
+  "AnyVisLoc-RoMa": {
+    "paper_main_table": false,
+    "entrypoint": "adapters/AnyVisLoc.py",
+    "protocol": "Auxiliary oracle-crop protocol: every-frame GT pose selects and yaw-aligns the map crop; DSM PnP. Not a paper-main-table continuous-localization baseline.",
+    "sources": [
+      "AnyVisLoc"
+    ],
+    "resources": [
+      "dataset_root",
+      "reference_map",
+      "dsm_map",
+      "dinov2_weights",
+      "roma_weights"
+    ],
+    "modules": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "cv2",
+      "rasterio",
+      "pyproj",
+      "tqdm",
+      "torch",
+      "torchvision",
+      "skimage",
+      "einops",
+      "kornia",
+      "yacs",
+      "loguru"
+    ],
+    "arguments": [
+      "--matcher",
+      "RoMa"
+    ],
+    "gaps": [],
+    "source_required_files": {
+      "AnyVisLoc": [
+        "Matching_Models/RoMa/demo/Roma_match.py",
+        "Matching_Models/RoMa/roma/__init__.py"
+      ]
+    }
+  },
+  "AnyVisLoc-MINIMA_RoMa": {
+    "paper_main_table": false,
+    "entrypoint": "adapters/AnyVisLoc.py",
+    "protocol": "Auxiliary oracle-crop protocol: every-frame GT pose selects and yaw-aligns the map crop; DSM PnP. Not a paper-main-table continuous-localization baseline.",
+    "sources": [
+      "AnyVisLoc",
+      "MINIMA"
+    ],
+    "resources": [
+      "dataset_root",
+      "reference_map",
+      "dsm_map",
+      "dinov2_weights",
+      "minima_weights"
+    ],
+    "modules": [
+      "numpy",
+      "pandas",
+      "scipy",
+      "cv2",
+      "rasterio",
+      "pyproj",
+      "tqdm",
+      "torch",
+      "torchvision",
+      "skimage",
+      "einops",
+      "kornia",
+      "yacs",
+      "loguru"
+    ],
+    "arguments": [
+      "--matcher",
+      "MINIMA_RoMa"
+    ],
+    "gaps": [],
+    "source_required_files": {
+      "AnyVisLoc": [
+        "Matching_Models/RoMa/demo/Roma_match.py",
+        "Matching_Models/RoMa/roma/__init__.py"
+      ],
+      "MINIMA": [
+        "MINIMA_match1.py",
+        "load_model.py",
+        "third_party/RoMa_minima/romatch/__init__.py",
+        "src/config/default.py",
+        "src/utils/data_io_roma.py"
+      ]
+    }
+  }
+}

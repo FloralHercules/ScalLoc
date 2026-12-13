@@ -1,0 +1,14 @@
+{
+  "roots": {
+    "scalloc": "../../external/scalloc-archive",
+    "revision": "../../external/revision-archive",
+    "full": "../../external/scalloc-archive/Result/ws12_kf3_20260824_113209",
+    "dataset": "../../external/dataset/Thermal-Oblique/test/changsha",
+    "planar": "../../external/revision-archive/remote_results/E1_planar_full",
+    "ablation": "../../external/scalloc-archive/Result/结果分析",
+    "vggt_baseline": "../../external/scalloc-archive/Other_methods/logs/VGGT-SLAM/experiments/full_persistent_20260825/VGGT-SLAM",
+    "robust": "../../external/revision-archive/robust12/remote_results/robustness_full",
+    "robust_manifest": "../../external/revision-archive/robust12/remote_results/manifest_12.json",
+    "robust_status": "../../external/revision-archive/robust12/results/robust12_status.json"
+  }
+}

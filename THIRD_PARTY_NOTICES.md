@@ -24,3 +24,13 @@ The Thermal-Oblique dataset and map-asset release terms and download links must 
 Python dependencies installed through `requirements.txt`, PyTorch, and torchvision remain subject to their respective licenses. They are not relicensed by this repository.
 
 The original ScalLoc implementation contains comments referring to earlier geometry/localization implementations. Those comments are retained. Before public release, the author should verify additional provenance and acknowledgments for contributed or adapted project-specific helper code; this notice does not invent missing authorship or publication metadata.
+
+## Reproduction baseline adapters and overlays
+
+`reproduction/baselines/` includes method adapters, source fingerprints and selected
+source overlays used by the comparison experiments. See its `README.md`,
+`upstream_snapshots.json` and bundled license notices for attribution and source
+status. These files do not inherit a blanket license from ScalLoc. Preserve each
+upstream component's terms, including noncommercial or share-alike provisions
+where specified. Unknown upstream commits or missing license metadata are
+explicitly recorded. Weights and compiled dependencies remain external.

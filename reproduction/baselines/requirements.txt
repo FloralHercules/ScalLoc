@@ -1,0 +1,14 @@
+# CPU evaluation and shared adapter imports. Install a matching torch/torchvision
+# pair separately. Native SLAM dependencies belong in isolated environments.
+numpy
+pandas
+scipy
+opencv-python
+rasterio
+pyproj
+tqdm
+Pillow
+matplotlib
+scikit-image
+PyYAML
+safetensors

@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""
+分析 LY-only vs BEV-only vs 原始配置的差异
+解释为什么直线和曲线上结果不一致
+"""
+
+print("="*80)
+print("配置对比分析：原始 vs LY-only vs BEV-only")
+print("="*80)
+
+configs = {
+    "原始配置 (Baseline)": {
+        "ENABLE_LY_DIRECT_ANCHOR_PIPELINE": True,
+        "ENABLE_MULTIFRAME_3D_UTM_ANCHOR": True,
+        "ENABLE_BEV_ANCHOR": False,
+        "ENABLE_DUAL_ANCHOR_FUSION": True,
+        "ENABLE_BEV_RESCUE_MODE": True,  # 🔥 关键差异
+        "ENABLE_BEV_GUIDED_LY_RETRY": True,  # 🔥 关键差异
+        "ENABLE_ORBIT_LEGACY_BEV_PIPELINE": True,  # 🔥 关键差异
+        "描述": "LY 为主，BEV rescue 作为备用，Orbit 自动切换"
+    },
+    "LY-only 实验": {
+        "ENABLE_LY_DIRECT_ANCHOR_PIPELINE": True,
+        "ENABLE_MULTIFRAME_3D_UTM_ANCHOR": True,
+        "ENABLE_BEV_ANCHOR": False,
+        "ENABLE_DUAL_ANCHOR_FUSION": False,
+        "ENABLE_BEV_RESCUE_MODE": False,  # ❌ 禁用
+        "ENABLE_BEV_GUIDED_LY_RETRY": False,  # ❌ 禁用
+        "ENABLE_ORBIT_LEGACY_BEV_PIPELINE": False,  # ❌ 禁用
+        "描述": "纯 LY，没有任何 BEV 救援"
+    },
+    "BEV-only 实验": {
+        "ENABLE_LY_DIRECT_ANCHOR_PIPELINE": False,
+        "ENABLE_MULTIFRAME_3D_UTM_ANCHOR": False,
+        "ENABLE_BEV_ANCHOR": True,
+        "ENABLE_DUAL_ANCHOR_FUSION": False,
+        "ENABLE_BEV_RESCUE_MODE": False,  # 不需要
+        "ENABLE_BEV_GUIDED_LY_RETRY": False,  # 不需要
+        "ENABLE_ORBIT_LEGACY_BEV_PIPELINE": False,  # 不需要
+        "描述": "纯 BEV，完全不用 LY"
+    }
+}
+
+print("\n【配置对比表】")
+print("-"*80)
+for name, cfg in configs.items():
+    print(f"\n{name}:")
+    print(f"  描述: {cfg['描述']}")
+    print(f"  LY Pipeline: {cfg['ENABLE_LY_DIRECT_ANCHOR_PIPELINE']}")
+    print(f"  BEV Anchor: {cfg['ENABLE_BEV_ANCHOR']}")
+    print(f"  BEV Rescue: {cfg['ENABLE_BEV_RESCUE_MODE']}")
+    print(f"  BEV Guided Retry: {cfg.get('ENABLE_BEV_GUIDED_LY_RETRY', 'N/A')}")
+    print(f"  Orbit Legacy: {cfg['ENABLE_ORBIT_LEGACY_BEV_PIPELINE']}")
+
+print("\n" + "="*80)
+print("关键差异分析")
+print("="*80)
+
+print("""
+🔥 为什么 LY-only 实验结果比原始配置差？
+
+原始配置有 3 个救援机制：
+
+1. **BEV Rescue Mode** (ENABLE_BEV_RESCUE_MODE = True)
+   - 当 LY 失败或产生大偏差时，自动触发 BEV 重定位
+   - 在 直线/曲线 场景中，偶尔也会有 LY 失败的窗口
+   - BEV rescue 可以挽救这些失败窗口，防止误差累积
+
+2. **BEV Guided LY Retry** (ENABLE_BEV_GUIDED_LY_RETRY = True)
+   - 当 LY 漂移后，用 BEV 重新定位中心点
+   - 然后让 LY 在更准确的位置重试
+   - 提高 LY 的成功率
+
+3. **Orbit Legacy BEV** (ENABLE_ORBIT_LEGACY_BEV_PIPELINE = True)
+   - 自动检测 Orbit 轨迹
+   - 对 Orbit 序列使用 legacy BEV 而非 LY
+   - 这就是为什么原始配置在 Orbit 上也不算太差
+
+LY-only 实验禁用了所有这些救援机制：
+  → LY 一旦失败就无法恢复
+  → 误差会累积到后续窗口
+  → Orbit 序列也强行用 LY（本来就不适合）
+  → 导致 直线/曲线 比原始配置差，Orbit 更是崩溃
+
+🔥 为什么 BEV-only 实验在直线/曲线上很差？
+
+BEV 的本质问题：
+  - 用俯视图点云匹配卫星图
+  - 在前向飞行（直线/曲线）时：
+    * 相机倾斜角度大（P30-P40）
+    * BEV 投影扭曲严重
+    * 特征点分布不均匀
+    * 匹配容易失败或产生大误差
+
+  - 在环绕飞行（Orbit）时：
+    * 相机朝向中心
+    * BEV 投影更接近真实俯视图
+    * 匹配更可靠
+
+原始配置为什么好？
+  → 在直线/曲线用 LY（准确）
+  → 在 Orbit 自动切换到 legacy BEV
+  → LY 失败时有 BEV rescue 兜底
+  → 两种方法的优势互补
+
+📊 数据验证
+
+如果你的原始配置（"完整"或"结果记录"）结果是：
+  - 直线/曲线：很好（类似 LY-only 的好结果）
+  - Orbit：不错（比 LY-only 好很多，但可能不如 BEV-only）
+  - 整体：平衡
+
+那就完全验证了上述分析！
+
+💡 结论
+
+你观察到的不一致是 **正确的**，因为：
+
+1. 原始配置 ≠ LY-only
+   原始 = LY主力 + BEV救援 + Orbit自动切换
+
+2. 原始配置 ≠ BEV-only
+   原始在直线/曲线主要用 LY，不是 BEV
+
+3. LY-only 和 BEV-only 是两个极端
+   原始配置是智能混合，结合了两者优势
+""")
+
+print("\n" + "="*80)
+print("建议验证")
+print("="*80)
+print("""
+对比这几组结果的 Orbit 序列性能：
+  - 原始配置的 Orbit：应该明显好于 LY-only
+  - 原始配置的 Orbit：可能接近但略差于 BEV-only
+  - 如果是这样，说明 ENABLE_ORBIT_LEGACY_BEV_PIPELINE 生效了
+
+需要我帮你拉取"完整"或"结果记录"的数据来验证吗？
+""")

@@ -1,0 +1,3 @@
+branch,n_candidates,accepted,rejected,accepted_good,accepted_bad,rejected_good,rejected_bad,guided_replacements,scale_observation_only,branch_rejected_final_window_accepted,branch_accepted_final_window_rejected
+Direct,1673,1630,43,1295,335,17,26,13,0,2,0
+BEV,1009,754,255,460,294,18,237,0,41,8,1

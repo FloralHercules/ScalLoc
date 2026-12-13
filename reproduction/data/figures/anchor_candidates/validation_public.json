@@ -1,0 +1,43 @@
+{
+  "ready": true,
+  "errors": [],
+  "sequences": 216,
+  "windows": 2618,
+  "threshold_m": 20,
+  "scope": "retained_raw_branch_candidates_not_final_window_confusion_matrix",
+  "branch_counts": [
+    {
+      "branch": "Direct",
+      "n_candidates": 1673,
+      "accepted": 1630,
+      "rejected": 43,
+      "accepted_good": 1295,
+      "accepted_bad": 335,
+      "rejected_good": 17,
+      "rejected_bad": 26,
+      "guided_replacements": 13,
+      "scale_observation_only": 0,
+      "branch_rejected_final_window_accepted": 2,
+      "branch_accepted_final_window_rejected": 0
+    },
+    {
+      "branch": "BEV",
+      "n_candidates": 1009,
+      "accepted": 754,
+      "rejected": 255,
+      "accepted_good": 460,
+      "accepted_bad": 294,
+      "rejected_good": 18,
+      "rejected_bad": 237,
+      "guided_replacements": 0,
+      "scale_observation_only": 41,
+      "branch_rejected_final_window_accepted": 8,
+      "branch_accepted_final_window_rejected": 1
+    }
+  ],
+  "artifacts": {
+    "pie_data.csv": {
+      "sha256": "aac3176c0364ee8b7fe293b40be73a496b373ff19325587eb65e8a035f82b332"
+    }
+  }
+}

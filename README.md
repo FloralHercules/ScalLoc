@@ -18,11 +18,30 @@
   <a href="https://arxiv.org/abs/2610.14866">Paper</a> ·
   <a href="https://arxiv.org/pdf/2610.14866">PDF</a> ·
   <a href="https://huggingface.co/datasets/FloralHercules/Thermal-Oblique">Dataset &amp; Weights</a> ·
+  <a href="reproduction/README.md">Reproduce the paper</a> ·
   <a href="docs/README_zh.md">中文说明</a>
 </p>
 </div>
 
 Official implementation of **ScalLoc**, a scale-aligned local-to-map framework for continuous oblique thermal UAV geo-localization. Given a thermal sequence and a geo-referenced **2D satellite map**, ScalLoc reconstructs local geometry, refines camera poses, anchors windows to the map, and propagates validated states to recover a global trajectory. No digital surface model or preconstructed 3D map is required.
+
+## Reproduce the paper
+
+The [paper reproduction package](reproduction/README.md) contains plotting sources,
+compact numerical records, raw-result statistics, baseline adapters, the controlled
+Planar-H comparison and the 12 × 18-condition robustness protocol. Use the
+`paper-repro-20261213` tag for this release.
+
+```bash
+python -m pip install -r reproduction/requirements-analysis.txt
+python reproduction/verify_release.py
+python reproduction/reproduce.py all
+```
+
+These CPU commands validate numerical records and regenerate tables and plots;
+model inference and raw per-frame rescoring have separate documented commands.
+See the [English guide](reproduction/README.md) or [中文复现说明](docs/REPRODUCIBILITY_zh.md)
+for input requirements, complete protocols, source hashes and verification limits.
 
 ## Framework
 

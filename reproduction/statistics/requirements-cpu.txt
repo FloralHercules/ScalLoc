@@ -1,0 +1,4 @@
+# Tested on Python 3.12.9, Windows x64. No GPU or inference dependencies.
+numpy==2.3.3
+pandas==2.3.3
+pyproj==3.7.2

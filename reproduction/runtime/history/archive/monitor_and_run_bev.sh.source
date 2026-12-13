@@ -1,0 +1,36 @@
+#!/bin/bash
+# 监控 LY-only 实验，完成后自动启动 BEV-only
+
+cd /root/autodl-tmp/ScalLoc-v1_end
+
+# 等待 LY-only 完成
+echo "⏳ 等待 LY-only 实验完成 (PID: 569347)..."
+while kill -0 569347 2>/dev/null; do
+    sleep 30
+done
+
+echo "✅ LY-only 实验完成！"
+sleep 5
+
+# 切换到 BEV-only 配置
+echo "🔧 切换到 BEV-only 配置..."
+./switch_config.sh bev
+
+# 启动 BEV-only 实验
+echo "🚀 启动 BEV-only 实验..."
+nohup python run.py > logs/bev_only_$(date +%Y%m%d_%H%M%S).log 2>&1 &
+echo "✅ BEV-only 实验已启动，PID: $!"
+
+# 等待 BEV-only 完成
+NEW_PID=$!
+echo "⏳ 等待 BEV-only 实验完成 (PID: $NEW_PID)..."
+wait $NEW_PID
+
+echo "✅ BEV-only 实验完成！"
+
+# 恢复原始配置
+echo "🔄 恢复原始配置..."
+./switch_config.sh restore
+
+echo "🎉 所有实验完成！"
+echo "结果目录: Result/"

@@ -1,0 +1,19 @@
+# Core (versions pinned to the verified environment)
+torch==2.8.0
+torchvision==0.23.0
+numpy==2.3.2
+opencv-python==5.0.0.93
+pandas==3.0.3
+PyYAML==6.0.2
+scipy==1.18.0
+tqdm==4.66.2
+tifffile==2026.7.14
+pyproj==3.7.2
+matplotlib==3.10.5
+safetensors==0.8.0
+scikit-learn==1.9.0
+plyfile==1.1.4
+Pillow==11.3.0
+
+# Note: torch/torchvision built for CUDA 12.8 (install the +cu128 wheels for GPU).
+# MINIMA/RoMa and VGGT bring their own vendored deps under the symlinked trees.

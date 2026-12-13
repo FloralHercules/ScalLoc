@@ -1,0 +1,9 @@
+{
+  "dataset_root": "data/Thermal-Oblique/test/changsha",
+  "reference_map": "data/maps/changsha/ref.tif",
+  "region_config": "configs/regions/changsha.yaml",
+  "vggt_weights": "weights/vggt/model.safetensors",
+  "minima_weights": "weights/minima/minima_roma.pth",
+  "dinov2_weights": "weights/dinov2/dinov2_vitl14_pretrain.pth",
+  "workspace": "outputs/reproduction/runtime"
+}

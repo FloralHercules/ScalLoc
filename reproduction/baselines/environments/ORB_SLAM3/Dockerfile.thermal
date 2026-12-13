@@ -1,0 +1,52 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN sed -i \
+        -e 's|http://archive.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' \
+        -e 's|http://security.ubuntu.com/ubuntu|http://mirrors.aliyun.com/ubuntu|g' \
+        /etc/apt/sources.list \
+    && apt-get -o Acquire::Retries=5 update \
+    && apt-get -o Acquire::Retries=5 install -y --no-install-recommends \
+        build-essential \
+        ca-certificates \
+        cmake \
+        git \
+        libboost-serialization-dev \
+        libegl1-mesa-dev \
+        libeigen3-dev \
+        libepoxy-dev \
+        libgl1-mesa-dev \
+        libglew-dev \
+        libglu1-mesa-dev \
+        libopencv-dev \
+        libssl-dev \
+        libwayland-dev \
+        libx11-dev \
+        libxkbcommon-dev \
+        pkg-config \
+        python3 \
+        python3-numpy \
+        python3-opencv \
+        python3-pandas \
+        python3-pyproj \
+        python3-rasterio \
+        python3-scipy \
+        python3-tqdm \
+        tar \
+        wayland-protocols \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN git clone --branch v0.6 --depth 1 https://gitee.com/wdxairforce/Pangolin.git /tmp/Pangolin \
+        || git clone --branch v0.6 --depth 1 https://github.com/stevenlovegrove/Pangolin.git /tmp/Pangolin \
+    && cmake -S /tmp/Pangolin -B /tmp/Pangolin/build \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DBUILD_EXAMPLES=OFF \
+        -DBUILD_TESTS=OFF \
+        -DBUILD_TOOLS=OFF \
+    && cmake --build /tmp/Pangolin/build --parallel 4 \
+    && cmake --install /tmp/Pangolin/build \
+    && ldconfig \
+    && rm -rf /tmp/Pangolin
+
+WORKDIR /workspace

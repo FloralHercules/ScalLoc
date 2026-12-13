@@ -1,0 +1,12 @@
+{
+  "source": "Author clarification in the current Codex chat, relayed by root on 2026-12-09",
+  "date_local": "2026-12-09",
+  "statements": {
+    "evaluation_trajectories": 216,
+    "parameters_fixed_before_evaluation": true,
+    "separate_tuning_subset_used": false,
+    "previous_27_trajectory_tuning_statement": "incorrect manuscript statement; must be corrected, not treated as an observed protocol",
+    "new_24_trajectory_subset_purpose": "revision robustness evaluation, not parameter tuning"
+  },
+  "evidence_level": "author-confirmed protocol; not independently reconstructed from historical parameter-selection logs"
+}

@@ -1,0 +1,370 @@
+#!/usr/bin/env python3
+"""
+窗口大小 × 关键帧个数 超参数网格搜索实验
+自动运行所有参数组合并收集结果
+"""
+
+import os
+import sys
+import subprocess
+import shutil
+import json
+import time
+from pathlib import Path
+from datetime import datetime
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent
+
+# ============================================================================
+# 实验配置
+# ============================================================================
+
+# 窗口大小候选值
+WINDOW_SIZES = [8, 12, 16]
+
+# 关键帧个数候选值
+KEYFRAME_COUNTS = [1, 3, 5]
+
+# 数据集选择模式
+USE_REPRESENTATIVE_DATASETS = True  # True: 只用代表性数据集, False: 全部数据集
+
+# 代表性数据集 (每类场景选1-2条)
+REPRESENTATIVE_DATASETS = [
+    "Urban_Day_Straight_H200_P30_S01",
+    "Urban_Night_Straight_H200_P30_S01",
+    "Rural_Day_Straight_H200_P30_S01",
+    "Rural_Night_Straight_H200_P30_S01",
+    "Urban_Day_Curve_H200_P30_S01",
+    "Rural_Day_Curve_H200_P30_S01",
+    "Urban_Day_Orbit_H200_P40_S01",
+    "Rural_Day_Orbit_H200_P40_S01",
+]
+
+# 超时设置（每个实验的最大运行时间，秒）
+EXPERIMENT_TIMEOUT = 3600  # 1小时
+
+# ============================================================================
+# 实验管理
+# ============================================================================
+
+class HyperparameterExperiment:
+    def __init__(self, window_size, keyframe_count, dataset_list=None):
+        self.window_size = window_size
+        self.keyframe_count = keyframe_count
+        self.dataset_list = dataset_list
+        self.exp_id = f"ws{window_size}_kf{keyframe_count}"
+        self.timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+
+    def backup_config(self):
+        """备份原始配置"""
+        backup_path = ROOT / f"ScalLoc1.py.backup_hyperparams"
+        if not backup_path.exists():
+            shutil.copy2(ROOT / "ScalLoc1.py", backup_path)
+            print(f"✅ 已备份原始配置到: {backup_path}")
+        return backup_path
+
+    def modify_config(self):
+        """修改配置参数"""
+        scalloc_file = ROOT / "ScalLoc1.py"
+
+        with open(scalloc_file, 'r', encoding='utf-8') as f:
+            content = f.read()
+
+        # 修改窗口大小
+        content = self._replace_line(
+            content,
+            'VGGT_WINDOW_SIZE = ',
+            f'VGGT_WINDOW_SIZE = {self.window_size}'
+        )
+
+        # 修改关键帧个数
+        content = self._replace_line(
+            content,
+            'MULTIFRAME_KEYFRAME_COUNT = ',
+            f'MULTIFRAME_KEYFRAME_COUNT = {self.keyframe_count}'
+        )
+
+        # 如果使用代表性数据集，修改 BATCH_DATASET_NAMES
+        if self.dataset_list:
+            # 找到 BATCH_DATASET_NAMES 的位置并替换
+            import re
+            pattern = r'BATCH_DATASET_NAMES = \[.*?\]'
+            replacement = f'BATCH_DATASET_NAMES = {json.dumps(self.dataset_list)}'
+            content = re.sub(pattern, replacement, content, flags=re.DOTALL)
+
+        with open(scalloc_file, 'w', encoding='utf-8') as f:
+            f.write(content)
+
+        print(f"  ✓ VGGT_WINDOW_SIZE = {self.window_size}")
+        print(f"  ✓ MULTIFRAME_KEYFRAME_COUNT = {self.keyframe_count}")
+        if self.dataset_list:
+            print(f"  ✓ BATCH_DATASET_NAMES = {len(self.dataset_list)} datasets")
+
+    def _replace_line(self, content, prefix, new_line):
+        """替换以特定前缀开头的行"""
+        lines = content.split('\n')
+        for i, line in enumerate(lines):
+            stripped = line.strip()
+            if stripped.startswith(prefix) and not stripped.startswith('#'):
+                # 保留缩进
+                indent = len(line) - len(line.lstrip())
+                lines[i] = ' ' * indent + new_line
+                break
+        return '\n'.join(lines)
+
+    def run(self):
+        """运行实验"""
+        print(f"\n{'='*80}")
+        print(f"🚀 运行实验: {self.exp_id}")
+        print(f"   窗口大小: {self.window_size}")
+        print(f"   关键帧数: {self.keyframe_count}")
+        print(f"   时间戳: {self.timestamp}")
+        print(f"{'='*80}")
+
+        # 修改配置
+        print("\n📝 修改配置参数...")
+        self.modify_config()
+
+        # 运行
+        log_dir = ROOT / "logs" / "hyperparams"
+        log_dir.mkdir(exist_ok=True, parents=True)
+        log_file = log_dir / f"{self.exp_id}_{self.timestamp}.log"
+
+        print(f"\n▶️  开始运行... (日志: {log_file})")
+        start_time = time.time()
+
+        try:
+            result = subprocess.run(
+                [sys.executable, "run.py"],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                timeout=EXPERIMENT_TIMEOUT
+            )
+
+            elapsed = time.time() - start_time
+
+            # 保存日志
+            with open(log_file, 'w', encoding='utf-8') as f:
+                f.write(f"Experiment ID: {self.exp_id}\n")
+                f.write(f"Window Size: {self.window_size}\n")
+                f.write(f"Keyframe Count: {self.keyframe_count}\n")
+                f.write(f"Timestamp: {self.timestamp}\n")
+                f.write(f"Elapsed: {elapsed:.2f}s\n")
+                f.write(f"Return Code: {result.returncode}\n")
+                f.write("\n" + "="*80 + "\n")
+                f.write("STDOUT:\n")
+                f.write(result.stdout)
+                f.write("\n" + "="*80 + "\n")
+                f.write("STDERR:\n")
+                f.write(result.stderr)
+
+            if result.returncode == 0:
+                print(f"✅ 实验完成！耗时: {elapsed:.1f}s")
+                return True, elapsed, log_file
+            else:
+                print(f"❌ 实验失败 (返回码 {result.returncode})")
+                return False, elapsed, log_file
+
+        except subprocess.TimeoutExpired:
+            elapsed = time.time() - start_time
+            print(f"⏱️  实验超时 ({EXPERIMENT_TIMEOUT}s)")
+            return False, elapsed, log_file
+        except Exception as e:
+            elapsed = time.time() - start_time
+            print(f"💥 实验崩溃: {e}")
+            return False, elapsed, log_file
+
+    def get_result_dir(self):
+        """获取实验结果目录"""
+        # 结果目录通常是最新的 VGGT_Window_MINIMA_BATCH_* 目录
+        result_dirs = sorted(
+            (ROOT / "Result").glob("VGGT_Window_MINIMA_BATCH_*"),
+            key=lambda p: p.stat().st_mtime,
+            reverse=True
+        )
+        if result_dirs:
+            return result_dirs[0]
+        return None
+
+
+def restore_config():
+    """恢复原始配置"""
+    backup_path = ROOT / "ScalLoc1.py.backup_hyperparams"
+    if backup_path.exists():
+        shutil.copy2(backup_path, ROOT / "ScalLoc1.py")
+        print(f"✅ 已恢复原始配置")
+
+
+def collect_results(experiments_log):
+    """收集所有实验结果"""
+    print("\n" + "="*80)
+    print("📊 收集实验结果...")
+    print("="*80)
+
+    results_summary = []
+
+    for exp_record in experiments_log:
+        exp_id = exp_record['exp_id']
+        window_size = exp_record['window_size']
+        keyframe_count = exp_record['keyframe_count']
+        success = exp_record['success']
+        elapsed = exp_record['elapsed']
+
+        if not success:
+            results_summary.append({
+                'exp_id': exp_id,
+                'window_size': window_size,
+                'keyframe_count': keyframe_count,
+                'status': 'FAILED',
+                'runtime_sec': elapsed,
+            })
+            continue
+
+        # 读取结果
+        result_dir = exp_record.get('result_dir')
+        if result_dir and result_dir.exists():
+            metrics_file = result_dir / "batch_metrics_summary.csv"
+            if metrics_file.exists():
+                df = pd.read_csv(metrics_file)
+                corrected = df[df['label'] == 'overall_corrected'].iloc[0]
+
+                results_summary.append({
+                    'exp_id': exp_id,
+                    'window_size': window_size,
+                    'keyframe_count': keyframe_count,
+                    'status': 'SUCCESS',
+                    'runtime_sec': elapsed,
+                    'position_median_m': corrected['position_median_m'],
+                    'position_mean_m': corrected['position_mean_m'],
+                    'position_p95_m': corrected['position_p95_m'],
+                    'recall_5m': corrected['recall_5m'] * 100,
+                    'recall_10m': corrected['recall_10m'] * 100,
+                    'recall_20m': corrected['recall_20m'] * 100,
+                    'recall_30m': corrected['recall_30m'] * 100,
+                    'yaw_abs_median_deg': corrected['yaw_abs_median_deg'],
+                    'yaw_acc_10deg': corrected['yaw_acc_10deg'] * 100,
+                })
+            else:
+                results_summary.append({
+                    'exp_id': exp_id,
+                    'window_size': window_size,
+                    'keyframe_count': keyframe_count,
+                    'status': 'NO_METRICS',
+                    'runtime_sec': elapsed,
+                })
+
+    # 保存结果
+    df_results = pd.DataFrame(results_summary)
+    output_dir = ROOT / "Result" / "hyperparameter_sweep"
+    output_dir.mkdir(exist_ok=True, parents=True)
+
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    csv_file = output_dir / f"hyperparams_results_{timestamp}.csv"
+    df_results.to_csv(csv_file, index=False)
+
+    print(f"\n✅ 结果已保存到: {csv_file}")
+
+    # 打印汇总表
+    print("\n" + "="*80)
+    print("实验结果汇总")
+    print("="*80)
+    print(df_results.to_string(index=False))
+
+    return df_results
+
+
+def main():
+    print("="*80)
+    print("ScalLoc-v1_end 超参数网格搜索实验")
+    print("窗口大小 × 关键帧个数")
+    print("="*80)
+
+    # 备份原始配置
+    exp = HyperparameterExperiment(12, 3)  # 临时对象用于备份
+    exp.backup_config()
+
+    # 确定数据集列表
+    if USE_REPRESENTATIVE_DATASETS:
+        dataset_list = REPRESENTATIVE_DATASETS
+        print(f"\n使用代表性数据集: {len(dataset_list)} 条")
+    else:
+        dataset_list = None
+        print(f"\n使用全部数据集")
+
+    # 生成实验列表
+    experiments = []
+    for ws in WINDOW_SIZES:
+        for kf in KEYFRAME_COUNTS:
+            experiments.append(HyperparameterExperiment(ws, kf, dataset_list))
+
+    total = len(experiments)
+    print(f"\n总实验数: {total}")
+    print(f"预计总耗时: ~{total * 10} 分钟 (假设每个实验 10 分钟)")
+
+    # 询问确认
+    response = input(f"\n确认开始运行 {total} 组实验? [y/N]: ").strip().lower()
+    if response not in ['y', 'yes']:
+        print("已取消实验")
+        restore_config()
+        return
+
+    # 运行所有实验
+    experiments_log = []
+    success_count = 0
+
+    try:
+        for i, exp in enumerate(experiments, 1):
+            print(f"\n{'#'*80}")
+            print(f"进度: {i}/{total}")
+            print(f"{'#'*80}")
+
+            success, elapsed, log_file = exp.run()
+
+            # 记录实验
+            result_dir = None
+            if success:
+                result_dir = exp.get_result_dir()
+                if result_dir:
+                    # 重命名结果目录
+                    new_name = f"{exp.exp_id}_{exp.timestamp}"
+                    new_path = result_dir.parent / new_name
+                    if not new_path.exists():
+                        result_dir.rename(new_path)
+                        result_dir = new_path
+                        print(f"  ✓ 结果保存到: {new_path.name}")
+
+                success_count += 1
+
+            experiments_log.append({
+                'exp_id': exp.exp_id,
+                'window_size': exp.window_size,
+                'keyframe_count': exp.keyframe_count,
+                'success': success,
+                'elapsed': elapsed,
+                'log_file': str(log_file),
+                'result_dir': result_dir,
+            })
+
+            # 保存中间进度
+            with open(ROOT / "hyperparams_progress.json", 'w') as f:
+                json.dump(experiments_log, f, indent=2, default=str)
+
+        # 收集并汇总结果
+        df_results = collect_results(experiments_log)
+
+        print(f"\n{'='*80}")
+        print(f"✨ 所有实验完成！")
+        print(f"成功: {success_count}/{total}")
+        print(f"失败: {total - success_count}/{total}")
+        print(f"{'='*80}")
+
+    finally:
+        # 恢复原始配置
+        print("\n🔄 恢复原始配置...")
+        restore_config()
+
+
+if __name__ == "__main__":
+    main()

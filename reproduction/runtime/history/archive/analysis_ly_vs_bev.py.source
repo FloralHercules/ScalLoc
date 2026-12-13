@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""
+LY-only vs BEV-only 对比分析脚本
+分析两个实验的性能差异
+"""
+
+import pandas as pd
+import numpy as np
+from pathlib import Path
+import json
+
+# 实验目录
+LY_ONLY_DIR = Path("Result/VGGT_Window_MINIMA_BATCH_20260822_222418")
+BEV_ONLY_DIR = Path("Result/VGGT_Window_MINIMA_BATCH_20260823_024214")
+
+print("=" * 80)
+print("ScalLoc-v1_end: LY-only vs BEV-only 对比分析")
+print("=" * 80)
+
+# 读取总体指标
+ly_summary = pd.read_csv(LY_ONLY_DIR / "batch_metrics_summary.csv")
+bev_summary = pd.read_csv(BEV_ONLY_DIR / "batch_metrics_summary.csv")
+
+print("\n【1. 总体性能对比 - Corrected Results】")
+print("-" * 80)
+
+ly_corrected = ly_summary[ly_summary['label'] == 'overall_corrected'].iloc[0]
+bev_corrected = bev_summary[bev_summary['label'] == 'overall_corrected'].iloc[0]
+
+metrics = {
+    'Position Median (m)': ('position_median_m', False),
+    'Position Mean (m)': ('position_mean_m', False),
+    'Position P95 (m)': ('position_p95_m', False),
+    'Position Max (m)': ('position_max_m', False),
+    'Recall@5m (%)': ('recall_5m', True),
+    'Recall@10m (%)': ('recall_10m', True),
+    'Recall@20m (%)': ('recall_20m', True),
+    'Recall@30m (%)': ('recall_30m', True),
+    'Recall@50m (%)': ('recall_50m', True),
+    'Yaw Abs Median (deg)': ('yaw_abs_median_deg', False),
+    'Yaw Acc@5deg (%)': ('yaw_acc_5deg', True),
+    'Yaw Acc@10deg (%)': ('yaw_acc_10deg', True),
+}
+
+print(f"{'Metric':<30} {'LY-only':<15} {'BEV-only':<15} {'Improvement':<15} {'Winner'}")
+print("-" * 80)
+
+for metric_name, (col, is_percent) in metrics.items():
+    ly_val = ly_corrected[col]
+    bev_val = bev_corrected[col]
+
+    if is_percent:
+        ly_val *= 100
+        bev_val *= 100
+        improvement = bev_val - ly_val
+        winner = "BEV" if improvement > 0 else "LY" if improvement < 0 else "TIE"
+        print(f"{metric_name:<30} {ly_val:>13.2f}%  {bev_val:>13.2f}%  {improvement:>+13.2f}%  {winner}")
+    else:
+        improvement = ((ly_val - bev_val) / ly_val * 100) if ly_val != 0 else 0
+        winner = "BEV" if improvement > 0 else "LY" if improvement < 0 else "TIE"
+        print(f"{metric_name:<30} {ly_val:>14.2f}  {bev_val:>14.2f}  {improvement:>+12.2f}%  {winner}")
+
+# 读取序列级别数据
+ly_sequences = pd.read_csv(LY_ONLY_DIR / "batch_sequence_metrics.csv")
+bev_sequences = pd.read_csv(BEV_ONLY_DIR / "batch_sequence_metrics.csv")
+
+# 只保留 corrected 结果
+ly_seq_corrected = ly_sequences[ly_sequences['kind'] == 'corrected'].copy()
+bev_seq_corrected = bev_sequences[bev_sequences['kind'] == 'corrected'].copy()
+
+print("\n【2. 分场景对比分析】")
+print("-" * 80)
+
+# 提取场景特征
+ly_seq_corrected['scene'] = ly_seq_corrected['dataset_name'].str.extract(r'(Rural|Urban)')[0]
+ly_seq_corrected['time'] = ly_seq_corrected['dataset_name'].str.extract(r'(Day|Night)')[0]
+ly_seq_corrected['trajectory'] = ly_seq_corrected['dataset_name'].str.extract(r'(Straight|Curve|Orbit)')[0]
+
+bev_seq_corrected['scene'] = bev_seq_corrected['dataset_name'].str.extract(r'(Rural|Urban)')[0]
+bev_seq_corrected['time'] = bev_seq_corrected['dataset_name'].str.extract(r'(Day|Night)')[0]
+bev_seq_corrected['trajectory'] = bev_seq_corrected['dataset_name'].str.extract(r'(Straight|Curve|Orbit)')[0]
+
+# 合并数据集
+ly_seq_corrected['method'] = 'LY-only'
+bev_seq_corrected['method'] = 'BEV-only'
+combined = pd.concat([ly_seq_corrected, bev_seq_corrected])
+
+print("\n2.1 按场景类型 (Rural vs Urban)")
+for scene in ['Rural', 'Urban']:
+    ly_scene = ly_seq_corrected[ly_seq_corrected['scene'] == scene]
+    bev_scene = bev_seq_corrected[bev_seq_corrected['scene'] == scene]
+
+    ly_median = ly_scene['position_median_m'].median()
+    bev_median = bev_scene['position_median_m'].median()
+    improvement = (ly_median - bev_median) / ly_median * 100
+
+    ly_recall20 = ly_scene['recall_20m'].median() * 100
+    bev_recall20 = bev_scene['recall_20m'].median() * 100
+
+    print(f"  {scene:6s}: LY={ly_median:6.2f}m  BEV={bev_median:6.2f}m  ({improvement:+.1f}%)  |  Recall@20m: LY={ly_recall20:.1f}%  BEV={bev_recall20:.1f}%")
+
+print("\n2.2 按时间 (Day vs Night)")
+for time in ['Day', 'Night']:
+    ly_time = ly_seq_corrected[ly_seq_corrected['time'] == time]
+    bev_time = bev_seq_corrected[bev_seq_corrected['time'] == time]
+
+    ly_median = ly_time['position_median_m'].median()
+    bev_median = bev_time['position_median_m'].median()
+    improvement = (ly_median - bev_median) / ly_median * 100
+
+    ly_recall20 = ly_time['recall_20m'].median() * 100
+    bev_recall20 = bev_time['recall_20m'].median() * 100
+
+    print(f"  {time:5s}: LY={ly_median:6.2f}m  BEV={bev_median:6.2f}m  ({improvement:+.1f}%)  |  Recall@20m: LY={ly_recall20:.1f}%  BEV={bev_recall20:.1f}%")
+
+print("\n2.3 按轨迹类型 (Straight / Curve / Orbit) ⭐️ 关键发现")
+for traj in ['Straight', 'Curve', 'Orbit']:
+    ly_traj = ly_seq_corrected[ly_seq_corrected['trajectory'] == traj]
+    bev_traj = bev_seq_corrected[bev_seq_corrected['trajectory'] == traj]
+
+    ly_median = ly_traj['position_median_m'].median()
+    bev_median = bev_traj['position_median_m'].median()
+    improvement = (ly_median - bev_median) / ly_median * 100
+
+    ly_recall20 = ly_traj['recall_20m'].median() * 100
+    bev_recall20 = bev_traj['recall_20m'].median() * 100
+
+    winner = "🏆 BEV" if improvement > 0 else "🏆 LY" if improvement < 0 else "="
+    print(f"  {traj:8s}: LY={ly_median:6.2f}m  BEV={bev_median:6.2f}m  ({improvement:+.1f}%)  |  Recall@20m: LY={ly_recall20:.1f}%  BEV={bev_recall20:.1f}%  {winner}")
+
+print("\n【3. 胜负统计】")
+print("-" * 80)
+
+# 逐序列对比
+merged = pd.merge(
+    ly_seq_corrected[['dataset_name', 'position_median_m', 'recall_20m']],
+    bev_seq_corrected[['dataset_name', 'position_median_m', 'recall_20m']],
+    on='dataset_name',
+    suffixes=('_ly', '_bev')
+)
+
+merged['ly_wins_position'] = merged['position_median_m_ly'] < merged['position_median_m_bev']
+merged['bev_wins_position'] = merged['position_median_m_bev'] < merged['position_median_m_ly']
+merged['ly_wins_recall'] = merged['recall_20m_ly'] > merged['recall_20m_bev']
+merged['bev_wins_recall'] = merged['recall_20m_bev'] > merged['recall_20m_ly']
+
+ly_pos_wins = merged['ly_wins_position'].sum()
+bev_pos_wins = merged['bev_wins_position'].sum()
+ties_pos = len(merged) - ly_pos_wins - bev_pos_wins
+
+ly_rec_wins = merged['ly_wins_recall'].sum()
+bev_rec_wins = merged['bev_wins_recall'].sum()
+ties_rec = len(merged) - ly_rec_wins - bev_rec_wins
+
+total = len(merged)
+
+print(f"Position Median 胜负:")
+print(f"  LY-only 胜:  {ly_pos_wins}/{total} ({ly_pos_wins/total*100:.1f}%)")
+print(f"  BEV-only 胜: {bev_pos_wins}/{total} ({bev_pos_wins/total*100:.1f}%)")
+print(f"  平局:        {ties_pos}/{total} ({ties_pos/total*100:.1f}%)")
+
+print(f"\nRecall@20m 胜负:")
+print(f"  LY-only 胜:  {ly_rec_wins}/{total} ({ly_rec_wins/total*100:.1f}%)")
+print(f"  BEV-only 胜: {bev_rec_wins}/{total} ({bev_rec_wins/total*100:.1f}%)")
+print(f"  平局:        {ties_rec}/{total} ({ties_rec/total*100:.1f}%)")
+
+print("\n【4. 失败案例分析】")
+print("-" * 80)
+
+# LY 的最差序列
+ly_worst = ly_seq_corrected.nlargest(10, 'position_median_m')[['dataset_name', 'position_median_m', 'recall_20m']]
+print("\nLY-only 最差的 10 个序列:")
+for idx, row in ly_worst.iterrows():
+    bev_val = bev_seq_corrected[bev_seq_corrected['dataset_name'] == row['dataset_name']]['position_median_m'].values[0]
+    improvement = (row['position_median_m'] - bev_val) / row['position_median_m'] * 100
+    print(f"  {row['dataset_name']:50s}  LY={row['position_median_m']:6.2f}m  BEV={bev_val:6.2f}m  ({improvement:+.1f}%)")
+
+# BEV 的最差序列
+bev_worst = bev_seq_corrected.nlargest(10, 'position_median_m')[['dataset_name', 'position_median_m', 'recall_20m']]
+print("\nBEV-only 最差的 10 个序列:")
+for idx, row in bev_worst.iterrows():
+    ly_val = ly_seq_corrected[ly_seq_corrected['dataset_name'] == row['dataset_name']]['position_median_m'].values[0]
+    improvement = (ly_val - row['position_median_m']) / ly_val * 100
+    print(f"  {row['dataset_name']:50s}  BEV={row['position_median_m']:6.2f}m  LY={ly_val:6.2f}m  ({improvement:+.1f}%)")
+
+print("\n【5. 关键结论】")
+print("=" * 80)
+
+overall_improvement = (ly_corrected['position_median_m'] - bev_corrected['position_median_m']) / ly_corrected['position_median_m'] * 100
+recall_improvement = (bev_corrected['recall_20m'] - ly_corrected['recall_20m']) * 100
+
+if overall_improvement > 5:
+    print(f"✅ BEV-only 显著优于 LY-only:")
+    print(f"   - Position Median 改善: {overall_improvement:.1f}%")
+    print(f"   - Recall@20m 提升: {recall_improvement:.1f} 百分点")
+elif overall_improvement < -5:
+    print(f"✅ LY-only 显著优于 BEV-only:")
+    print(f"   - Position Median 改善: {-overall_improvement:.1f}%")
+    print(f"   - Recall@20m 提升: {-recall_improvement:.1f} 百分点")
+else:
+    print(f"⚖️  两种方法性能接近:")
+    print(f"   - Position Median 差异: {abs(overall_improvement):.1f}%")
+    print(f"   - Recall@20m 差异: {abs(recall_improvement):.1f} 百分点")
+
+print("\n💡 建议:")
+print("   1. 检查 Orbit 轨迹的特殊处理逻辑")
+print("   2. 分析两种方法在不同场景下的失败模式")
+print("   3. 考虑基于轨迹类型的自适应策略")
+print("   4. 进一步调优最差序列的参数配置")
+
+print("\n" + "=" * 80)
+print("分析完成！")
+print("=" * 80)

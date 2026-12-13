@@ -1,0 +1,492 @@
+{
+  "AnyVisLoc": {
+    "commit": null,
+    "commit_status": "The available local snapshot has no Git metadata; no upstream commit is asserted.",
+    "source_layout": "External method checkout with local adaptations; overlays contain selected exact local native files.",
+    "files": [
+      {
+        "path": "avl_utils.py",
+        "sha256": "cd6f6444ef4950f941088b66675d000264f77143e91b6d04029689e1efadfb81"
+      },
+      {
+        "path": "Retrieval_Models/feature_extract.py",
+        "sha256": "75122fd405a2fa0bbfd0f862bdc616e94650ddff0c6e9e9eb98b6c3a2ae14cc1"
+      },
+      {
+        "path": "Retrieval_Models/multi_model_loader.py",
+        "sha256": "f5c194bac5d6df135aaf16e78fae0b7eabb3ec8c6b633e4e966d281cb41d3c0f"
+      },
+      {
+        "path": "Matching_Models/RoMa/demo/Roma_match.py",
+        "sha256": "709d04cd46f41118f8a54847580828fa1aa86d5d8cdc9376f86beaa9ff66f8cf"
+      }
+    ],
+    "license_files": [],
+    "upstream_url": "https://github.com/UAV-AVL/Benchmark"
+  },
+  "OrthoLoC": {
+    "commit": null,
+    "commit_status": "The available local snapshot has no Git metadata; no upstream commit is asserted.",
+    "source_layout": "External method checkout with local adaptations; overlays contain selected exact local native files.",
+    "files": [],
+    "license_files": [
+      "licenses/OrthoLoC/LICENSE"
+    ],
+    "upstream_url": "https://github.com/deepscenario/OrthoLoC"
+  },
+  "Orthotrack": {
+    "commit": null,
+    "commit_status": "The available local snapshot has no Git metadata; no upstream commit is asserted.",
+    "source_layout": "External method checkout with local adaptations; overlays contain selected exact local native files.",
+    "files": [
+      {
+        "path": "orthotrack/__init__.py",
+        "sha256": "f5552140142703d9822be9a929f7e9df9a24eb71e1df5052eb8da8ac785c92b1"
+      },
+      {
+        "path": "orthotrack/baseline_modes.py",
+        "sha256": "d958f1ecff5dde68f67f491c815c8b8c0f1c88d3b6ba5ef3be63e7b7bfca85b1"
+      },
+      {
+        "path": "orthotrack/baselines/__init__.py",
+        "sha256": "46cad69fe7257131d48643334fd16b9fca9234be8ab58a25ee3ee69b549dcde9"
+      },
+      {
+        "path": "orthotrack/baselines/dso_wrapper.py",
+        "sha256": "44eabf20c55a741d8349a353f20b51be6ff30739a3c420f562528388bf1ca47e"
+      },
+      {
+        "path": "orthotrack/baselines/orbslam3_wrapper.py",
+        "sha256": "bcf73df28fbf2add7ed6add366b9ec2c0308ede80b985d2165877c3d355090a4"
+      },
+      {
+        "path": "orthotrack/baselines/sfm_wrapper.py",
+        "sha256": "83263da792ea6d1064bb2691912bc57bf697aba0a1deffb3bb79aeb308223cbf"
+      },
+      {
+        "path": "orthotrack/baselines/vo_wrapper.py",
+        "sha256": "06a028c55aafa11f0e2212e5a9305ea3c44d44e8aed2f3aab24a8e85cb98f225"
+      },
+      {
+        "path": "orthotrack/calibration.py",
+        "sha256": "8da5de952d4b396af2c53ecd8416ae25debef00a450218ba2bdbc85b096ee2d9"
+      },
+      {
+        "path": "orthotrack/crop_strategy.py",
+        "sha256": "fbff3e2dd7b6f3276534fd2a080e668a2ee1a297ea37a6ec14a24fec96f1b3b3"
+      },
+      {
+        "path": "orthotrack/depth_estimators/__init__.py",
+        "sha256": "3757607627f2cd64d411f101c67b4adefed55dc0fb0b7726f7f16804518da4e7"
+      },
+      {
+        "path": "orthotrack/depth_estimators/base_depth_estimator.py",
+        "sha256": "e0f73210f04e8500ae3ae858a2b2969d48a2bda9239064e36b131b6f7013b752"
+      },
+      {
+        "path": "orthotrack/depth_estimators/da2_estimator.py",
+        "sha256": "86706a8f7d1f71989765351e276f9c2e26a7415c61005ee55be86fe55860631b"
+      },
+      {
+        "path": "orthotrack/depth_estimators/da3_estimator.py",
+        "sha256": "6fef08f9d03fa1a0805388ab6dc474156f8b7b4f77aaee30bcdd73cfdd2c158c"
+      },
+      {
+        "path": "orthotrack/depth_estimators/depth_pro_estimator.py",
+        "sha256": "d0efb2ace99b3711f170cbcd00c5e10a32bd52a7cb216fa647cf533c37c0ae52"
+      },
+      {
+        "path": "orthotrack/depth_estimators/marigold_estimator.py",
+        "sha256": "229d7360df001e8d794a0dcd098b910d04a3e47ab1f37aef4b02efd1cfddccdd"
+      },
+      {
+        "path": "orthotrack/depth_estimators/metric3d_estimator.py",
+        "sha256": "b09e8329a7593eaeb0366cdd373a7c6f3f6838dd5056f09841a6e42260701f03"
+      },
+      {
+        "path": "orthotrack/depth_estimators/moge2_estimator.py",
+        "sha256": "c0b4bbcb377f2b4f776afffebdf72b9b1c617197f603b6bb6ae145ef13d43657"
+      },
+      {
+        "path": "orthotrack/depth_estimators/unidepth_estimator.py",
+        "sha256": "4d1c69209b66925bded1deb2a60b103c7c680c059f3e3b48f9a3151ccd44d56f"
+      },
+      {
+        "path": "orthotrack/evaluation.py",
+        "sha256": "0f1af3165c90141b9dcc61de5c2e20ee4eac676503986d06ca056fc442d73e9d"
+      },
+      {
+        "path": "orthotrack/exceptions.py",
+        "sha256": "9ab6fe6574d2a146593162fbe3114f509adc56a67b9346a391fe3bc2e8c4e278"
+      },
+      {
+        "path": "orthotrack/feature_tracker.py",
+        "sha256": "6dbabdf0d3e3842ddea85d4ac485c1586f10344249721701c688ad96791ca41c"
+      },
+      {
+        "path": "orthotrack/foundation_tracker.py",
+        "sha256": "e5b029d40998e23ec364a8d75aa3d74392d5b8d2db4abc50fd5f7b1ac3313aa8"
+      },
+      {
+        "path": "orthotrack/geo_localizer.py",
+        "sha256": "3dc2d29531b43d9980adb8d1a482439d0c599f18bd4006850fe4ff62156a6ea0"
+      },
+      {
+        "path": "orthotrack/localization.py",
+        "sha256": "32c9b491a8277f7284d9d79c80f1269335c5518cf524e64ac4727cfdf29cb0ba"
+      },
+      {
+        "path": "orthotrack/matchers/__init__.py",
+        "sha256": "a7fee92d0316dfb288c5077e7781135981d299b805cd9bf0a1d0d44bd4e669ad"
+      },
+      {
+        "path": "orthotrack/matchers/base_matcher.py",
+        "sha256": "e413580299948b83f697d19554d32666c5abd603048270d3cd6f67627a64fa23"
+      },
+      {
+        "path": "orthotrack/matchers/dune_matcher.py",
+        "sha256": "53a90a42b7132c62a4debc871c5c31cbbce58800795bd6cf359fe7fb40b5a480"
+      },
+      {
+        "path": "orthotrack/matchers/edm_matcher.py",
+        "sha256": "08c444711b1e493155249edb8aa0eedc509c72903826be20690b4ff215f053a5"
+      },
+      {
+        "path": "orthotrack/matchers/imcui_matcher.py",
+        "sha256": "6838af8dbf356f9c60ca6181a6aa3e128d95a045f39c66b9c5f02f2bf15fffa0"
+      },
+      {
+        "path": "orthotrack/matchers/l2m_matcher.py",
+        "sha256": "321916cbc5445d6689143ee7e26f5d427f76464aa32569df38ad2826c03871e3"
+      },
+      {
+        "path": "orthotrack/matchers/minima_matcher.py",
+        "sha256": "381ca8df6ec0be00dda47bbc3822b38289904e315ac2013b4b0cb9fb8533a130"
+      },
+      {
+        "path": "orthotrack/matchers/roma_matcher.py",
+        "sha256": "7ac74513b250e4d71f746f772b9868208cb67bbab5dd40f460dbad591a036567"
+      },
+      {
+        "path": "orthotrack/matchers/ufm_matcher.py",
+        "sha256": "f74aa37d3684a11dc97ee2d34e9909ba53b4fd8102d88fbdb46f1278d9999217"
+      },
+      {
+        "path": "orthotrack/optical_flow/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "orthotrack/optical_flow/gpu_lk.py",
+        "sha256": "102ba5252ed71b4d919912d16eea7397410ddd997e3f235a9f8dab12276be264"
+      },
+      {
+        "path": "orthotrack/optical_flow/ptlflow_flow.py",
+        "sha256": "5c94a52584831717dd904ac8c612d3e6a27a51278ca69ef109eadb2e44f7412a"
+      },
+      {
+        "path": "orthotrack/optical_flow/waft_flow.py",
+        "sha256": "c052060374b39ccbe7b71b12d7619c18b534738713850ce246594e1649ce281c"
+      },
+      {
+        "path": "orthotrack/pipeline.py",
+        "sha256": "d740f10be6847dfc3c409d77082ea65726ad35107e8d562c164ca8668193400b"
+      },
+      {
+        "path": "orthotrack/sensor_prior.py",
+        "sha256": "375733f5236ea542efb74fa19673d648adf26f8b454f15b810d1e8132c771541"
+      },
+      {
+        "path": "orthotrack/tile_search.py",
+        "sha256": "81d721b028286c8317906beb678622dd5d1966a107bbbe96faac6c18cc2193ca"
+      },
+      {
+        "path": "orthotrack/types.py",
+        "sha256": "b416c5b2424d216e43006b91a7856a9c9d1c7979a68b8f07144b61d18bfb47e2"
+      },
+      {
+        "path": "orthotrack/visualization.py",
+        "sha256": "4d10612ff2ba710b937352bef27b5ef01451783985ba5c28173b74c2ae177a90"
+      },
+      {
+        "path": "utils/__init__.py",
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      },
+      {
+        "path": "utils/alignment.py",
+        "sha256": "6386b14a0b093d2898d795e298e2fef6962d06cff0b17d7e093a4f27e65c206f"
+      },
+      {
+        "path": "utils/augmentation.py",
+        "sha256": "f53e7b02287cddf983d34e0366faa1b755ea3a0c8d0129f5db4727da309ea0ce"
+      },
+      {
+        "path": "utils/data_utils.py",
+        "sha256": "9cd18cc5cf0ddb9991eaed0ae75fac3f9bdbb05edac1c4de9fe2326a3a5c619c"
+      },
+      {
+        "path": "utils/depth.py",
+        "sha256": "20d7f353849bdaca6375f5827c409b62734d5384e3fd775c6068adfcf77793ee"
+      },
+      {
+        "path": "utils/geo.py",
+        "sha256": "132e59981a317f4853e9fbfbfd8a2e88c57666feb1c4671c7a75bfa54a38e235"
+      },
+      {
+        "path": "utils/geodata_berlin.py",
+        "sha256": "a265bf37e02cf0115dd8b4d5ab5a667754fbee400fb45dd271a69b744b628454"
+      },
+      {
+        "path": "utils/image.py",
+        "sha256": "61baf066c697fc78c71586a249d67b8b8a449682c0cb2d8dc6ea43ddf807f849"
+      },
+      {
+        "path": "utils/lod.py",
+        "sha256": "18b81970a8558030e3954aa86848a6a6bfe4f38c8fef32612e4beee3b433385f"
+      },
+      {
+        "path": "utils/matching.py",
+        "sha256": "ad5733dba01797e1c8ebb5eeb208a8a90e70a7a0c23a37196cbb781cec8c9f4a"
+      },
+      {
+        "path": "utils/pose.py",
+        "sha256": "6ec8b4dc234432f44cd24d0753580142fcc5d3295c39c80bc337b08a2a5f0b9b"
+      },
+      {
+        "path": "utils/sr.py",
+        "sha256": "41b542356d1d8236c64bbf2e1ba26637bfbfe4ee45679f1a7d65e6f3956340d1"
+      },
+      {
+        "path": "utils/system.py",
+        "sha256": "d07891be127baf5ab24751ebf635963efcc78221deac527372bb5ec8308c769a"
+      },
+      {
+        "path": "utils/tensor_ops.py",
+        "sha256": "aaaaafdf10e825d872fb7c8c2ada5042cefbd87c247736c4ba1e53aa3fa8880e"
+      }
+    ],
+    "license_files": [
+      "licenses/Orthotrack/LICENSE"
+    ],
+    "upstream_url": "https://github.com/cvg/orthotrack"
+  },
+  "VGGT-SLAM": {
+    "commit": null,
+    "commit_status": "The available local snapshot has no Git metadata; no upstream commit is asserted.",
+    "source_layout": "External method checkout with local adaptations; overlays contain selected exact local native files.",
+    "files": [
+      {
+        "path": "main.py",
+        "sha256": "c8045efdeb57b09ce97b18c4a173a51a9b6e201ea131aaaa49b23ca1c5d4d62e"
+      },
+      {
+        "path": "vggt_slam/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "vggt_slam/cameras.py",
+        "sha256": "2b741a4f78c52b8b6e154c78b66d81f0a13a230b3ea9eba7f0faf0d6fd2d75c5"
+      },
+      {
+        "path": "vggt_slam/frame_overlap.py",
+        "sha256": "bbb78f549a34b58eaf27556e6dda703468cc0518de4b936f7f886882d151afb8"
+      },
+      {
+        "path": "vggt_slam/graph.py",
+        "sha256": "6779a61d059d178f1ea65929072819bd27aac99181c3b37e26a71b0600b12119"
+      },
+      {
+        "path": "vggt_slam/loop_closure.py",
+        "sha256": "9df75c36cd349ffe2199d5819f0fbb27acf6ae755b34a6e24ec174caca7af839"
+      },
+      {
+        "path": "vggt_slam/map.py",
+        "sha256": "bcf7ad404b155cdc28d010f7626635e41dd7ca77e617f5fbd344e981ce3b096e"
+      },
+      {
+        "path": "vggt_slam/metric_scale.py",
+        "sha256": "9105fdf85b007f80b4c9f12163414f558b98c3422ba9ffcc7bc6906a20a7a1f4"
+      },
+      {
+        "path": "vggt_slam/scale_solver.py",
+        "sha256": "cadb681d60dba2681315243e5f51c6d60abf23e56d8eb25750117d647e12f1ae"
+      },
+      {
+        "path": "vggt_slam/slam_utils.py",
+        "sha256": "ee3e1857ac4bff7d31052889c2c5de3b070d098e865444b5ef314d392db06368"
+      },
+      {
+        "path": "vggt_slam/solver.py",
+        "sha256": "92ff1009fcb110d81fe313ab5733c626fe864389502bb30464728ed8c0492687"
+      },
+      {
+        "path": "vggt_slam/submap.py",
+        "sha256": "77ac841575a75a0edf9867844e1e5576cae2f93b0aff5f30e8643818182ca6c5"
+      },
+      {
+        "path": "vggt_slam/viewer.py",
+        "sha256": "b89733e8cf872100c65422827923793bf6d5b702931f8e4c07bfa4ca0a80c13c"
+      }
+    ],
+    "license_files": [
+      "licenses/VGGT-SLAM/LICENSE"
+    ],
+    "upstream_url": "https://github.com/MIT-SPARK/VGGT-SLAM"
+  },
+  "SCC-Loc": {
+    "commit": null,
+    "commit_status": "The available local snapshot has no Git metadata; no upstream commit is asserted.",
+    "source_layout": "External method checkout with local adaptations; overlays contain selected exact local native files.",
+    "files": [
+      {
+        "path": "utils.py",
+        "sha256": "9401318fffc26f24b6ec872c0c988468daaafe5179752e60bfbc180b3e095111"
+      },
+      {
+        "path": "Retrieval_Models/DINOv2_Shared.py",
+        "sha256": "4b7c1703edbe94a80d580cad4c2edb46a91b9edaae9cce59744896518f42d786"
+      },
+      {
+        "path": "Retrieval_Models/feature_extract.py",
+        "sha256": "04ce3be0a1d8f0354903e71ef4a90c3ae97984f8dbd6879702fdf29178c853b5"
+      },
+      {
+        "path": "Retrieval_Models/multi_model_loader.py",
+        "sha256": "45c435669b38368ab8ecd04ab5f3f64616e2d5a0c7a9073713ebbb9bcd02bc28"
+      }
+    ],
+    "license_files": [],
+    "upstream_url": "https://github.com/FloralHercules/SCC-Loc"
+  },
+  "ORB_SLAM3": {
+    "commit": null,
+    "commit_status": "The available local snapshot has no Git metadata; no upstream commit is asserted.",
+    "source_layout": "External method checkout with local adaptations; overlays contain selected exact local native files.",
+    "files": [
+      {
+        "path": "Examples/Monocular/mono_euroc.cc",
+        "sha256": "f4f993c2597e0a60f69dc4e65b08d410ac11b0c60864640c2481a4c1804ae381"
+      },
+      {
+        "path": "src/System.cc",
+        "sha256": "faabee2bf5c29ed78ade2fca62fb5d32a544e13ca6f53f28788b17f3a3ebb09e"
+      },
+      {
+        "path": "include/System.h",
+        "sha256": "5bd32ec9b6fa6a77a4097014b6794b8a45f168551b6139943a21a909a118e20f"
+      },
+      {
+        "path": "CMakeLists.txt",
+        "sha256": "4ec721c72dc3304d8e0090202d7ccf0201ecd34630ffc8fe45b597d59c7e09e3"
+      }
+    ],
+    "license_files": [
+      "licenses/ORB_SLAM3/LICENSE"
+    ],
+    "upstream_url": "https://github.com/UZ-SLAMLab/ORB_SLAM3"
+  },
+  "DROID-SLAM": {
+    "commit": null,
+    "commit_status": "The available local snapshot has no Git metadata; no upstream commit is asserted.",
+    "source_layout": "External method checkout with local adaptations; overlays contain selected exact local native files.",
+    "files": [
+      {
+        "path": "droid_slam/align.py",
+        "sha256": "622e14cc26c89d072b7210b40e2fa1587ea0756787f3fdd116bbae3a9ece5c6a"
+      },
+      {
+        "path": "droid_slam/cuda_timer.py",
+        "sha256": "60158a1c4602269d1725ab995b15ffa337df8d5eff18770846ced0d56f30436f"
+      },
+      {
+        "path": "droid_slam/depth_video.py",
+        "sha256": "b8c2ee090b99061afd124e14e34b945c7ee44a1fdc30fb8341c7c7181a78ee77"
+      },
+      {
+        "path": "droid_slam/droid.py",
+        "sha256": "3c307145c978a9df9237baf8c8e6af124b92342ea1ae623be9cbc49f2c70f67f"
+      },
+      {
+        "path": "droid_slam/droid_async.py",
+        "sha256": "57735d44379722bf2ed4378ed0b6b589c67320ff1006e2ba32ad45f000a5f75a"
+      },
+      {
+        "path": "droid_slam/droid_backend.py",
+        "sha256": "73393ad228aea93528984539eb90cb8d78e256fb27e546228e2b0c021c09d470"
+      },
+      {
+        "path": "droid_slam/droid_frontend.py",
+        "sha256": "72d6396b67649c16b8eb6e5e5039bf58f916d60643fa4fa64dd316db2e20b8d1"
+      },
+      {
+        "path": "droid_slam/droid_net.py",
+        "sha256": "dc84eef8e62733afbb1742750b44bdc85ec80768f59b96a1ce9a1c0bf93dcc12"
+      },
+      {
+        "path": "droid_slam/factor_graph.py",
+        "sha256": "22403512df0b778b4265549919df9d4650dc5acf438754399a9dea2211952aba"
+      },
+      {
+        "path": "droid_slam/logger.py",
+        "sha256": "9c0e70d30152a313a773ae56f34688c60de85f9e67a1c7dd5cc25a679a8e5335"
+      },
+      {
+        "path": "droid_slam/motion_filter.py",
+        "sha256": "d2eba40eee6da187247dd1ec5b8609ae7bb75fc9a1fe0ed2e699f59f83d09b4b"
+      },
+      {
+        "path": "droid_slam/trajectory_filler.py",
+        "sha256": "b270f3d27a655edb81c4e60134e26a50d70a05a01e66792de7f39d169c2e5d5d"
+      },
+      {
+        "path": "droid_slam/visualization.py",
+        "sha256": "81f3732bd9ec287eb283da9cde9498f775ac852bfd21658362fe4425855e9838"
+      },
+      {
+        "path": "droid_slam/geom/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "droid_slam/geom/ba.py",
+        "sha256": "e07960356239758d4816be335dd98074816a76d9d5e81b9a9623e901e7dddd13"
+      },
+      {
+        "path": "droid_slam/geom/chol.py",
+        "sha256": "6f4f458843a0ff6dd5ff5f9eb8dc084f8dc25475667493043a2879d95843e061"
+      },
+      {
+        "path": "droid_slam/geom/graph_utils.py",
+        "sha256": "a1c79542aaa59d6fe799345807d4023002a5e0e10bf6750249c58f3f0d3a375d"
+      },
+      {
+        "path": "droid_slam/geom/losses.py",
+        "sha256": "071a413838090af3a862299bbecba4832d539c26b46381391bea96d7202f9a1e"
+      },
+      {
+        "path": "droid_slam/geom/projective_ops.py",
+        "sha256": "1fb5fe17787bd0f8421d9d35e8cd6643a7f69d28526db0dcc6948c576ce0e183"
+      }
+    ],
+    "license_files": [
+      "licenses/DROID-SLAM/LICENSE"
+    ],
+    "upstream_url": "https://github.com/princeton-vl/DROID-SLAM"
+  },
+  "MINIMA": {
+    "commit": null,
+    "commit_status": "Git metadata absent.",
+    "files": [
+      {
+        "path": "MINIMA_match1.py",
+        "sha256": "80fdf9aaf21f6b12c2d3ff05d8b7760e962ddb741ce1c2f8a38a2e4c53a1b4c6"
+      },
+      {
+        "path": "load_model.py",
+        "sha256": "8faa4b85f922128ac920eaff8f937ec69008be90c5d27257c3129da213128f48"
+      }
+    ],
+    "license_files": [
+      "licenses/MINIMA/LICENSE"
+    ],
+    "upstream_url": "https://github.com/LSXI7/MINIMA"
+  }
+}

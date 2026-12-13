@@ -1,0 +1,34 @@
+﻿panel,source_group,order,condition,condition_label,metric,value_m_raw,display_m_2dp,n_trajectories,n_frames,aggregation,source_json_pointer
+a,E4,0,R0,R0 (no bias),ME,24.32838460474169,24.33,12,1663,pooled original per-frame arrays,/published_groups/E4/0/ME
+a,E4,0,R0,R0 (no bias),MedE,18.983010015163885,18.98,12,1663,pooled original per-frame arrays,/published_groups/E4/0/MedE
+a,E4,0,R0,R0 (no bias),P95,70.41390088931253,70.41,12,1663,pooled original per-frame arrays,/published_groups/E4/0/P95
+a,E4,1,E4_pitch_minus5deg,Pitch −5°,ME,30.290467089984674,30.29,12,1663,pooled original per-frame arrays,/published_groups/E4/1/ME
+a,E4,1,E4_pitch_minus5deg,Pitch −5°,MedE,21.624893797790282,21.62,12,1663,pooled original per-frame arrays,/published_groups/E4/1/MedE
+a,E4,1,E4_pitch_minus5deg,Pitch −5°,P95,87.64053539719784,87.64,12,1663,pooled original per-frame arrays,/published_groups/E4/1/P95
+a,E4,2,E4_pitch_plus5deg,Pitch +5°,ME,27.654565039945783,27.65,12,1663,pooled original per-frame arrays,/published_groups/E4/2/ME
+a,E4,2,E4_pitch_plus5deg,Pitch +5°,MedE,22.323389518348478,22.32,12,1663,pooled original per-frame arrays,/published_groups/E4/2/MedE
+a,E4,2,E4_pitch_plus5deg,Pitch +5°,P95,73.11415307762307,73.11,12,1663,pooled original per-frame arrays,/published_groups/E4/2/P95
+a,E4,3,E4_height_minus10pct,Height −10%,ME,22.133606818942386,22.13,12,1663,pooled original per-frame arrays,/published_groups/E4/3/ME
+a,E4,3,E4_height_minus10pct,Height −10%,MedE,17.9708164745008,17.97,12,1663,pooled original per-frame arrays,/published_groups/E4/3/MedE
+a,E4,3,E4_height_minus10pct,Height −10%,P95,58.1051266889494,58.11,12,1663,pooled original per-frame arrays,/published_groups/E4/3/P95
+a,E4,4,E4_height_plus10pct,Height +10%,ME,28.18951984702819,28.19,12,1663,pooled original per-frame arrays,/published_groups/E4/4/ME
+a,E4,4,E4_height_plus10pct,Height +10%,MedE,20.181302291094816,20.18,12,1663,pooled original per-frame arrays,/published_groups/E4/4/MedE
+a,E4,4,E4_height_plus10pct,Height +10%,P95,94.0836463013739,94.08,12,1663,pooled original per-frame arrays,/published_groups/E4/4/P95
+a,E4,5,E4_joint_minus,Joint −5° / −10%,ME,26.1404145896513,26.14,12,1663,pooled original per-frame arrays,/published_groups/E4/5/ME
+a,E4,5,E4_joint_minus,Joint −5° / −10%,MedE,21.755494528177092,21.76,12,1663,pooled original per-frame arrays,/published_groups/E4/5/MedE
+a,E4,5,E4_joint_minus,Joint −5° / −10%,P95,64.14981032625595,64.15,12,1663,pooled original per-frame arrays,/published_groups/E4/5/P95
+a,E4,6,E4_joint_plus,Joint +5° / +10%,ME,33.647008943106,33.65,12,1663,pooled original per-frame arrays,/published_groups/E4/6/ME
+a,E4,6,E4_joint_plus,Joint +5° / +10%,MedE,26.181174813813513,26.18,12,1663,pooled original per-frame arrays,/published_groups/E4/6/MedE
+a,E4,6,E4_joint_plus,Joint +5° / +10%,P95,103.63067170825866,103.63,12,1663,pooled original per-frame arrays,/published_groups/E4/6/P95
+b,E5,0,R0,0 windows (R0),ME,24.32838460474169,24.33,12,1663,pooled original per-frame arrays,/published_groups/E5/0/ME
+b,E5,0,R0,0 windows (R0),MedE,18.983010015163885,18.98,12,1663,pooled original per-frame arrays,/published_groups/E5/0/MedE
+b,E5,0,R0,0 windows (R0),P95,70.41390088931253,70.41,12,1663,pooled original per-frame arrays,/published_groups/E5/0/P95
+b,E5,1,E5_outage_1windows,1 window,ME,25.204093102320865,25.20,12,1663,pooled original per-frame arrays,/published_groups/E5/1/ME
+b,E5,1,E5_outage_1windows,1 window,MedE,19.441842513257694,19.44,12,1663,pooled original per-frame arrays,/published_groups/E5/1/MedE
+b,E5,1,E5_outage_1windows,1 window,P95,68.93713865879464,68.94,12,1663,pooled original per-frame arrays,/published_groups/E5/1/P95
+b,E5,2,E5_outage_2windows,2 windows,ME,27.986986600091953,27.99,12,1663,pooled original per-frame arrays,/published_groups/E5/2/ME
+b,E5,2,E5_outage_2windows,2 windows,MedE,21.766353255447278,21.77,12,1663,pooled original per-frame arrays,/published_groups/E5/2/MedE
+b,E5,2,E5_outage_2windows,2 windows,P95,87.66197784550826,87.66,12,1663,pooled original per-frame arrays,/published_groups/E5/2/P95
+b,E5,3,E5_outage_4windows,4 windows,ME,41.64877537322823,41.65,12,1663,pooled original per-frame arrays,/published_groups/E5/3/ME
+b,E5,3,E5_outage_4windows,4 windows,MedE,29.61835639040703,29.62,12,1663,pooled original per-frame arrays,/published_groups/E5/3/MedE
+b,E5,3,E5_outage_4windows,4 windows,P95,122.74523876552934,122.75,12,1663,pooled original per-frame arrays,/published_groups/E5/3/P95

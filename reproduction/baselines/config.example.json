@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "SCC-Loc": "../../external/SCC-Loc",
+    "OrthoLoC": "../../external/OrthoLoC",
+    "Orthotrack": "../../external/Orthotrack",
+    "DROID-SLAM": "../../external/DROID-SLAM",
+    "ORB_SLAM3": "../../external/ORB_SLAM3",
+    "VGGT-SLAM": "../../external/VGGT-SLAM",
+    "VGGT": "../../external/VGGT",
+    "MINIMA": "../../external/MINIMA",
+    "AnyVisLoc": "../../external/AnyVisLoc",
+    "RoMaV2": "../../external/RoMaV2"
+  },
+  "resources": {
+    "dataset_root": "../../data/Thermal-Oblique/test/changsha",
+    "reference_map": "../../data/maps/changsha/ref.tif",
+    "dsm_map": "../../data/maps/changsha/dsm.tif",
+    "minima_weights": "../../weights/minima/minima_roma.pth",
+    "dinov2_weights": "../../weights/dinov2/dinov2_vitl14_pretrain.pth",
+    "vggt_weights": "../../weights/vggt/model.safetensors",
+    "droid_weights": "../../weights/droid/droid.pth",
+    "roma_weights": "../../weights/roma/roma_outdoor.pth",
+    "orb_binary": "../../external/ORB_SLAM3/Examples/Monocular/mono_euroc",
+    "orb_vocabulary": "../../external/ORB_SLAM3/Vocabulary/ORBvoc.txt",
+    "native_cache": "../../outputs/native_cache"
+  },
+  "output_root": "../../outputs/baselines"
+}

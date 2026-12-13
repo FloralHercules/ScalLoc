@@ -1,0 +1,9 @@
+branch,category,label,decision,count,branch_denominator,decision_denominator,pct_of_branch,pct_of_decision,threshold_m,comparison
+Direct,accepted_good,接受且位置达标,accepted,1295,1673,1630,77.40585774058577,79.4478527607362,20,error < threshold
+Direct,accepted_bad,接受且位置未达标,accepted,335,1673,1630,20.02390914524806,20.552147239263803,20,error < threshold
+Direct,rejected_good,拒绝但位置达标,rejected,17,1673,43,1.0161386730424387,39.53488372093023,20,error < threshold
+Direct,rejected_bad,拒绝且位置未达标,rejected,26,1673,43,1.5540944411237299,60.46511627906977,20,error < threshold
+BEV,accepted_good,接受且位置达标,accepted,460,1009,754,45.58969276511397,61.0079575596817,20,error < threshold
+BEV,accepted_bad,接受且位置未达标,accepted,294,1009,754,29.137760158572846,38.9920424403183,20,error < threshold
+BEV,rejected_good,拒绝但位置达标,rejected,18,1009,255,1.7839444995044598,7.0588235294117645,20,error < threshold
+BEV,rejected_bad,拒绝且位置未达标,rejected,237,1009,255,23.48860257680872,92.94117647058823,20,error < threshold

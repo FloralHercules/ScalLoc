@@ -1,0 +1,26 @@
+{
+  "python": "3.12.9",
+  "platform": "win32",
+  "packages": {
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "opencv-python": "4.13.0.90",
+    "rasterio": "1.5.0",
+    "pyproj": "3.7.2",
+    "torch": "2.6.0+cu126",
+    "torchvision": "0.21.0+cu126",
+    "Pillow": "11.3.0",
+    "matplotlib": "3.10.8",
+    "scikit-image": "0.26.0",
+    "tqdm": "4.67.1",
+    "kornia": "0.8.2",
+    "einops": "0.8.2",
+    "yacs": "0.1.8",
+    "loguru": "0.7.3",
+    "safetensors": "0.7.0",
+    "huggingface-hub": "1.14.0"
+  },
+  "scope": "Observed existing environment for CPU help and adapter checks; not a resolved cross-platform lockfile or a claim of new GPU reproduction.",
+  "observed_date": "2026-12-13"
+}

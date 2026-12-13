@@ -1,0 +1,60 @@
+"""
+实验B：BEV-only 配置
+强制所有轨迹都用 BEV 锚定，完全禁用 LY direct pipeline
+"""
+
+# ============================================================================
+# 核心开关：强制 BEV-only
+# ============================================================================
+ENABLE_LY_DIRECT_ANCHOR_PIPELINE = False      # ❌ 禁用 LY direct pipeline
+ENABLE_MULTIFRAME_3D_UTM_ANCHOR = False       # ❌ 禁用 LY 的 multiframe anchor
+
+ENABLE_BEV_ANCHOR = True                      # ✅ 启用 BEV anchor（主力）
+ENABLE_DUAL_ANCHOR_FUSION = False             # ❌ 禁用融合（单一 BEV）
+ENABLE_BEV_RESCUE_MODE = False                # ❌ 不需要 rescue（BEV 本身就是主力）
+ENABLE_BEV_GUIDED_LY_RETRY = False            # ❌ 无 LY 可重试
+ENABLE_ORBIT_LEGACY_BEV_PIPELINE = False      # ❌ 不用 legacy（用统一 BEV）
+
+# ============================================================================
+# BEV 相关参数
+# ============================================================================
+BEV_USE_FULL_POINT_CLOUD = True
+BEV_MAX_RADIUS_M = 360.0
+BEV_MAX_SIDE_PX = 1800
+SATELLITE_FOOTPRINT_EXPAND_M = 20
+SATELLITE_MAX_PITCH_GROUND_RANGE_M = 1200.0
+
+ANCHOR_MATCH_METHOD = "minima"  # BEV 也用 MINIMA matcher
+
+# ============================================================================
+# VGGT 参数（非 LY pipeline 的传统值）
+# ============================================================================
+VGGT_WINDOW_SIZE = 15
+VGGT_WINDOW_OVERLAP = 1  # 或者用 5 如果要测试 dense overlap
+VGGT_WINDOW_STITCH_MODE = 1
+VGGT_CONF_PERCENTILE = 25.0
+VGGT_USE_DEPTH_UNPROJECT = False
+VGGT_FIXED_K_TRACK_BA_ENABLED = True  # 保留 BA 优化
+
+# Multiframe 参数（传统值，虽然不走 multiframe anchor）
+MULTIFRAME_GRID_SIZE = 6
+MULTIFRAME_MAX_MATCHES_PER_GRID_PAIR = 4
+MULTIFRAME_MAX_CORRESPONDENCES_PER_FRAME = 450
+MULTIFRAME_MIN_CORRESPONDENCES = 36
+MULTIFRAME_MIN_INLIERS = 24
+MULTIFRAME_MIN_INLIER_RATIO = 0.08
+MULTIFRAME_RANSAC_THRESHOLD_M = 10.0
+MULTIFRAME_MAX_RMSE_M = 8.0
+
+# 尺度处理
+ANCHOR_APPLY_SATELLITE_SCALE = False
+SEQUENTIAL_ANCHOR_SCALE_FILTER_ENABLED = True
+
+# ============================================================================
+# 说明
+# ============================================================================
+# 此配置确保：
+# 1. 所有窗口都通过 BEV 从俯视图点云匹配卫星图获得锚点
+# 2. 不使用 LY 的倾斜图像直接匹配
+# 3. 测试传统 BEV 方法在当前数据集上的性能
+# 4. 可作为 baseline 对比 LY pipeline 的增益

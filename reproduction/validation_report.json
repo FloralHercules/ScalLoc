@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-13",
+  "timezone": "Asia/Shanghai",
+  "base_public_commit": "3a1fc398055f789d689136b822aff8e6fe4cbb84",
+  "python": "3.12.9",
+  "scope": "CPU numerical validation, data-dependent plotting, source and dependency checks; no new GPU inference",
+  "checks": {
+    "original_public_tests": {
+      "passed": 49
+    },
+    "integrated_compact_workflow": {
+      "passed": true,
+      "commands": 6,
+      "tables_including_CI": 14,
+      "figures_without_external_map": 6
+    },
+    "figures": {
+      "passed": true,
+      "current_entries": 6,
+      "layouts_including_external_map": 7,
+      "evidence": "figures/verification.json"
+    },
+    "raw_statistics": {
+      "passed": true,
+      "tasks": 10,
+      "evidence": "statistics/verification.json"
+    },
+    "runtime": {
+      "passed": true,
+      "unchanged_patched_function_and_class_ASTs": 104,
+      "evidence": "runtime/verification.json"
+    },
+    "baseline_cpu": {
+      "passed": true,
+      "unit_tests": 7,
+      "evidence": "baselines/validation.json"
+    },
+    "compact_integrity_negative_tests": {
+      "passed": true,
+      "cases": 2
+    },
+    "repository_cpu_tests": {
+      "passed": 51,
+      "command": "python -m pytest tests -q"
+    },
+    "release_policy": {
+      "passed": true,
+      "errors": 0,
+      "command": "python tools/check_release.py"
+    }
+  },
+  "not_claimed": [
+    "new GPU inference or all-method end-to-end reruns",
+    "exactly reproducible upstream git commits where metadata was not retained",
+    "byte-identical manual manuscript artwork",
+    "completed 216-sequence no-relief E2 experiment",
+    "measured onboard online latency"
+  ]
+}

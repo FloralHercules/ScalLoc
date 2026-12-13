@@ -1,0 +1,110 @@
+#!/bin/bash
+# 鲁棒性实验批量运行脚本
+# 10组实验：pitch (0°/5°/10°) × height (0%/10%/20%) + VGGT预测
+
+set -e
+
+BASE_DIR="/root/autodl-tmp/ScalLoc-v1_end"
+cd "$BASE_DIR"
+
+RUN_TIMESTAMP="${ROBUSTNESS_RUN_TIMESTAMP:-$(date '+%Y%m%d_%H%M%S')}"
+LOG_DIR="${ROBUSTNESS_LOG_DIR:-$BASE_DIR/logs/robustness_uniform_${RUN_TIMESTAMP}}"
+mkdir -p "$LOG_DIR"
+
+# 实验配置数组。Group1 必须单独运行：普通 baseline 不启用 GT pitch/height
+# 反投影，因此不能替代零噪声的 robustness 条件。
+# 格式: "组号|描述|PITCH_MAX_ABS|HEIGHT_MAX_ABS|USE_VGGT"
+EXPERIMENTS=(
+    "1|pitch0_height0|0|0|0"
+    "2|pitch0_height10pct|0|0.1|0"
+    "3|pitch0_height20pct|0|0.2|0"
+    "4|pitch5_height0|5|0|0"
+    "5|pitch5_height10pct|5|0.1|0"
+    "6|pitch5_height20pct|5|0.2|0"
+    "7|pitch10_height0|10|0|0"
+    "8|pitch10_height10pct|10|0.1|0"
+    "9|pitch10_height20pct|10|0.2|0"
+    "10|VGGT_predictions|0|0|1"
+)
+
+echo "=== 鲁棒性实验批量启动 ==="
+echo "共 ${#EXPERIMENTS[@]} 组实验"
+echo "开始时间: $(date '+%Y-%m-%d %H:%M:%S')"
+echo "噪声分布: uniform"
+echo "日志目录: $LOG_DIR"
+echo ""
+
+for exp in "${EXPERIMENTS[@]}"; do
+    IFS='|' read -r group_id desc pitch_max_abs height_max_abs use_vggt <<< "$exp"
+    if [ -n "${ROBUSTNESS_GROUPS:-}" ]; then
+        case ",${ROBUSTNESS_GROUPS}," in
+            *,"$group_id,"*) ;;
+            *) continue ;;
+        esac
+    fi
+
+    echo "----------------------------------------"
+    echo "启动实验组 $group_id: $desc"
+    echo "  Pitch均匀噪声范围: [-${pitch_max_abs}°, +${pitch_max_abs}°]"
+    echo "  Height均匀噪声比例范围: [-${height_max_abs}, +${height_max_abs}]（相对GT高度）"
+    echo "  使用VGGT: $use_vggt"
+
+    NEW_NAME="Result/${ROBUSTNESS_OUTPUT_PREFIX:-Robustness_FrameNoise_Group}${group_id}_${desc}"
+    if [ -e "$NEW_NAME" ]; then
+        echo "错误: 目标目录已存在，拒绝把新结果嵌套进旧结果: $NEW_NAME" >&2
+        echo "请先人工重命名或归档旧目录，再重新运行。" >&2
+        exit 1
+    fi
+
+    # 设置环境变量
+    # Keep the original anchor/reprojection path unchanged.  Perturbations
+    # are injected per-frame through frame_metadata in ScalLoc1.py.
+    export USE_GT_PITCH_FOR_ANCHOR_BACKPROJECTION=0
+    export USE_GT_HEIGHT_FOR_ANCHOR_BACKPROJECTION=0
+    export PITCH_NOISE_MAX_ABS_DEG="$pitch_max_abs"
+    export HEIGHT_NOISE_MAX_ABS_FRACTION="$height_max_abs"
+    unset PITCH_NOISE_STD_DEG HEIGHT_NOISE_STD_FRACTION
+    export USE_VGGT_PITCH_HEIGHT="$use_vggt"
+    export MINIMAL_METRICS_ONLY=1
+    export BATCH_DATASET_NAMES="${ROBUSTNESS_DATASETS:-}"  # 空=跑全量
+
+    # 启动实验
+    LOG_FILE="$LOG_DIR/group${group_id}_${desc}.log"
+    echo "  日志: $LOG_FILE"
+    echo "  启动时间: $(date '+%H:%M:%S')"
+
+    PREVIOUS_LATEST=$(ls -dt Result/VGGT_Window_MINIMA_BATCH_* 2>/dev/null | head -1 || true)
+    python ScalLoc1.py > "$LOG_FILE" 2>&1
+
+    # 实验完成后重命名输出目录
+    LATEST_DIR=$(ls -dt Result/VGGT_Window_MINIMA_BATCH_* 2>/dev/null | head -1)
+    if [ -z "$LATEST_DIR" ] || [ "$LATEST_DIR" = "$PREVIOUS_LATEST" ]; then
+        echo "错误: ScalLoc1.py 未生成新的批处理结果目录；详见 $LOG_FILE" >&2
+        exit 1
+    fi
+    if [ -n "$LATEST_DIR" ]; then
+        mv "$LATEST_DIR" "$NEW_NAME"
+        echo "  输出目录: $NEW_NAME"
+
+        # 统计完成序列数
+        completed=$(find "$NEW_NAME" -name "trajectory_metrics_summary.csv" 2>/dev/null | wc -l)
+        failed=$(tail -n +2 "$NEW_NAME/batch_failures.csv" 2>/dev/null | wc -l)
+        expected=$(printf '%s' "${ROBUSTNESS_DATASETS:-}" | awk -F',' '{if (NF==1 && $1=="") print 216; else print NF}')
+        echo "  完成序列: $completed / $expected"
+        echo "  失败序列: $failed"
+        if [ "$completed" -ne "$expected" ] || [ "$failed" -ne 0 ]; then
+            echo "错误: 组 $group_id 未完整成功，停止后续实验；详见 $LOG_FILE" >&2
+            exit 1
+        fi
+    fi
+
+    echo "  完成时间: $(date '+%H:%M:%S')"
+    echo ""
+done
+
+echo "========================================="
+echo "全部实验完成！"
+echo "结束时间: $(date '+%Y-%m-%d %H:%M:%S')"
+echo ""
+echo "结果目录列表:"
+ls -d Result/Robustness_Group* 2>/dev/null

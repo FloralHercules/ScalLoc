@@ -6,6 +6,12 @@
 
 ![ScalLoc 方法框架](../assets/ScalLoc.png)
 
+## 论文复现
+
+绘图、数据统计、对比方法及返修鲁棒性脚本已整理到 [reproduction/](../reproduction/README.md)。
+按[中文复现说明](REPRODUCIBILITY_zh.md)可先在 CPU 上验证数值、重新生成表格与图，
+再按明确的数据、权重和环境依赖运行模型实验。固定版本标签为 `paper-repro-20261213`。
+
 ## Thermal-Oblique 数据集
 
 数据集包含 **216 条轨迹、28,112 帧热成像图像**及逐帧标注，覆盖城市与乡村、昼间与夜间，以及直线、曲线和环绕三种运动类型。

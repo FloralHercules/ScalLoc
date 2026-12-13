@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""
+消融实验启动脚本：对比 LY-only vs BEV-only
+自动修改 ScalLoc1.py 的配置参数并运行
+"""
+
+import os
+import sys
+import subprocess
+import shutil
+from pathlib import Path
+from datetime import datetime
+
+ROOT = Path(__file__).resolve().parent
+
+# 两组实验的配置
+EXPERIMENTS = {
+    "ly_only": {
+        "name": "LY-only (纯LY直接锚定)",
+        "config_file": ROOT / "config_ly_only.py",
+        "params": {
+            "ENABLE_LY_DIRECT_ANCHOR_PIPELINE": True,
+            "ENABLE_MULTIFRAME_3D_UTM_ANCHOR": True,
+            "ENABLE_BEV_ANCHOR": False,
+            "ENABLE_DUAL_ANCHOR_FUSION": False,
+            "ENABLE_BEV_RESCUE_MODE": False,
+            "ENABLE_BEV_GUIDED_LY_RETRY": False,
+            "ENABLE_ORBIT_LEGACY_BEV_PIPELINE": False,
+        }
+    },
+    "bev_only": {
+        "name": "BEV-only (纯BEV俯视锚定)",
+        "config_file": ROOT / "config_bev_only.py",
+        "params": {
+            "ENABLE_LY_DIRECT_ANCHOR_PIPELINE": False,
+            "ENABLE_MULTIFRAME_3D_UTM_ANCHOR": False,
+            "ENABLE_BEV_ANCHOR": True,
+            "ENABLE_DUAL_ANCHOR_FUSION": False,
+            "ENABLE_BEV_RESCUE_MODE": False,
+            "ENABLE_BEV_GUIDED_LY_RETRY": False,
+            "ENABLE_ORBIT_LEGACY_BEV_PIPELINE": False,
+        }
+    }
+}
+
+
+def backup_original():
+    """备份原始配置"""
+    backup_path = ROOT / "ScalLoc1.py.backup"
+    if not backup_path.exists():
+        shutil.copy2(ROOT / "ScalLoc1.py", backup_path)
+        print(f"✅ 已备份原始配置到: {backup_path}")
+    else:
+        print(f"ℹ️  备份已存在: {backup_path}")
+
+
+def modify_config(params):
+    """修改 ScalLoc1.py 中的参数"""
+    scalloc_file = ROOT / "ScalLoc1.py"
+    with open(scalloc_file, 'r', encoding='utf-8') as f:
+        lines = f.readlines()
+
+    modified_lines = []
+    for line in lines:
+        modified = False
+        for param_name, param_value in params.items():
+            if line.strip().startswith(f"{param_name} ="):
+                # 保留缩进和注释
+                indent = len(line) - len(line.lstrip())
+                comment_idx = line.find('#', line.find('='))
+                comment = line[comment_idx:] if comment_idx != -1 else "\n"
+
+                new_line = f"{' ' * indent}{param_name} = {param_value}  {comment}"
+                modified_lines.append(new_line)
+                print(f"  修改: {param_name} = {param_value}")
+                modified = True
+                break
+
+        if not modified:
+            modified_lines.append(line)
+
+    with open(scalloc_file, 'w', encoding='utf-8') as f:
+        f.writelines(modified_lines)
+
+
+def run_experiment(exp_key, exp_config, dataset_name=None):
+    """运行单个实验"""
+    print("\n" + "="*80)
+    print(f"🚀 开始实验: {exp_config['name']}")
+    print("="*80)
+
+    # 修改配置
+    print("\n📝 修改配置参数...")
+    modify_config(exp_config['params'])
+
+    # 可选：修改数据集名称
+    if dataset_name:
+        modify_config({"DATASET_NAME": f'"{dataset_name}"'})
+        print(f"  数据集: {dataset_name}")
+
+    # 运行
+    print("\n▶️  运行 ScalLoc...")
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    log_file = ROOT / "logs" / f"{exp_key}_{timestamp}.log"
+    log_file.parent.mkdir(exist_ok=True)
+
+    try:
+        result = subprocess.run(
+            [sys.executable, "run.py"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=3600  # 1小时超时
+        )
+
+        # 保存日志
+        with open(log_file, 'w', encoding='utf-8') as f:
+            f.write(f"实验: {exp_config['name']}\n")
+            f.write(f"时间: {timestamp}\n")
+            f.write(f"参数: {exp_config['params']}\n")
+            f.write("\n" + "="*80 + "\n")
+            f.write("STDOUT:\n")
+            f.write(result.stdout)
+            f.write("\n" + "="*80 + "\n")
+            f.write("STDERR:\n")
+            f.write(result.stderr)
+
+        if result.returncode == 0:
+            print(f"✅ 实验完成！日志: {log_file}")
+        else:
+            print(f"❌ 实验失败 (返回码 {result.returncode})！日志: {log_file}")
+            print(f"错误信息: {result.stderr[:500]}")
+
+        return result.returncode == 0
+
+    except subprocess.TimeoutExpired:
+        print(f"⏱️  实验超时！日志: {log_file}")
+        return False
+    except Exception as e:
+        print(f"💥 实验崩溃: {e}")
+        return False
+
+
+def restore_backup():
+    """恢复原始配置"""
+    backup_path = ROOT / "ScalLoc1.py.backup"
+    if backup_path.exists():
+        shutil.copy2(backup_path, ROOT / "ScalLoc1.py")
+        print(f"✅ 已恢复原始配置")
+
+
+def main():
+    print("🔬 ScalLoc-v1_end 消融实验：LY-only vs BEV-only")
+    print(f"工作目录: {ROOT}\n")
+
+    # 备份原始配置
+    backup_original()
+
+    # 可以指定数据集列表，或使用默认
+    datasets = [
+        "草地-直线-长",
+        # "城市-曲线-长",
+        # "草地-曲线-长",
+        # 添加更多数据集...
+    ]
+
+    results = {}
+
+    try:
+        # 运行两组实验
+        for exp_key in ["ly_only", "bev_only"]:
+            exp_config = EXPERIMENTS[exp_key]
+
+            for dataset in datasets:
+                success = run_experiment(exp_key, exp_config, dataset)
+                results[f"{exp_key}_{dataset}"] = success
+
+        # 总结
+        print("\n" + "="*80)
+        print("📊 实验总结")
+        print("="*80)
+        for key, success in results.items():
+            status = "✅ 成功" if success else "❌ 失败"
+            print(f"{key}: {status}")
+
+    finally:
+        # 恢复原始配置
+        print("\n🔄 恢复原始配置...")
+        restore_backup()
+
+    print("\n✨ 所有实验完成！")
+    print(f"结果目录: {ROOT / 'Result'}")
+    print(f"日志目录: {ROOT / 'logs'}")
+
+
+if __name__ == "__main__":
+    main()

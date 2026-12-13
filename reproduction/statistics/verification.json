@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "date_local": "2026-12-13",
+  "timezone": "Asia/Shanghai",
+  "environment": {
+    "python": "3.12.9",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "pyproj": "3.7.2",
+    "platform": "Windows x64"
+  },
+  "inference_run": false,
+  "raw_analysis_tasks": [
+    {
+      "task": "recompute_statistics",
+      "status": "passed",
+      "script_sha256": "ef1a4cb6c82a0f007c32384bbea38b4958b528445735bfb4b6155cd625215d68",
+      "input_level": "external original predictions and diagnostics",
+      "command": "python reproduction/statistics/run_raw.py recompute_statistics --config local-statistics.json --output outputs/recompute_statistics"
+    },
+    {
+      "task": "verify_five_methods",
+      "status": "passed",
+      "script_sha256": "a190b7802e2861839a781ba2e0adae9091fe73967f6cad28015a16ac860d07c8",
+      "input_level": "external original predictions and diagnostics",
+      "command": "python reproduction/statistics/run_raw.py verify_five_methods --config local-statistics.json --output outputs/verify_five_methods"
+    },
+    {
+      "task": "export_trajectory_metrics",
+      "status": "passed",
+      "script_sha256": "57d180663898f217d21cb379b0e21532d004a5468f12cc3d4e7baa3fef646d0e",
+      "input_level": "external original predictions and diagnostics",
+      "command": "python reproduction/statistics/run_raw.py export_trajectory_metrics --config local-statistics.json --output outputs/export_trajectory_metrics"
+    },
+    {
+      "task": "vggt_table2",
+      "status": "passed",
+      "script_sha256": "d1c0ce571ef02ff5820ab390690ff7efeac37298da700ea760fdba8d0b54d9f3",
+      "input_level": "external original predictions and diagnostics",
+      "command": "python reproduction/statistics/run_raw.py vggt_table2 --config local-statistics.json --output outputs/vggt_table2"
+    },
+    {
+      "task": "vggt_table3",
+      "status": "passed",
+      "script_sha256": "62cd6e0d05d58fe73bac78a06381b9a9c4b07ee02cd5a85cfe398d1111f72978",
+      "input_level": "external original predictions and diagnostics",
+      "command": "python reproduction/statistics/run_raw.py vggt_table3 --config local-statistics.json --output outputs/vggt_table3"
+    },
+    {
+      "task": "failure_rescue",
+      "status": "passed",
+      "script_sha256": "8ebbe83f02df812315dfca08f3de8d5e8987f00303f5d90cbfc17eefa551a4ec",
+      "input_level": "external original predictions and diagnostics",
+      "command": "python reproduction/statistics/run_raw.py failure_rescue --config local-statistics.json --output outputs/failure_rescue"
+    },
+    {
+      "task": "branch_diagnostics",
+      "status": "passed",
+      "script_sha256": "290c5af325be0a1706cabb473724cf4a577370b896e2b9413e5c4901c55e05cc",
+      "input_level": "external original predictions and diagnostics",
+      "command": "python reproduction/statistics/run_raw.py branch_diagnostics --config local-statistics.json --output outputs/branch_diagnostics"
+    },
+    {
+      "task": "yaw_stability",
+      "status": "passed",
+      "script_sha256": "2cdec2fef2a903dfc98c928eec2d9ccc3142a4d47f68fa9a20a2c875dbdd9c58",
+      "input_level": "external original predictions and diagnostics",
+      "command": "python reproduction/statistics/run_raw.py yaw_stability --config local-statistics.json --output outputs/yaw_stability"
+    },
+    {
+      "task": "orbit_diagnostics",
+      "status": "passed",
+      "script_sha256": "52c5e07ae9ccf806a4bb8fdfd140a3585108f43c27e5067945d1bbafea819ec8",
+      "input_level": "compact records",
+      "command": "python reproduction/statistics/run_raw.py orbit_diagnostics --config local-statistics.json --output outputs/orbit_diagnostics"
+    },
+    {
+      "task": "window_parameters",
+      "status": "passed",
+      "script_sha256": "9f6c7020adbda8bcb1d9daeac33f041ebf4ef711ab38791949101ca98a7972b5",
+      "input_level": "external original predictions and diagnostics",
+      "command": "python reproduction/statistics/run_raw.py window_parameters --config local-statistics.json --output outputs/window_parameters"
+    }
+  ],
+  "compact_tables": 14,
+  "packaged_inputs_sha256_verified": 49,
+  "compact_scope": "compact archived numerical records, not raw per-frame predictions",
+  "snapshot_only": [
+    "frame medians and frame P90/P95",
+    "yaw stability snapshot",
+    "raw coordinate-reference agreement; use run_raw.py"
+  ],
+  "negative_tests": [
+    {
+      "case": "changed_bytes",
+      "result": "rejected"
+    },
+    {
+      "case": "duplicate_sequence_with_updated_hash",
+      "result": "rejected"
+    }
+  ],
+  "paths_parameterized": true,
+  "raw_outputs_packaged": false,
+  "script_hashes": {
+    "portable.py": "6eff9d37fe65a17cdcafcee0f8b21836befe8391729355a81d07e75e3bf76815",
+    "reproduce_tables.py": "994f054a4257e7d008630c948bebde2d82151ca5615a845d92e57a33f1a9aa06",
+    "run_raw.py": "aac80db7cbd4f04e1a01356ac344fea855aaddd3e700a3647b943c268fa78744",
+    "test_compact_integrity.py": "82020b4977f50f3a2a2f1c1592ebd8d2314f9ea419726d486990cd25d5c0efeb"
+  },
+  "limitations": [
+    "Original large prediction archives are external inputs, not included in the thermal dataset ZIP.",
+    "Timing is offline serial replay, not measured onboard latency.",
+    "The flat-anchor 38/216 experiment remains incomplete.",
+    "Geographic holdout and site-level confidence intervals are not established."
+  ]
+}

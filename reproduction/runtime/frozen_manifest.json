@@ -1,0 +1,71 @@
+{
+  "files": [
+    {
+      "file": "ScalLoc1.py",
+      "source": "remote_archive/remote/native/ScalLoc1.py",
+      "sha256": "480bb93acbd133c65a55a216ee3ace0d48ead1f162a3c2003fb9744147990ec9",
+      "bytes": 342101
+    },
+    {
+      "file": "utils.py",
+      "source": "remote_archive/remote/native/utils.py",
+      "sha256": "93a2c8d4df7a0ed38b6ba5e68d399503fe6e4a62d3552dfd9742f82198a10f9a",
+      "bytes": 26053
+    },
+    {
+      "file": "legacy_minima_se2.py",
+      "source": "remote_archive/remote/native/绝了卧槽_MINIMA_SE2.py",
+      "sha256": "636a87f172c660d828e1c99119a3e03d02da33289e84bb69f1d94369df72046e",
+      "bytes": 257523
+    },
+    {
+      "file": "vggt_reconstructor.py",
+      "source": "remote_archive/extra/runtime/vggt_reconstructor.py",
+      "sha256": "296aec1f6822df91e61a79472c3450de1bca5e54c1e5e1f4831cb6415e6fca56",
+      "bytes": 35990
+    },
+    {
+      "file": "original_minima_matcher.py",
+      "source": "remote_archive/extra/runtime/MINIMA_match1.py",
+      "sha256": "80fdf9aaf21f6b12c2d3ff05d8b7760e962ddb741ce1c2f8a38a2e4c53a1b4c6",
+      "bytes": 4787
+    },
+    {
+      "file": "changsha.yaml",
+      "source": "remote_archive/extra/runtime/changsha.yaml",
+      "sha256": "fed807bcbe0f2d8b23b62adfaf99a788691ce7f3ec53d83202d5acf9cebed7a5",
+      "bytes": 419
+    },
+    {
+      "file": "local_image_io.py",
+      "source": "local_runtime/ScalLoc/local_image_io.py",
+      "sha256": "bf37631a64a034381b34253ead868ac22843bb8f8ad7fcea48bc8d795d0088a9",
+      "bytes": 996
+    },
+    {
+      "file": "robustness_build.py",
+      "source": "remote_archive/remote/robust12/code_v1/build.py",
+      "sha256": "4f608636699e3cb57f5e43463f1e2ea5fb9d06f40553382f98d58e55253d1d84",
+      "bytes": 7136
+    },
+    {
+      "file": "robustness_run.py",
+      "source": "remote_archive/remote/robust12/code_v1/run.py",
+      "sha256": "a06a0279112d73c83f813619b03f6fb01b7e0063ced0ddfd000aec6c14c38fe6",
+      "bytes": 20083
+    },
+    {
+      "file": "revision_hooks.py",
+      "source": "remote_archive/remote/robust12/code_v1/revision_hooks.py",
+      "sha256": "aa131c10fb28d26f5b283983b7005df261a4e2b29965e62233d6ae369476d22a",
+      "bytes": 7605
+    },
+    {
+      "file": "ScalLoc_revision_original.py",
+      "source": "remote_archive/remote/robust12/code_v1/ScalLoc_revision.py",
+      "sha256": "5f9b5221fb0a9a8a5a3e9e527d2df59dc6249f9034a1ae4fea9b4a353dc46f37",
+      "bytes": 346957
+    }
+  ],
+  "main_source_sha256": "480bb93acbd133c65a55a216ee3ace0d48ead1f162a3c2003fb9744147990ec9"
+}

@@ -1,0 +1,127 @@
+{
+  "frozen_files": [
+    "ScalLoc1.py",
+    "utils.py",
+    "legacy_minima_se2.py",
+    "vggt_reconstructor.py",
+    "original_minima_matcher.py",
+    "changsha.yaml",
+    "local_image_io.py",
+    "robustness_build.py",
+    "robustness_run.py",
+    "revision_hooks.py",
+    "ScalLoc_revision_original.py"
+  ],
+  "models_loaded": false,
+  "gpu_used": false,
+  "patch_preflight": {
+    "status": "passed_cpu_patch_preflight",
+    "source_sha256": "480bb93acbd133c65a55a216ee3ace0d48ead1f162a3c2003fb9744147990ec9",
+    "patched_sha256": "1e32c417be2b0ac0778f9a7a7db6ec42a4686f47f95271845b4a7fce4539ba6f",
+    "condition_count": 18,
+    "gpu_pipeline_validation": "still required"
+  },
+  "patched_function_class_AST": {
+    "count": 104,
+    "unchanged": true
+  },
+  "changed_source_rejected": true,
+  "layout_preflight": {
+    "ready": false,
+    "checked_frozen_files": [
+      "ScalLoc1.py",
+      "utils.py",
+      "legacy_minima_se2.py",
+      "vggt_reconstructor.py",
+      "original_minima_matcher.py",
+      "changsha.yaml",
+      "local_image_io.py",
+      "robustness_build.py",
+      "robustness_run.py",
+      "revision_hooks.py",
+      "ScalLoc_revision_original.py"
+    ],
+    "missing_resources": [
+      "dataset_root",
+      "reference_map",
+      "minima_weights",
+      "dinov2_weights",
+      "vggt_weights"
+    ],
+    "region_geometry_checked": true,
+    "models_loaded": false,
+    "gpu_used": false,
+    "weights_hashed": false,
+    "note": "Presence and source checks; not a GPU or numerical inference validation."
+  },
+  "public_MINIMA_match_AST_unchanged": true,
+  "planar_geometry": {
+    "status": "passed",
+    "cases": [
+      {
+        "yaw": 0,
+        "pitch": -30,
+        "position_delta_m": 1.0152092222646667e-07,
+        "yaw_delta_deg": 1.5570293498967658e-08
+      },
+      {
+        "yaw": 75,
+        "pitch": -35,
+        "position_delta_m": 1.0354140338514797e-07,
+        "yaw_delta_deg": 1.5150050103329704e-08
+      },
+      {
+        "yaw": -130,
+        "pitch": -40,
+        "position_delta_m": 1.769552914160861e-07,
+        "yaw_delta_deg": 9.667786571299075e-09
+      }
+    ]
+  },
+  "manifest": {
+    "sequences": 12,
+    "conditions": 18,
+    "tasks": 216,
+    "frames_per_condition": 1663,
+    "all_twelve_strata": true
+  },
+  "passed": true,
+  "limit": "CPU/source checks only; GPU inference and R0 numerical equivalence must be validated on actual resources.",
+  "date": "2026-12-13",
+  "native_import_check": {
+    "CUDA_devices_hidden": true,
+    "native": true,
+    "legacy": true,
+    "vggt_helpers": true,
+    "public_minima_shim": true,
+    "runtime_context_created": false
+  },
+  "history_checks": {
+    "archive_files_verified": 17,
+    "branch_profiles_prepared_without_inference": 4,
+    "branch_function_AST_unchanged": true,
+    "sweep_configuration_rewrites_tested": 9,
+    "sweep_drivers": 3,
+    "tested_window_keyframe_pairs": [
+      [
+        8,
+        1
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        16,
+        5
+      ]
+    ],
+    "only_generated_work_copy_modified": true
+  },
+  "incomplete_aggregation_gate": {
+    "require_all_exit_status": 2,
+    "passed": true
+  },
+  "public_manifest_matches_original_except_dataset_root": true,
+  "CLI_help_checks_passed": 7
+}
